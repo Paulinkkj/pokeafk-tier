@@ -1,6 +1,8 @@
 // Cálculos do app: dano, confrontos 1x1, notas de ginásio/liga e lucro de farm.
-// Modelo aproximado do combate em tempo real do pokeAFK (guia "Combate e golpes"):
-// dano da 3ª geração, STAB 1,5×, tipos, recarga de cada golpe e intervalo geral entre golpes.
+// Combate: modelo do combate em tempo real do pokeAFK com as regras achadas no código do jogo (dados.js → regras.combate):
+// dano da 3ª geração, STAB 1,5×, tipos, crítico, precisão suavizada nos golpes esquiváveis, recarga de cada golpe
+// e intervalo entre golpes pela fórmula do jogo. Continua sendo um modelo: o combate real roda no servidor.
+// Loot: cópia das funções de loot do cliente do jogo (lootDaEspecie / lucroNaCaca).
 const Calc = (() => {
   const NIVEL_PADRAO = 100;
   const MULTI = { EFFECT_MULTI_HIT: 3, EFFECT_DOUBLE_HIT: 2, EFFECT_TWINEEDLE: 2, EFFECT_TRIPLE_KICK: 6, EFFECT_RAMPAGE: 3 };
@@ -8,9 +10,10 @@ const Calc = (() => {
 
   let D = null;
 
+  // Atributos no nível, com IV 15 em tudo (a média de um selvagem, que sorteia de 0 a 31) e natureza neutra.
   function status(base, nivel) {
     const f = b => Math.floor((2 * b + 15) * nivel / 100);
-    return { hp: f(base.hp) + nivel + 10, atk: f(base.atk) + 5, def: f(base.def) + 5, spa: f(base.spa) + 5, spd: f(base.spd) + 5, spe: base.spe };
+    return { hp: f(base.hp) + nivel + 10, atk: f(base.atk) + 5, def: f(base.def) + 5, spa: f(base.spa) + 5, spd: f(base.spd) + 5, spe: f(base.spe) + 5 };
   }
 
   function efetividade(tipo, tiposAlvo) {
@@ -19,8 +22,11 @@ const Calc = (() => {
     return m;
   }
 
-  // Intervalo geral entre golpes: 2 s (lento) a 0,7 s (rápido); a fórmula exata do jogo não é pública.
-  const intervalo = velBase => 2 - 1.3 * Math.min(1, Math.max(0, (velBase - 20) / 130));
+  // Intervalo geral entre golpes, fórmula do jogo: base × √((1,75 × nível + 5) ÷ Velocidade), entre o mínimo e o máximo.
+  const intervalo = (vel, nivel) => { const g = D.regras.combate.gcd; return Math.max(g.min, Math.min(g.max, g.base * Math.sqrt((1.75 * nivel + 5) / Math.max(1, vel)))) / 1000; };
+  // Precisão: nos golpes esquiváveis o jogo suaviza o erro (dodgeSoften). Crítico: ×2, chance maior nos de crítico alto.
+  const precisao = g => !(g.accuracy > 0) ? 1 : g.dodge ? 1 - (1 - Math.min(g.accuracy, 100) / 100) * D.regras.combate.dodgeSoften : Math.min(g.accuracy, 100) / 100;
+  const critico = g => { const c = D.regras.combate.critico; return 1 + c.chance[Math.min(c.chance.length - 1, c.efeitosAlto.includes(g.effect) ? 1 : 0)]; };
 
   function golpeCausaDano(id) {
     const g = D.golpes[id];
@@ -34,7 +40,7 @@ const Calc = (() => {
     const g = D.golpes[id];
     const ef = efetividade(g.type, alvo.types);
     if (ef === 0) return 0;
-    const prec = g.accuracy > 0 ? Math.min(g.accuracy, 100) / 100 : 1;
+    const prec = precisao(g);
     const L = atacante.nivel;
     let d;
     if (g.power <= 1) {
@@ -48,44 +54,57 @@ const Calc = (() => {
     if (atacante.types.includes(g.type)) d *= 1.5;
     // Focus Punch falha se o usuário apanhar durante a concentração: chance de o alvo não atacar nesse tempo.
     if (g.effect === 'EFFECT_FOCUS_PUNCH') d *= Math.exp(-(g.cast || 1) / (alvo.gcd || 1));
-    return d * ef * prec * (MULTI[g.effect] ?? 1) * (atacante.fator ? atacante.fator(id) : 1);
+    return d * ef * prec * critico(g) * (MULTI[g.effect] ?? 1) * (atacante.fator ? atacante.fator(id) : 1);
   }
 
-  // Faixas das caças (guia "Caça"): bando médio, esquiva dos selvagens e dano de cada um.
-  // Faixas 1–3 soltam um selvagem por vez; 4–6 em bandos de 2 ou 3 (contamos 2,5).
-  const FAIXAS = [null, [1, 0, 1], [1, 0, 0.5], [1, 0, 0.33], [2.5, 0.3, 0.25], [2.5, 0.4, 0.2], [2.5, 0.5, 0.17]];
-  const faixaDoNivel = lv => lv <= 15 ? 1 : lv <= 25 ? 2 : lv <= 35 ? 3 : lv <= 45 ? 4 : lv <= 55 ? 5 : 6;
-  const ESQUIVAVEL = new Set(['projectile', 'beam', 'dash', 'cone', 'circle', 'area', 'leap']);
-  const VARIOS = { cone: 1, circle: 1, area: 1, leap: 1, beam: 0.6 }; // feixe: a linha pega menos do bando
-  // Quanto um golpe rende na caça em relação ao 1x1: acerta mais do bando, mas pode ser esquivado.
+  // Faixas das caças (código do jogo): faixa = 1 a 6 pelo nível recomendado; 1–3 soltam um selvagem por vez,
+  // 4–6 em bandos de 2 ou 3 (contamos 2,5). Esquiva dos selvagens e dano de cada um vêm das regras do jogo.
+  const faixaDaCaca = c => Math.max(1, Math.min(6, Math.ceil(((c.recLv ?? (c.levels[0] + c.levels[1]) / 2) - 5) / 10)));
+  function FAIXA(f) {
+    const C = D.regras.combate;
+    return [f >= C.packSpawn.from ? 2.5 : 1, C.dodge[f] ?? 0, 1 / f];
+  }
+  const VARIOS = { cone: 1, circle: 1, area: 1, leap: 1, beam: 0.6 }; // feixe: a linha pega parte do bando (estimado)
+  // Quanto um golpe rende na caça em relação ao 1x1: acerta mais do bando (fator de área do jogo), mas pode ser esquivado.
   function fatorCaca(faixa) {
-    const [bando, esq] = FAIXAS[faixa];
+    const [bando, esq] = FAIXA(faixa), area = D.regras.combate.areaFactor;
     return id => {
-      const s = D.golpes[id].shape;
+      const g = D.golpes[id], s = g.shape;
       const alvos = VARIOS[s] ? 1 + (bando - 1) * VARIOS[s] : 1;
-      return (alvos > 1 ? alvos * 0.75 : 1) * (ESQUIVAVEL.has(s) ? 1 - esq : 1);
+      return (alvos > 1 ? alvos * area : 1) * (g.dodge ? 1 - esq : 1);
     };
   }
 
-  // Dano por segundo usando até 4 golpes: os mais fortes primeiro, cada um limitado pela própria recarga
-  // e todos juntos pelo intervalo geral.
-  function dpsDeDanos(danos, golpes, gcd) {
+  // Ritmo com até 4 golpes: os mais fortes primeiro, cada um limitado pela própria recarga e todos juntos
+  // pelo intervalo geral. Devolve o dano por segundo, os golpes por segundo e quanto do tempo o Pokémon fica confuso.
+  // Golpes de fúria (Outrage, Thrash, Petal Dance): dão os golpes ao longo de "span" segundos, tempo em que o Pokémon
+  // não usa outro golpe, e no fim ele fica confuso (texto do jogo). Na confusão, cada golpe tem a chance de
+  // regras.combate.confusaoFalha de falhar e acertar o próprio Pokémon.
+  function ritmo(danos, golpes, gcd) {
     const ordem = danos.map((d, i) => i).sort((x, y) => danos[y] - danos[x]);
-    let sobra = 1 / gcd, total = 0;
+    let sobra = 1 / gcd, total = 0, acoes = 0, confuso = 0;
     for (const i of ordem) {
       if (sobra <= 0 || danos[i] <= 0) break;
       const g = D.golpes[golpes[i]];
-      const custo = g.effect === 'EFFECT_RECHARGE' ? (gcd + 1.5) / gcd : 1;
-      const taxa = Math.min(1 / Math.max(g.cd || 1, gcd), sobra / custo);
+      const ocupa = g.effect === 'EFFECT_RECHARGE' ? gcd + D.regras.combate.rechargeMs / 1000 : g.shape === 'rampage' && g.span ? Math.max(gcd, g.span) : gcd;
+      const custo = ocupa / gcd;
+      const taxa = Math.min(1 / Math.max(g.cd || 1, gcd, ocupa), sobra / custo);
       total += taxa * danos[i];
+      acoes += taxa;
+      for (const e of g.fx || []) if (e.kind === 'conf' && e.on === 'self') confuso += taxa * (e.chance / 100) * (e.ms / 1000);
       sobra -= taxa * custo;
     }
-    return total;
+    const falha = (D.regras.combate.confusaoFalha ?? 0) * Math.min(1, confuso);
+    return { dps: total * (1 - falha), autoGolpes: acoes * falha };
   }
+  const dpsDeDanos = (danos, golpes, gcd) => ritmo(danos, golpes, gcd).dps;
+  // Dano de acertar a si mesmo na confusão (regra da 3ª geração: golpe físico de poder 40, sem tipo, sem crítico).
+  const autoDano = A => (2 * A.nivel / 5 + 2) * 40 * A.st.atk / A.st.def / 50 + 2;
 
   function lutador(id, nivel, golpes) {
     const s = D.especies[id];
-    return { id: +id, name: s.name, types: s.types, nivel, st: status(s.base, nivel), gcd: intervalo(s.base.spe), golpes };
+    const st = status(s.base, nivel);
+    return { id: +id, name: s.name, types: s.types, nivel, st, gcd: intervalo(st.spe, nivel), golpes };
   }
 
   // Golpes que a espécie aprende subindo de nível (o moveset "natural").
@@ -105,6 +124,11 @@ const Calc = (() => {
 
   function dps(atacante, alvo, golpes = atacante.golpes) {
     return dpsDeDanos(golpes.map(g => dano(g, atacante, alvo)), golpes, atacante.gcd);
+  }
+  // Vida por segundo que o próprio Pokémon perde batendo em si mesmo na confusão (só quem usa golpe de fúria).
+  function autoDps(atacante, alvo, golpes = atacante.golpes) {
+    const r = ritmo(golpes.map(g => dano(g, atacante, alvo)), golpes, atacante.gcd);
+    return r.autoGolpes ? r.autoGolpes * autoDano(atacante) : 0;
   }
 
   // Escolhe 4 golpes, um de cada vez, o que mais aumenta o dano contra o conjunto de alvos.
@@ -128,7 +152,9 @@ const Calc = (() => {
   // Fração de vitória de A contra B (0 a 1): quanto antes A derruba B do que B derruba A.
   function confronto(A, B) {
     const da = dps(A, B), db = dps(B, A);
-    const tA = da > 0 ? B.st.hp / da : Infinity, tB = db > 0 ? A.st.hp / db : Infinity;
+    // Cada um perde vida pelo golpe do outro e pelo próprio golpe quando está confuso.
+    const pa = db + autoDps(A, B), pb = da + autoDps(B, A);
+    const tA = pb > 0 ? B.st.hp / pb : Infinity, tB = pa > 0 ? A.st.hp / pa : Infinity;
     if (tA === Infinity && tB === Infinity) return 0.5;
     if (tA === Infinity) return 0;
     if (tB === Infinity) return 1;
@@ -138,7 +164,7 @@ const Calc = (() => {
   // Fração de vitórias de um Pokémon (já com os golpes de farm) numa caça, contra o bando de cada faixa.
   // selvagem(dex, faixa) devolve o lutador selvagem daquela espécie.
   function vitoriaNaCaca(eu, caca, selvagem) {
-    const faixa = faixaDoNivel(caca.levels[0]);
+    const faixa = faixaDaCaca(caca);
     const slots = caca.slots.filter(([d]) => D.especies[d]);
     const w = slots.reduce((s, [, p]) => s + p, 0);
     if (!w) return null;
@@ -151,7 +177,7 @@ const Calc = (() => {
     D = dados;
     const eu = lutador(id, NIVEL_PADRAO, golpesFarm);
     const base = {};
-    const selvagem = (d, f) => ({ ...(base[d] ||= lutador(d, NIVEL_PADRAO, golpesDe(d))), fator: () => FAIXAS[f][2] * FAIXAS[f][0] });
+    const selvagem = (d, f) => ({ ...(base[d] ||= lutador(d, NIVEL_PADRAO, golpesDe(d))), fator: () => FAIXA(f)[2] * FAIXA(f)[0] });
     return D.cacas.map(c => vitoriaNaCaca(eu, c, selvagem));
   }
 
@@ -229,7 +255,7 @@ const Calc = (() => {
     const melhoresCaca = cacas.map(() => []);
     const selvagens = {};
     for (let f = 1; f <= 6; f++) {
-      const [bando, , forca] = FAIXAS[f];
+      const [bando, , forca] = FAIXA(f);
       selvagens[f] = {};
       for (const B of alvos100) selvagens[f][B.id] = { ...B, fator: () => forca * bando };
     }
@@ -281,40 +307,155 @@ const Calc = (() => {
     return out;
   }
 
-  // Lucro esperado por Pokémon derrotado. A chance mostrada no site é a chance da tabela ÷ 4.
+  // ---------- Loot (cópia das funções de loot do cliente do jogo) ----------
+  // Como o jogo calcula o drop de um selvagem numa caça:
+  //  1. taxa de loot: 0,25 da tabela da espécie (1 para os iniciantes de Kanto enquanto o treinador é baixo; Fronteira e
+  //     Outland têm taxa própria);
+  //  2. a tabela escala com o nível do selvagem em relação à caça de referência da espécie (economia por nível);
+  //  3. pedras só caem em Kanto de evoluções e de Pokémon fortes avulsos;
+  //  4. teto de ₽ por abate da espécie e da caça (Johto, Hoenn, Outland, Fronteira) e corte por caça (huntCut);
+  //  5. bônus de venda por região (+25% em Hoenn, Fronteira e Outland) na CHANCE dos itens de venda, até 100%.
+  // O resultado é a chance de cada item num abate; ₽ por abate = soma de chance × preço de venda ao balconista.
+  const cacheLoot = new WeakMap();
+  function preparoLoot(dados) {
+    if (cacheLoot.has(dados)) return cacheLoot.get(dados);
+    const L = dados.regras.loot, I = dados.itens;
+    const semValor = new Set(L.semValor), foraDoTeto = new Set(L.foraDoTeto);
+    const evolucoes = new Set(Object.values(dados.especies).flatMap(e => e.evo || []).map(Number));
+    // Caça de referência de cada espécie (a primeira em que ela é a principal; na mesma região, a de nível mais baixo).
+    const ref = new Map();
+    for (const c of dados.cacas) {
+      if (c.mode || c.hand || c.main == null) continue;
+      const r = ref.get(c.main);
+      if (!r || (r.region === c.region && c.levels[0] < r.levels[0])) ref.set(c.main, c);
+    }
+    const P = { L, I, semValor, foraDoTeto, evolucoes, ref, porId: new Map(dados.cacas.map(c => [c.id, c])), cacheTeto: new Map() };
+    cacheLoot.set(dados, P);
+    return P;
+  }
+  function lootDe(dados) {
+    const P = preparoLoot(dados), { L, I } = P;
+    const valor = item => P.semValor.has(item) || !I[item] ? 0 : I[item].sell;
+    const cat = item => I[item]?.cat;
+    const regiaoBase = r => r === 'frontier' ? 'outland' : r ?? '';
+    const tetoFronteira = c => c?.region === 'frontier' && c.id && L.fronteira.teto[c.id] !== undefined ? L.fronteira.teto[c.id] : undefined;
+    const faixaOutland = c => regiaoBase(c?.region) === 'outland' && c?.id !== undefined ? L.outland.faixaDaCaca[c.id] : undefined;
+    const tetoPorNivel = n => { const t = L.outland.teto; return Math.round(t.base + t.perLevel * Math.max(0, n - t.from)); };
+    function teto(tabela, c) {
+      if (c?.region === 'frontier' && c.id) return tetoFronteira(c);
+      const o = regiaoBase(c?.region), t = faixaOutland(c), chave = `${o}:${t}`;
+      if (t && Object.hasOwn(tabela, chave)) return tetoPorNivel(c.levels[0]);
+      const n = t && Object.hasOwn(tabela, chave) ? chave : o;
+      return Object.hasOwn(tabela, n) ? tabela[n] : undefined;
+    }
+    const freio = c => { const a = c?.brake; return a !== undefined && Number.isFinite(a) && a >= 0 && a < 1 ? a : 1; };
+    const comumPorNivel = lv => {
+      const a = L.comumPorNivel;
+      if (!Number.isFinite(lv) || lv < 1) return 0;
+      if (lv <= a[0][0]) return a[0][1];
+      for (let i = 1; i < a.length; i++) { const [t, r] = a[i], [n, s] = a[i - 1]; if (lv <= t) return s + (r - s) * (lv - n) / (t - n); }
+      return a.at(-1)[1];
+    };
+    const economia = lv => lv * comumPorNivel(lv);
+    const escalaNivel = (dex, lv) => { const o = P.ref.get(dex); return o ? economia(lv) / economia((o.levels[0] + o.levels[1]) / 2) : 1; };
+    const taxaRegiao = c => {
+      if (c?.region === 'frontier' && c.id && tetoFronteira(c) !== undefined) return L.fronteira.taxa;
+      const a = faixaOutland(c);
+      const t = a ? (L.outland.taxaCaca?.[c.id] ?? L.outland.taxa?.[a]) : undefined;
+      return t !== undefined && Number.isFinite(t) && t > 0 ? t : 1;
+    };
+    const taxa = (dex, principal = dex, nivelTreinador = 1, c) => {
+      const ini = L.iniciantes.includes(principal), fim = c?.region === 'kanto' && nivelTreinador >= L.fimIniciante;
+      return ini && !fim ? 1 : L.taxa * taxaRegiao(c);
+    };
+    const pedraLiberada = (dex, c) => c?.region !== 'kanto' || P.evolucoes.has(+dex) || L.fortesAvulsos.includes(+dex);
+    // Escala a tabela: abaixo de 1 reduz os itens não garantidos; acima de 1 põe o valor extra no item mais caro.
+    function escalarTabela(dex, a) {
+      const t = dados.drops[dex] || [];
+      let n = -1;
+      if (a > 1) t.forEach(([i, , fixo], l) => { const m = cat(i); if (!fixo && m !== 'stone' && m !== 'evo' && valor(i) > 0 && (n < 0 || valor(i) > valor(t[n][0]))) n = l; });
+      if (n < 0) return t.map(([i, c, fixo]) => [i, fixo ? c : Math.min(1, c * a)]);
+      const extra = (a - 1) * t.reduce((s, [i, c, fixo]) => s + (fixo ? 0 : c * valor(i)), 0);
+      return t.map(([i, c], l) => [i, Math.min(1, l === n ? c + extra / valor(i) : c)]);
+    }
+    const corte = c => { const a = c?.id !== undefined && Object.hasOwn(L.corte, c.id) ? L.corte[c.id] : 1; return Number.isFinite(a) && a >= 0 && a <= 1 ? a : 1; };
+    function base(dex, lv, nivelTreinador, principal, c) {
+      const n = taxa(dex, principal, nivelTreinador, c), pedra = pedraLiberada(dex, c);
+      const itens = escalarTabela(dex, escalaNivel(dex, lv)).map(([u, p]) => [u, !pedra && cat(u) === 'stone' ? 0 : p * n]);
+      const t = teto(L.tetoBase, c) ?? NaN;
+      const soma = Number.isFinite(t) && t >= 0 ? itens.reduce((s, [u, p]) => s + p * valor(u), 0) : 0;
+      const m = Number.isFinite(t) && t >= 0 && soma > t ? t / soma : 1;
+      return { itens, fator: m * corte(c) };
+    }
+    // Teto de ₽ por abate da caça inteira (média das espécies e níveis dela).
+    function tetoCaca(c, nivelTreinador = 1) {
+      const t = teto(L.tetoCaca, c) ?? NaN, h = c?.id !== undefined ? P.porId.get(c.id) : undefined;
+      if (!h || h.region !== c.region || !Number.isFinite(t) || t < 0) return 1;
+      const chave = [h.id, t, teto(L.tetoBase, c), corte(c), taxa(h.main, h.main, nivelTreinador, c)].join('|');
+      let s = P.cacheTeto.get(chave);
+      if (s === undefined) {
+        let soma = 0, peso = 0;
+        for (const [dex, w, , lv] of h.slots) {
+          let u = 0;
+          for (let n = lv[0]; n <= lv[1]; n++) { const { itens, fator } = base(dex, n, nivelTreinador, h.main, c); u += itens.reduce((x, [g, p]) => x + (valor(g) > 0 ? p * fator * valor(g) : 0), 0); }
+          soma += w * u / (lv[1] - lv[0] + 1); peso += w;
+        }
+        const media = peso ? soma / peso : 0;
+        s = media > t ? t / media : 1;
+        P.cacheTeto.set(chave, s);
+      }
+      return s;
+    }
+    const bonusVenda = c => { const b = c?.region && Object.hasOwn(L.bonusVendaRegiao, c.region) ? L.bonusVendaRegiao[c.region] : 1; return Number.isFinite(b) && b >= 1 ? b : 1; };
+    const itemDeVenda = i => valor(i) > 0 && !P.foraDoTeto.has(i) && cat(i) !== 'stone' && cat(i) !== 'evo';
+    const limitar = (i, a, boost = 1) => P.foraDoTeto.has(i) ? a : Math.min(1, a * Math.max(1, boost));
+    function chances(dex, lv, nivelTreinador, principal, boost = 1, c) {
+      const { itens, fator } = base(dex, lv, nivelTreinador, principal, c);
+      const tc = tetoCaca(c, nivelTreinador), m = (tc < 1 ? fator * tc : fator) * freio(c), u = c?.id !== undefined ? bonusVenda(c) : 1;
+      return itens.map(([i, p]) => { const A = m < 1 && valor(i) > 0 ? p * m : p; return [i, limitar(i, u !== 1 && itemDeVenda(i) ? A * u : A, boost)]; });
+    }
+    const corte01 = (x, a, o) => Math.max(0, Math.min(1, (o - x) / (o - a)));
+    function inicio(lv, nivelTreinador) {
+      const o = L.inicio; if (!Number.isFinite(lv) || !Number.isFinite(nivelTreinador) || lv < 1 || nivelTreinador < 1) return 0;
+      return Math.max(o.minWildLv, lv) * o.extraPerLevel * corte01(nivelTreinador, o.fullTrainerLv, o.endTrainerLv) * corte01(lv, o.fullWildLv, o.endWildLv) * corte01(nivelTreinador - lv, o.fullGap, o.endGap);
+    }
+    const frutaMaisBarata = dex => (dados.drops[dex] || []).map(([i]) => i).filter(i => I[i]?.cat === 'berry' && I[i].sell > 0).sort((a, b) => I[a].sell - I[b].sell)[0] ?? 'razz-berry';
+    // Chance de cada item num abate da espécie dex, no nível lv, na caça c (nível do treinador: alto = sem regras de início).
+    function lootDaEspecie(dex, lv, c, nivelTreinador = 1000, boost = 1) {
+      if (!dados.drops[dex] || !(lv >= 1)) return [];
+      const principal = c?.main ?? dex, s = chances(dex, lv, nivelTreinador, principal, boost, c);
+      const extra = inicio(lv, nivelTreinador) * taxa(dex, principal, nivelTreinador, c);
+      if (extra > 0) { const f = frutaMaisBarata(dex), q = extra / I[f].sell, x = s.find(([u]) => u === f); x ? x[1] += q : s.push([f, q]); }
+      return s.filter(([, p]) => p > 0);
+    }
+    return { lootDaEspecie, valor, ref: P.ref };
+  }
+  const itensComValor = (dados, lista) => {
+    const out = lista.map(([item, chance]) => { const it = dados.itens[item] || { name: item, sell: 0 }; const preco = lootDe(dados).valor(item); return { item, nome: it.name, chance, preco, valor: chance * preco }; });
+    return { total: out.reduce((s, x) => s + x.valor, 0), itens: out.sort((a, b) => b.valor - a.valor) };
+  };
+  // Drops de uma espécie como a Poképédia mostra: na caça de referência de Johto, pela regra completa no meio da faixa;
+  // nas outras, a tabela × a taxa de loot (lendários: a tabela inteira).
   function lucroPorAbate(dados, id) {
-    const itens = (dados.drops[id] || []).map(([item, chance]) => {
-      const it = dados.itens[item] || { name: item, sell: 0 };
-      const p = chance / 4;
-      return { item, nome: it.name, chance: p, preco: it.sell, valor: p * it.sell };
-    });
-    return { total: itens.reduce((s, x) => s + x.valor, 0), itens: itens.sort((a, b) => b.valor - a.valor) };
+    const Lt = lootDe(dados), c = Lt.ref.get(+id);
+    if (c?.region === 'johto') return itensComValor(dados, Lt.lootDaEspecie(+id, (c.levels[0] + c.levels[1]) / 2, c, 1000));
+    const lend = (dados.captura?.tier?.[0] || []).includes(+id), L = dados.regras.loot;
+    const taxa = lend ? 1 : L.iniciantes.includes(+id) ? 1 : L.taxa;
+    return itensComValor(dados, (dados.drops[id] || []).map(([i, p]) => [i, p * taxa]));
   }
-
-  function lucroPorCaca(dados, caca) {
-    const pesoTotal = caca.slots.reduce((s, [, w]) => s + w, 0);
-    return caca.slots.reduce((s, [dex, w]) => s + lucroPorAbate(dados, dex).total * w / pesoTotal, 0);
+  // ₽ por abate de uma espécie numa caça, na média dos níveis em que ela aparece ali (regra completa do jogo).
+  function lucroNaCaca(dados, caca, dex, nivelTreinador = 1000) {
+    const Lt = lootDe(dados), slot = caca.slots.find(([d]) => +d === +dex);
+    if (!slot) return { total: 0, itens: [] };
+    const [a, b] = slot[3] || caca.levels, soma = new Map();
+    for (let n = a; n <= b; n++) for (const [i, p] of Lt.lootDaEspecie(+dex, n, caca, nivelTreinador)) soma.set(i, (soma.get(i) || 0) + p / (b - a + 1));
+    return itensComValor(dados, [...soma]);
   }
-
-  // XP de um abate, como no código do jogo: fórmula da 3ª geração × koExpMult, com corte por espécie
-  // (Chansey, Blissey) e piso por região.
-  function xpPorAbate(dados, dex, nivel, regiao) {
-    const k = dados.xp;
-    return Math.max(1, Math.round(Math.floor(dados.especies[dex].expYield * (k.cut[dex] ?? 1) * nivel / 7) * k.mult), k.floor[regiao] || 0);
-  }
-
-  // XP de abater uma espécie numa caça (no nível do meio da faixa) e, se vier o seu Pokémon com os golpes
-  // de farm, XP por minuto = XP ÷ tempo para derrubar esse selvagem com o dano por segundo dele,
-  // no meuNivel ou, sem ele, no mesmo nível da caça.
-  // O tempo não conta andar até o bando nem esperar o próximo aparecer, então o XP/min é um teto.
-  function xpNaCaca(dados, caca, dex, id, golpes, meuNivel) {
-    D = dados;
-    const nivel = Math.round((caca.levels[0] + caca.levels[1]) / 2);
-    const abate = xpPorAbate(D, dex, nivel, caca.region);
-    if (id == null) return { abate, porMin: null };
-    const eu = { ...lutador(id, meuNivel || nivel, golpes), fator: fatorCaca(faixaDoNivel(caca.levels[0])) };
-    const alvo = lutador(dex, nivel, []), v = dps(eu, alvo);
-    return { abate, porMin: v > 0 ? 60 * abate * v / alvo.st.hp : 0 };
+  // ₽ médio por abate numa caça (espécies pesadas pela chance de aparecer). multLucro: bônus de patch ainda não extraído.
+  function lucroPorCaca(dados, caca, nivelTreinador = 1000) {
+    const peso = caca.slots.reduce((s, [, w]) => s + w, 0) || 1;
+    const bonus = (dados.multLucro?.[caca.region] ?? 1) * (dados.multLucroCaca?.[caca.id] ?? 1);
+    return bonus * caca.slots.reduce((s, [dex, w]) => s + lucroNaCaca(dados, caca, dex, nivelTreinador).total * w / peso, 0);
   }
 
   // Venda ao balconista (código do jogo): o maior entre preço do nível × fator do Tier de captura,
@@ -351,7 +492,7 @@ const Calc = (() => {
   }
 
   // Mude VERSAO sempre que o cálculo mudar: invalida o resultado guardado no navegador.
-  return { VERSAO: 6, MODOS, analisar, farmPorCaca, tiers, lucroPorAbate, lucroPorCaca, xpPorAbate, xpNaCaca, vendaBalconista, nivelCapturado, efetividade: (d, t, ts) => { D = d; return efetividade(t, ts); }, _interno: { confronto, lutador, golpesNaturais, golpesDisponiveis, escolher4, usarModo: m => { modo = m; } } };
+  return { VERSAO: 10, MODOS, analisar, farmPorCaca, tiers, lucroPorAbate, lucroNaCaca, lucroPorCaca, faixaDaCaca, vendaBalconista, nivelCapturado, efetividade: (d, t, ts) => { D = d; return efetividade(t, ts); }, _interno: { confronto, lutador, golpesNaturais, golpesDisponiveis, escolher4, usarModo: m => { modo = m; } } };
 })();
 
 if (typeof module !== 'undefined') module.exports = Calc;

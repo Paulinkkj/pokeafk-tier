@@ -1,0 +1,234 @@
+🛠️ Notas da atualização — 24/11/2026
+✨ Novidades
+• Na LOJA DE DIAMANTES, Comprar diamantes com USDT continua com o mesmo endereço de antes. Cada 1 USDT recebido vira 10 diamantes. Esses diamantes servem só na loja: nunca viram gemas, não vão ao MERCADO, não podem ser sacados e não entram na migração.
+• As gemas têm um endereço novo, em GEMAS > DEPOSITAR. Mande sempre para o endereço da tela que você abriu.
+• A compra com cartão, em dólar ou euro, também dá diamantes: 100 diamantes por 11 USDT recebidos.
+• Gemas nunca viram diamantes, e diamantes nunca viram gemas. A única exceção é a migração de diamantes para gemas, que abre uma vez só, por 36 horas.
+• No MERCADO, o cartão Comprar ou vender gemas: venda suas gemas por ₽ ou compre gemas com ₽ de outros treinadores. Abre quando a migração de diamantes terminar.
+• Vender: as gemas saem do seu saldo e ficam no anúncio. Comprar: o ₽ sai do seu saldo e fica na ordem. Cancele quando quiser: o que estava preso volta na hora.
+• Quem recebe gemas paga 10% em gemas, que somem: compra 100, recebe 90. Quem recebe ₽ paga 5% em ₽.
+• De 10 em 10 gemas, de 100 a 10.000 por anúncio. Dá para comprar ou vender só uma parte de um anúncio, a partir de 100 gemas ou o que sobrou.
+• Para comemorar o RMT, todo mundo ganha 25% de desconto em uma compra de boost na LOJA: XP, Drop, Captura ou Shiny, de 1 hora a 30 dias. O desconto vale por 24 horas e para uma única compra, então escolha com atenção.
+• O MERCADO agora vende em ₽ ou em gemas. Gemas entram por depósito em USDT e saem pelo saque em USDT, com 10% de taxa e revisão da equipe. Diamantes ficam só para a loja. Nas primeiras 36 horas, peça a migração dos seus diamantes para gemas: a equipe confere cada conta.
+• Migração: o selo MIGRAÇÃO, ao lado do AUTO, conta as 36 horas e abre a janela; ele só aparece para quem tem mais de um diamante que pode migrar. Até 500 por conta, a R$ 0,60 cada no dólar do dia (acima disso, marque Preciso de mais). Depois das 36 horas, ela não abre de novo.
+• Depósito e saque em USDT, na rede que a tela mostrar (Solana ou BNB Smart Chain, BEP20).
+• Saque a partir de 1.000 gemas, com 10% de taxa. Se o saque for pago ou recusado com você fora do jogo, o aviso aparece quando você entrar, e a decisão fica no histórico de SACAR.
+• Conta com saque recusado pela equipe fica sem usar gemas até a equipe liberar: não compra nem faz oferta com gemas no MERCADO e não negocia gemas por ₽. Comprar itens e Pokémon em ₽ continua.
+• As carteiras do projeto aparecem na janela GEMAS com o saldo em USDT, para qualquer um conferir no explorador. Não envie USDT para elas: só o endereço da sua conta, em DEPOSITAR, vira gemas.
+• Gemas nunca viram diamantes, e diamantes nunca viram gemas: a migração é a única exceção. Diamantes se compram na LOJA DE DIAMANTES, por Pix, cartão ou Comprar diamantes com USDT, num endereço só de diamantes.
+• No MERCADO, o preço em gemas vai de 20 a 99.999 por unidade, e quem vende paga 5% de taxa na moeda que o comprador escolher.
+• Os Termos foram atualizados: gemas, saque, migração e o que é erro do jogo ou do jogador.
+• Na primeira vez em DEPOSITAR ou SACAR, você aceita os Termos do pokeAFK e os da PayPlayer, a empresa que guarda o USDT.
+• No Cassino de Celadon, quando você joga vários giros seguidos, o botão PULAR PARA O FIM faz os giros que faltam sem a animação. No fim, uma tela mostra tudo o que você ganhou em todas as rodadas.
+• Cada giro continua com o seu próprio sorteio e o seu prêmio. A tela de resultado mostra quanto você apostou, o dinheiro ganho, cada item com o seu valor e o resultado, e dá para vender os itens dali mesmo.
+• Mil giros saem em poucos segundos, e o PARAR continua valendo durante o pulo.
+• Nos giros seguidos, a máquina só para para comemorar prêmio raro e o pote. Os outros prêmios aparecem na linha embaixo da máquina, e a sequência continua sem esperar e mais leve.
+• O Crystal Onix capturado agora é do tipo Cristal, só dele, com golpes próprios e um card de cristal. A força continua a de um shiny: 1,5 vez a de um Onix.…
+🔧 Ajustes
+• Com o castelo cheio, você vê os 30 lutadores mais perto de você. Os golpes dos outros só aparecem quando vêm na sua direção. Assim a guerra fica mais leve, principalmente no celular.
+• Os treinadores e os líderes de ginásio de Hoenn pagavam XP demais e deixavam a caça para trás. Agora pagam um pouco mais que os de Johto, e a caça volta a ser a principal forma de subir de nível.
+• Cada líder de ginásio de Hoenn dá até 25% mais XP que o líder de Johto da mesma insígnia.
+• Os outros treinadores de Hoenn dão cerca de 10% mais XP que os de Johto.
+• O XP da Elite 4, do Campeão, das missões, de Kanto e de Johto não muda. Todos os treinadores continuam no mapa, e ninguém perde nível nem XP já ganho.
+• A aba RAIDS, o aviso da invasão e as telas de recompensas e de captura foram refeitas. Em SUAS RAIDS LENDÁRIAS, cada raid que você jogou mostra o lendário, a data, o seu dano e o resultado da captura, com o botão para ver as recompensas ou tentar capturar.
+• Antes da invasão, o painel não mostra mais qual lendário vem: ele aparece na hora em que a invasão abre. Mecânicas, Poképédia e o aviso de 24 horas também guardam a surpresa.
+• No AUTOMÁTICO, Rain Dance, Sunny Day, Sandstorm e Hail saem assim que a recarga acaba e o clima anterior termina, mesmo com 1 só inimigo. Antes, ele esperava 3 ou mais.
+• Um Pokémon com Thunder, SolarBeam ou Weather Ball também usa o clima que ajuda esse golpe, mesmo sem ser do tipo.
+• Vencendo o Crystal Onix na Sala do Tesouro, 5 sorteados entre quem estava na luta ganham uma Platinum Box cada, a mesma caixa que do 9º ao 20º lugar ganham na Raid do Articuno. Abra na BOLSA ou venda no mercado.
+• O prêmio não dá mais diamantes.
+• Quando muita gente anda no mesmo mapa, os passos dos outros treinadores chegam juntos, num pacote só. O jogo gasta bem menos internet e trava menos nos mapas lotados.
+• Quem entra pelo Safari do iPhone com o Relay Privado do iCloud ligado continua recusado, porque ele conta como VPN. Agora o aviso diz isso e mostra onde desligar, ou sugere abrir o jogo pelo Chrome.
+✅ Correções
+• Depois da atualização, apareceu ao lado do campo de digitar do chat um seletor que era só da equipe e não fazia nada para os jogadores. Ele saiu da sua tela e o campo voltou a ocupar a linha inteira.
+• Quem já tinha usado cinco tentativas de captura em raids anteriores podia perder a tentativa da raid nova. Agora ela fica guardada em BOSSES, aba RAIDS, até você usar.
+• O chat não reconhecia o idioma de quem entrava e misturava o português com o chinês. Agora cada um fica no seu, e a aba mostra qual está aberto. O botão pequeno ao lado do campo liga o TODOS: você conversa com quem, do outro idioma, também ligou.
+• A AFK Ball não sai mais deformada ao ser jogada no Crystal Onix. Se a sua conexão cair nos 20 segundos da captura, ela volta com você. E o cartão só diz que a bola foi jogada quando ela foi mesmo.
+• Se a bola não puder ser jogada, o cartão mostra o motivo e libera o botão enquanto houver tempo. Nenhuma bola é gasta.
+• A chance de cada bola não mudou.
+• Na caça dos Larvitar (Dark Cave), um Larvitar parava bem onde o seu Pokémon cairia ao pular uma terrinha e ficava acertando Earthquake de lá, com o seu Pokémon parado. Agora, no AUTO, depois de 8 segundos sem conseguir tirar vida do alvo, ele larga esse alvo e vai atrás de outro.
+• Vale para todas as caças: o AUTO escolhe o selvagem que consegue alcançar andando, e não o mais perto em linha reta do outro lado de uma pedra.
+• No celular e em telas menores, tocar num item do Mercado agora leva direto aos detalhes e às ofertas, com o botão Comprar à vista. Antes eles abriam embaixo da lista, fora da tela, e parecia que nada tinha acontecido.
+• No MERCADO, na compra de itens, a lista agora tem a sua própria barra de rolagem e termina na altura dos detalhes. Escolher um item lá embaixo mostra os detalhes na hora, sem precisar subir a página.
+• Na compra de um anúncio com várias unidades, os botões −, + e Todas mudam a quantidade sem a tela piscar.
+• Os treinadores que ficam nas pontes de Hoenn, como os ciclistas da Rota 110, apareciam escondidos embaixo delas. Agora aparecem em cima, onde dá para achar e batalhar. Os Pokémon que surgem numa ponte também não começam mais embaixo d'água.
+• Quem estava com o relógio do computador ou do celular atrasado via "Em luta agora!" na aba Raid, mas sem o botão Entrar na Toca, só o "Eu vou!". Agora a aba segue o relógio do jogo, e o botão aparece na hora certa para todos.
+-------------------
+🛠️ Patch notes — Nov 24, 2026
+✨ New
+• In the DIAMOND SHOP, Buy diamonds with USDT still uses the same address as before. Each 1 USDT received becomes 10 diamonds. These diamonds only work in the shop: they never become gems, can't go to the MARKET, can't be withdrawn and are not part of the migration.
+• Gems have a new address, in GEMS > DEPOSIT. Always send to the address on the screen you opened.
+• Buying with a card, in dollars or euros, also gives diamonds: 100 diamonds for 11 USDT received.
+• Gems never turn into diamonds, and diamonds never turn into gems. The only exception is the migration of diamonds to gems, which opens just once, for 36 hours.
+• In the MARKET, the card Buy or sell gems: sell your gems for ₽ or buy gems with ₽ from other trainers. Opens when the diamond migration is over.
+• Sell: the gems leave your balance and stay in the listing. Buy: the ₽ leaves your balance and stays in the order. Cancel whenever you want: what was held comes back right away.
+• Whoever receives gems pays 10% in gems, which disappear: buy 100, get 90. Whoever receives ₽ pays 5% in ₽.
+• In steps of 10 gems, from 100 to 10,000 per listing. You can buy or sell just part of a listing, from 100 gems or whatever is left.
+• To celebrate the RMT, everyone gets a 25% discount on one boost purchase in the SHOP: XP, Drop, Catch or Shiny, from 1 hour to 30 days. The discount lasts 24 hours and works for a single purchase, so choose wisely.
+• The MARKET now sells in ₽ or in gems. Gems come in by USDT deposit and go out by USDT withdrawal, with a 10% fee and team review. Diamonds are only for the shop. In the first 36 hours, request the migration of your diamonds to gems: the team checks each account.
+• Migration: the MIGRATION seal, next to AUTO, counts the 36 hours and opens the window; it only appears for those who have more than one diamond that can migrate. Up to 500 per account, at R$ 0.60 each at the day's dollar rate (above that, mark I need more). After 36 hours, it doesn't open again.
+• Deposit and withdrawal in USDT, on the network that the screen shows (Solana or BNB Smart Chain, BEP20).
+• Withdrawals start at 1,000 gems, with a 10% fee. If the withdrawal is paid or declined while you are out of the game, the notice appears when you log in, and the decision stays in the WITHDRAW history.
+• An account whose withdrawal was rejected by the team can't use gems until the team lifts it: no buying or making offers with gems in the MARKET, and no trading gems for ₽. Buying items and Pokémon with ₽ continues.
+• The project wallets appear in the GEMS window with their USDT balance, for anyone to check on the explorer. Do not send USDT to them: only the address of your account, in DEPOSIT, turns into gems.
+• Gems never turn into diamonds, and diamonds never turn into gems: the migration is the only exception. Diamonds are bought in the DIAMOND SHOP, by Pix, card or Buy diamonds with USDT, at a diamonds-only address.
+• In the MARKET, the price in gems ranges from 20 to 99,999 per unit, and those who sell pay a 5% fee in the currency that the buyer chooses.
+• The Terms have been updated: gems, withdrawals, migration and what counts as a game error or a player error.
+• The first time you DEPOSIT or WITHDRAW, you accept the Terms of pokeAFK and those of PayPlayer, the company that holds the USDT.
+• In the Celadon Game Corner, when you play several spins in a row, the SKIP TO THE END button plays the remaining spins without the animation. At the end, a screen shows everything you won across all rounds.
+• Each spin continues with its own draw and its prize. The results screen shows how much you bet, the money won, each item with its value and the result, and you can sell the items right from there.
+• A thousand spins finish in a few seconds, and STOP still works during the skip.
+• In back-to-back spins, the machine only stops to celebrate a rare prize and the POT. The other prizes appear in the line below the machine, and the sequence goes on without waiting, and lighter.
+…
+🔧 Changes
+• With the castle full, you see the 30 fighters closest to you. The hits from others only appear when they come in your direction. This way, the war feels lighter, especially on mobile.
+• The trainers and gym leaders of Hoenn were paying too much XP and leaving the hunting behind. Now they pay a little more than those from Johto, and hunting is back to being the main way to level up.
+• Each gym leader in Hoenn gives up to 25% more XP than the Johto leader of the same badge.
+• The other trainers from Hoenn give about 10% more XP than those from Johto.
+• The XP from the Elite Four, the Champion, quests, Kanto and Johto does not change. All trainers stay on the map, and nobody loses levels or XP already earned.
+• The RAIDS tab, the invasion notice and the rewards and catch screens were redone. In YOUR LEGENDARY RAIDS, each raid you played shows the legendary, the date, your damage and the catch result, with the button to see the rewards or try to catch.
+• Before the invasion, the panel no longer shows which legendary is coming: it appears at the moment the invasion opens. Mechanics, Poképédia, and the 24-hour notice also keep the surprise.
+• In AUTO, Rain Dance, Sunny Day, Sandstorm and Hail are used as soon as the cooldown ends and the previous weather is over, even with just 1 enemy. Before, it waited for 3 or more.
+• A Pokémon with Thunder, SolarBeam, or Weather Ball also uses the weather that helps that move, even if it is not of that type.
+• Defeating the Crystal Onix in the Treasure Room, 5 drawn among those who were in the fight win a Platinum Box each, the same box that those in 9th to 20th place win in the Articuno Raid. Open in the BAG or sell in the market.
+• The prize no longer gives diamonds.
+• When many people walk on the same map, the steps of other trainers come together in one package. The game uses much less internet and lags less on crowded maps.
+• Whoever enters through the iPhone Safari with iCloud Private Relay turned on is still rejected, because it counts as a VPN. Now the warning says this and shows where to turn it off, or suggests opening the game through Chrome.
+✅ Fixes
+• After the update, a selector appeared next to the chat input field that was only for the team and did nothing for the players. It left your screen and the field returned to occupy the entire line.
+• Players who had already used five catch attempts in previous raids could lose the attempt for the new raid. Now it is kept in BOSSES > RAIDS until you use it.
+• The chat did not recognize the language of those who entered and mixed Portuguese with Chinese. Now everyone stays in their own, and the tab shows which one is open. The small button next to the field turns on the ALL: you chat with anyone from the other language who also turned it on.
+• The AFK Ball no longer comes out deformed when thrown at the Crystal Onix. If your connection drops during the 20 seconds of capture, it comes back to you. And the card only says that the ball was thrown when it actually was.
+• If the ball cannot be thrown, the card shows the reason and re-enables the button while there is time. No ball is spent.
+• The chance of each ball hasn't changed.
+• In the hunt for Larvitar (Dark Cave), a Larvitar was stopping right where your Pokémon would land after jumping over a little mound and kept hitting Earthquake from there, with your Pokémon standing still. Now, in AUTO, after 8 seconds without being able to take any health from the target, it drops that target and goes after another.
+• This applies to all hunts: AUTO chooses the wild one that can be reached by walking, and not the closest in a straight line from the other side of a rock.
+• On mobile phones and smaller screens, tapping an item in the Market now takes you directly to the details and offers, with the Buy button in full view. Before, they opened below the list, off the screen, and it seemed like nothing had happened.
+• In the MARKET, when buying items, the list now has its own scrollbar and ends at the height of the details. Choosing an item down there shows the details immediately, without needing to scroll up the page.
+• When buying a listing with several units, the −, + and ALL buttons change the quantity without the screen flickering.
+• The trainers that stay on the bridges of Hoenn, like the cyclists from Route 110, used to appear hidden underneath them. Now they appear on top, where you can find and battle them. The Pokémon that appear on a bridge also no longer start underwater.
+• Players whose computer or phone clock was behind saw "Fighting now!" in the Raid tab, but only "I'm coming!" and no Enter the Den button. Now the tab follows the game clock, and the button shows up at the right time for everyone.
+pokeAFK · pokeafk.io
+pokeAFK
+APP
+ — 25/11/2026, 09:08
+@everyone Saiu atualização nova no pokeAFK! · New pokeAFK update!
+🛠️ Notas da atualização — 25/11/2026
+✨ Novidades
+• No menu do treinador, em Contas vinculadas, junte até 4 contas suas. Entre elas você manda Pokémon do PC, itens, dinheiro, diamantes e gemas na hora, mesmo com a outra conta fora do jogo, e troca de conta com um clique em Jogar.
+• Para vincular, gere o código numa conta e digite na outra: ele muda a cada 30 segundos. Ou toque em + e escreva o nome da outra conta: se ela tiver e-mail confirmado, o código chega lá. Não chegou? Olhe no Spam ou Lixo eletrônico, ou use o código na tela.
+• O vínculo é para sempre, e cada conta entra em um grupo só. Nunca passe o seu código: quem digita o código de outra pessoa entra no grupo dela. Caiu num golpe? Fale com o suporte.
+• Não podem ser enviados: Pokémon da equipe, Poké Bolas, itens de cura, itens restritos e os diamantes Gift. Só os diamantes comprados vão.
+• Jogar troca de conta na mesma página. Na primeira vez em cada aparelho, ele pede a senha da outra conta uma vez.
+• A troca com amigos continua como sempre.
+• A Guerra de Castelo agora tem oito castelos, um em cada cidade de ginásio de Kanto: Pewter, Cerulean, Vermilion, Celadon, Fuchsia, Saffron, Cinnabar e Viridian. A bandeira de cada cidade leva você ao castelo dela.
+• Cada castelo tem a sua Sala do Tesouro, a sua caça, o seu Baú, o seu Criador e o seu Onix de Cristal.
+• A POKÉPÉDIA ganhou a página do Crystal Onix: tipo Cristal, fraquezas e resistências, golpes, status, como conseguir e por que ele não evolui.
+• Ele também aparece na página do Onix, como variante rara, na lista de Pokémon e na busca: procure por Crystal Onix ou por cristal.
+• A nova skin do momento na loja de diamantes, em Outfits, Multiverso: o Luffy Gear 5, feito por um pixel artist, com arte própria para andar, correr, surfar, pescar e mergulhar. Custa 20 diamantes e é sua para sempre, no guarda-roupa.
+• A cada poucos dias, uma skin nova ganha o destaque no topo do Multiverso. As que já passaram continuam à venda.
+• No MAPA > NPCs, aba Hoenn, aperte ROTA AUTOMÁTICA: seu treinador corre de treinador em treinador e luta no automático, como em Kanto e Johto. Em Hoenn, cada treinador leva no mínimo 65 segundos, contando a caminhada e a luta.
+• Preço por dia: Littleroot a Rustboro ₽79.800, Dewford e Granite Cave ₽84.300, Slateport a Verdanturf ₽89.600, Mt. Chimney a Fallarbor ₽94.700.
+• Rota 118 a Fortree ₽574.800, Lilycove a Mossdeep ₽962.400, Sootopolis e os mares do sul ₽1.318.700, Victory Road ₽331.500. Hoenn inteira: ₽3.535.800. Johto inteira agora sai por ₽2.796.700.
+• Quando a luta acaba antes dos 65 segundos, a faixa do topo mostra quanto falta para o próximo desafio.
+• Os treinadores na água pedem o Surf e um Pokémon do tipo Água na equipe. Sem ele, a janela da rota avisa quantos ficam de fora antes de você pagar.
+• O jogador kumaa fez um fan site não oficial da Poképédia para a comunidade chinesa. Quem abre a Poképédia em chinês vê uma faixa vermelha no alto da página com o link para o site dele.
+• Na página de cada Pokémon, os golpes por nível e por TM mostram o poder, a precisão e o que cada golpe faz no combate. No celular, cada golpe vira um cartão, sem arrastar a tabela para o lado.
+• Quando a Toca Gigantamax da sua guilda abre, uma janela avisa todo mundo da guilda que está online: o chefe do dia, a hora da luta, quantos já entraram e o FRACO CONTRA. É só clicar em ENTRAR NA TOCA.
+• A contagem sobe ao vivo: "Luta às 20:30 · 8 de 15 já entraram!".
+• O tipo que causa 4× de dano no chefe ganha o selo 4×, na janela e na aba RAID da guilda.
+• A janela aparece uma vez por raid. "Agora não" fecha de vez e, se você estiver numa batalha, ela espera a luta acabar.
+• Tem um som próprio, que dá para desligar em CONFIGURAÇÕES > ÁUDIO > Raid da guilda.
+🔧 Ajustes
+• No MUNDO e no COMÉRCIO, todo mundo conversa junto, com tradução automática. O botão ao lado do campo deixa só o seu chat, e quem marcar você com @ ainda aparece. A aba INTERNACIONAL saiu; a AJUDA fica no seu idioma.
+• O RANKING foi refeito. O Hall da Glória mostra quem lidera cada disputa e a sua posição. Novos: Poder, Jornada, Pesca, Castelos, XP da semana e Força dos clãs. Os shinies agora são dos maiores colecionadores, com a vitrine de cada um.
+• Ao conseguir o item do chefe da Invasão Lendária, você recebe a cápsula daquela espécie. Cada um dos 17 lendários tem ícone e pilha próprios na bolsa e pode ser anunciado pelo nome no RMT.
+• Na Guerra de Castelo, a bandeira agora aguenta 2000 golpes, não mais 500. Cada golpe continua tirando 1. Um ataque em massa no último minuto não derruba mais a bandeira em segundos, e a defesa tem tempo de reagir.
+• Quando uma guilda quebra a bandeira, todos os jogadores das outras guildas saem do castelo e descansam 2 minutos antes de poder voltar. O Retorno Rápido não encurta esse descanso.
+• A Poképédia abre no idioma do jogo, ou no do navegador para quem ainda não escolheu, nas 7 línguas. Pokémon, golpes e lugares aparecem com o nome oficial de cada idioma, a busca acha pelo nome no seu idioma e o idioma também pode ser trocado no alto da página.
+• Os ginásios mostram o time inteiro de cada líder, com a Elite dos Quatro e o Campeão. O guia de missões traz as 34 missões de Hoenn com os números novos, e entraram a caça dos castelos, a Raid só para quem contribuiu e a curva do treinador depois do 225.
+• Quem joga da China continental agora se conecta por uma rota mais rápida, em Hong Kong, sem precisar fazer nada. Nos testes do horário de pico, a conexão ficou de 30% a 60% mais rápida e as travadas de vários segundos sumiram. Se a rota falhar, o jogo usa o caminho de antes na hora.
+• Os Pokémon de Hoenn que vêm no Nv. 15 e no Nv. 30, capturados a partir de agora, valem bem mais no Poké Mart: um Treecko, Torchic, Mudkip ou Bagon sai por ₽64 mil, e um Zigzagoon por ₽43 mil. Os que você já tinha seguem com o preço de antes. A captura continua igual.
+✅ Correções
+• Na missão 26, As brasas da Burned Tower, as caças de Magby e de Shuckle do subsolo não contavam. Agora todas as sete caças da Burned Tower contam para os 2.000 Pokémon, e as duas aparecem em ONDE CAÇAR.
+• Na ANÁLISE DA CAÇA, o Exp. Share e os Buffs dos Pokémon mostravam um Crystal Onix como um Onix comum. Agora aparecem a arte de cristal e o nome certo.
+• Com o mouse no menu de cima, o painel com a vida do chefe da raid descia atrasado e voltava aos pulos. Agora ele desce e sobe junto com o menu. A barrinha de CAPTURA e XP parou de tremer e fica parada no canto.
+• Sem um Pokémon do tipo Água na equipe, o Surf não funciona, e a ROTA AUTOMÁTICA pulava sem explicação os treinadores do outro lado da água. Agora a janela da rota avisa quantos deles serão pulados, e o registro do jogo repete o aviso ao começar e ao terminar a rota.
+• Se a página recarregar no meio da ROTA AUTOMÁTICA (um F5, ou a atualização do jogo), a rota continua sozinha do treinador em que estava. Antes ela parava e o treinador ficava parado no mapa.
+• Uma batalha em andamento termina no automático e conta normalmente: vencida, a rota segue para o próximo; perdida, aquele treinador fica para outra tentativa.
+• Nada é cobrado de novo: o trecho continua pago até a virada do dia.
+• Na ficha do Pokémon e no laboratório de natureza, a linha do que a natureza sobe e desce, como +Ataque · −At. esp., ficava em português. Em chinês, as plaquinhas da luta (ATQ, DEF, VEL...) também. Agora as duas aparecem na língua do jogo, como +攻击 · −特攻.
+-------------------
+🛠️ Patch notes — Nov 25, 2026
+✨ New
+• In the trainer menu, under Linked accounts, join up to 4 of your accounts. Between them you can send Pokémon from the PC, items, money, diamonds and gems instantly, even with the other account out of the game, and switch accounts with a click on Play.
+• To link, generate the code on one account and enter it on the other: it changes every 30 seconds. Or tap + and write the name of the other account: if it has a confirmed email, the code will arrive there. Didn't it arrive? Check the Spam or Junk folder, or use the code on the screen.
+• The bond is forever, and each account joins only one group. Never share your code: whoever enters someone else's code joins their group. Fell for a scam? Talk to support.
+• Cannot be sent: team Pokémon, Poké Balls, healing items, restricted items, and Gift diamonds. Only purchased diamonds will go.
+• Play switches accounts on the same page. The first time on each device, it asks for the other account's password once.
+• The trade with friends continues as always.
+• The Castle War now has eight castles, one in each gym city of Kanto: Pewter, Cerulean, Vermilion, Celadon, Fuchsia, Saffron, Cinnabar, and Viridian. The flag of each city takes you to its castle.
+• Each castle has its own Treasure Room, its own hunt, its own Castle Chest, its own Breeder and its own Crystal Onix.
+• The POKÉPÉDIA now has a Crystal Onix page: Crystal type, weaknesses and resistances, moves, stats, how to get it and why it does not evolve.
+• It also appears on the Onix page as a rare variant, in the Pokémon list and in the search: look for Crystal Onix or for crystal.
+• The new skin of the moment in the diamond shop, in Outfits, Multiverse: the Luffy Gear 5, made by a pixel artist, with custom art for walking, running, surfing, fishing, and diving. It costs 20 diamonds and is yours forever, in the wardrobe.
+• Every few days, a new skin gets the spotlight at the top of the Multiverse. The ones that have already passed remain on sale.
+• In MAP > NPCs, Hoenn tab, press AUTO ROUTE: your trainer runs from trainer to trainer and fights automatically, like in Kanto and Johto. In Hoenn, each trainer takes at least 65 seconds, counting the walk and the fight.
+• Price per day: Littleroot to Rustboro ₽79,800, Dewford and Granite Cave ₽84,300, Slateport to Verdanturf ₽89,600, Mt. Chimney to Fallarbor ₽94,700.
+• Route 118 to Fortree ₽574,800, Lilycove to Mossdeep ₽962,400, Sootopolis and the southern seas ₽1,318,700, Victory Road ₽331,500. All of Hoenn: ₽3,535,800. All of Johto now goes for ₽2,796,700.
+• When the fight ends before 65 seconds, the top bar shows how much time is left for the next challenge.
+• Trainers in the water ask for Surf and a Water-type Pokémon on the team. Without it, the route window warns how many are left out before you pay.
+• The player kumaa created an unofficial fan site for Poképédia for the Chinese community. Those who open Poképédia in Chinese see a red banner at the top of the page with the link to his site.
+• On each Pokémon's page, the moves by level and by TM show the power, accuracy, and what each move does in battle. On mobile, each move turns into a card, without dragging the table sideways.
+• When the Gigantamax Den of your guild opens, a window alerts everyone in the guild who is online: the boss of the day, the time of the fight, how many have already entered and the WEAK TO. Just click ENTER THE DEN.
+• The count is live: "Fight at 20:30 · 8 out of 15 have entered!".
+• The type that deals 4× damage to the boss earns the 4× seal, in the window and in the RAID tab of the guild.
+• The window appears once per raid. "Not now" closes for good and, if you are in a battle, it waits for the fight to end.
+• There is a specific sound that can be turned off in SETTINGS > AUDIO > Guild raid.
+🔧 Changes
+• In the WORLD and in the TRADE, everyone talks together, with automatic translation. The button next to the field shows only your chat, and anyone who tags you with @ still appears. The INTERNATIONAL tab is gone; the HELP stays in your language.
+• The RANKING has been redone. The Hall of Glory shows who leads each contest and your position. New: Power, Journey, Fishing, Castles, XP of the week and Clans' strength. Shinies now go to the biggest collectors, with each one's showcase.
+• When you get the item from the Legendary Invasion boss, you receive the capsule of that species. Each of the 17 legendaries has its own icon and stack in the Bag and can be listed by name on RMT.
+• In Castle War, the flag now withstands 2000 hits, no longer 500. Each hit still takes 1. A mass attack in the last minute no longer knocks down the flag in seconds, and the defense has time to react.
+• When a guild breaks the flag, all players from other guilds leave the castle and rest for 2 minutes before being able to return. The Quick Return does not shorten this rest.
+• The Poképédia opens in the game's language, or in the browser's language for those who haven't chosen yet, in 7 languages. Pokémon, moves, and places appear with the official name of each language, the search finds by name in your language and the language can also be changed at the top of the page.
+• The gyms show the entire team of each leader, along with the Elite Four and the Champion. The mission guide brings the 34 missions of Hoenn with the new numbers, and the castle hunt has been added, the Raid only for those who contributed and the trainer curve after 225.
+• Players in mainland China now connect through a faster route, in Hong Kong, without doing anything. In peak-hour tests, the connection was 30% to 60% faster and the lags of several seconds disappeared. If the route fails, the game switches back to the previous path right away.
+• The Hoenn Pokémon that come at Lv. 15 and Lv. 30, caught from now on, are worth much more at the Poké Mart: a Treecko, Torchic, Mudkip or Bagon sells for ₽64 thousand, and a Zigzagoon for ₽43 thousand. The ones you already had keep the previous price. The catch stays the same.
+✅ Fixes
+• In mission 26, The embers of the Burned Tower, the Magby and Shuckle hunts in the underground did not count. Now all seven Burned Tower hunts count toward the 2,000 Pokémon, and both appear in WHERE TO HUNT.
+• In the HUNT ANALYSIS, the Exp. Share and the Pokémon buffs showed a Crystal Onix as a regular Onix. Now the crystal art and the correct name appear.
+• With the mouse on the top menu, the panel with the raid boss's health was lagging and bouncing back. Now it goes down and up along with the menu. The CAPTURE and XP bar stopped shaking and stays still in the corner.
+• Without a Water-type Pokémon on the team, Surf doesn't work, and the AUTO ROUTE skipped the trainers on the other side of the water without explanation. Now the route window warns how many of them will be skipped, and the game log repeats the warning at the start and end of the route.
+• If the page reloads in the middle of the AUTO ROUTE (an F5, or the game update), the route continues by itself from the trainer where it was. Before, it would stop and the trainer would stand still on the map.
+• An ongoing battle ends automatically and counts normally: if won, the route proceeds to the next; if lost, that trainer stays for another attempt.
+• Nothing is charged again: the section remains paid until the turn of the day.
+• On the Pokémon sheet and in the nature lab, the line of what the nature increases and decreases, like +Attack · −Sp. Atk., was in Portuguese. In Chinese, the fight plaques (ATK, DEF, SPD...) also. Now both appear in the language of the game, like +攻击 · −特攻.
+pokeAFK · pokeafk.io
+pokeAFK
+APP
+ — 26/11/2026, 02:59
+@everyone Saiu atualização nova no pokeAFK! · New pokeAFK update!
+🛠️ Notas da atualização — 26/11/2026
+✨ Novidades
+• Cada liga da Ranqueada agora tem o seu emblema e a sua moldura, do Bronze ao Mestre, que brilha com coroas e cristais de ametista. A moldura envolve o seu cartão no perfil e na ficha.
+• As molduras são de cada temporada (S1, S2...) e ficam liberadas para sempre a cada liga alcançada, mesmo se você cair depois. Você começa a S1 com a da sua liga atual, até Diamante. Escolha qualquer uma delas, ou nenhuma, no Guarda-Roupa.
+• Quem chegar à liga Mestre a partir de agora ganha a moldura dela e o título Mestre PvP daquela temporada, para sempre. Use no Guarda-Roupa, em Títulos.
+• Em PVP > RANQUEADA, escolha até 6 Pokémon da sua equipe ou dos favoritos ★ do PC, na ordem da luta. Ao salvar, eles ganham a estrela e ficam protegidos de venda no Poké Mart e de troca. Quem vai para a creche, o laboratório ou o mercado sai dela, e o jogo avisa antes.
+🔧 Ajustes
+• As caixas Bronze, Silver, Gold, Platinum, Diamond e Gigantamax mostram tudo o que pode vir, do Comum ao Lendário. A lista aparece nos detalhes do item no MERCADO e na BOLSA, e na página de cada caixa na Poképédia.
+• A raridade sai da mesma tabela do sorteio: Comum vem com mais frequência, Lendário é o mais difícil. Cada caixa continua dando 1 prêmio.
+✅ Correções
+• Quem deu dano na invasão lendária de 25/11 e ficou sem a tentativa de captura por um erro do servidor ganha a tentativa ao entrar no jogo. Aparece o aviso Captura do lendário disponível: escolha a bola em BOSSES > RAIDS. Mesma chance de antes, uma tentativa por conta.
+-------------------
+🛠️ Patch notes — Nov 26, 2026
+✨ New
+• Each Ranked league now has its emblem and frame, from Bronze to Master, which shines with crowns and amethyst crystals. The frame surrounds your card on the profile and in the sheet.
+• The frames are from each season (S1, S2...) and are permanently unlocked for each league reached, even if you drop afterwards. You start S1 with the one from your current league, up to Diamond. Choose any of them, or none, in the Wardrobe.
+• Anyone who reaches the Master league from now on gets its frame and the PvP Master title for that season, forever. Use it in the Wardrobe, under Titles.
+• In PVP > RANKED, pick up to 6 Pokémon from your party or from your PC favorites ★, in battle order. When you save, they get the star and are protected from sale at the Poké Mart and from trading. Any that go to the Day Care, Laboratory or market leave the team, and the game warns you first.
+🔧 Changes
+• The Bronze, Silver, Gold, Platinum, Diamond and Gigantamax boxes show everything that can come, from Common to Legendary. The list appears in the item details in the MARKET and in the BAG, and on each box's page in the Poképedia.
+• The rarity comes from the same table as the draw: Common comes more frequently, Legendary is the hardest. Each box continues to give 1 prize.
+✅ Fixes
+• Anyone who dealt damage in the 11/25 legendary invasion and lost their catch attempt to a server error gets it back on login. You'll see the notice Legendary catch available: pick the ball in BOSSES > RAIDS. Same odds as before, one attempt per account.
+pokeAFK · pokeafk.io

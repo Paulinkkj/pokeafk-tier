@@ -1,0 +1,386 @@
+🇧🇷 🗺️ Roadmap de pokeAFK
+Além das notas de atualização, aqui a equipe mostra o que está por vir:
+
+🟢 Pronto — já está no jogo
+🟡 Em produção — a equipe está trabalhando nisso
+🔵 Planejado — vem por aí, ainda sem data
+💡 Em estudo — ideias que estamos avaliando
+
+Os planos podem mudar. Tem uma ideia? Mande em ⁠🗳️・sugestoes│suggestions!
+-------------------
+🇺🇸 🗺️ pokeAFK Roadmap
+Besides patch notes, this is where staff shares what's coming next:
+
+🟢 Done — already in the game
+🟡 In progress — the team is working on it
+🔵 Planned — coming, no date yet
+💡 Under review — ideas we're evaluating
+
+Plans may change. Got an idea? Post it in ⁠Sem acesso! 
+pokeAFK
+APP
+ — 06/11/2026, 21:03
+@everyone Saiu atualização nova no pokeAFK! · New pokeAFK update!
+🛠️ Notas da atualização — 06/11/2026
+✨ Novidades
+• Loja de Celadon por andar: no 2F, um balconista de X itens e outro de HMs; no 3F, incubadoras; no 4F, a Loja de Roupas com provador. Teleportar para dentro da loja pede a insígnia da Erika.
+• X itens: +10% por 15 minutos, valendo em qualquer luta - Compre na loja de celadon.
+• Acasalamento Pokémon em Two Island (missão 44): deixe um casal com o Criador e volte depois de 24 horas para ver o resultado. A missão 45, do Meowth (Nv. 30), vem antes. As duas aparecem no MAPA em LUGARES.
+• Ovos: quando o tempo da incubadora acaba, aparece o botão CHOCAR na bolsa e na aba OVOS. O ovo só choca com você no jogo, apertando o botão.
+• Chat: botão de emojis ao lado do Enviar, e o emoji agora aparece nítido e colorido no balão de fala.
+• Não perturbe: em Configurações, aba Interação. Ligado, você não recebe convite de duelo nem pedido de troca, e quem chamou vê que você não quer ser perturbado.
+• Guilda: imagem no brasão, busca e pedido de entrada, perfil dos membros, chat da guilda com histórico, cargo Recrutador e troca de nome por 5 diamantes. Membros da sua guilda aparecem em verde no chat.
+• Convites agora chegam num cartão pequeno, um por vez. Em Configurações você escolhe quem pode convidar (Todos, Só amigos ou Ninguém) e pode bloquear um jogador.
+• Sons: em Configurações > Áudio, cada tier de captura escolhe o seu som, ou Sem som, e há um aviso novo quando um shiny aparece.
+• Mercado: agora dá para vender diamantes por ₽, e os anúncios de diamantes aparecem em destaque na Visão geral.
+• Troca: os cards de escolha do seu Pokémon mostram o IV total e o tier.
+• Analisador: os boosts ativos aparecem com o tempo que falta, e o bônus do voto entra em Boosts da sessão.
+• Discord: vincule sua conta em Redes sociais. As patch notes e os eventos do jogo agora também saem no nosso Discord.
+• POKéPÉDIA: 7 guias novos, entre eles Acasalamento, Loja de Celadon, Passe de Batalha e Guerra de Guildas, e os guias antigos revistos.
+• Roupa de Mergulhadora: a versão feminina da roupa de mergulho, liberada para quem já tem a roupa. O filtro de gênero do Guarda-roupa agora mostra também as unissex.
+🔧 Ajustes
+• Para entrar numa hunt de água é preciso a roupa de Mergulhador. No MAPA, o botão da hunt leva até a Mergulhadora; quem já tem a roupa usa VESTIR E ENTRAR, e ao sair volta a roupa de antes.
+• Quem estava numa hunt de água sem a roupa foi levado ao Centro Pokémon mais próximo. Para voltar, pegue a roupa com a Mergulhadora de Cerulean.
+• Voto no TopIdle: agora dá para votar a cada 12 horas, e o bônus de +5% de XP dura 12 horas.
+• Psychic agora é um feixe em linha reta, com alcance de 7 quadrados, no lugar do círculo. A recarga continua 5 s.
+• Caça offline: cada vez que você entra no jogo, as 24 horas de caça offline recomeçam.
+• Mercado: a taxa de 5% é arredondada para baixo. Numa venda de 1 diamante, não há taxa.
+• Cartões de lembrete: no máximo um a cada 20 minutos, e nenhum durante duelos e batalhas.
+• Convites: a espera para chamar de novo só vale depois de recusar ou ignorar. Troca aceita não faz ninguém esperar.
+• O anúncio de insígnia vencida agora aparece só na aba Mundo do chat.
+• Chat com letra nova, mais fácil de ler, e a tag da guilda sem contorno. O balão de fala ficou menor.
+• Missões de Johto e Hoenn, e as três últimas de Kanto, agora dão XP equivalente a quase 1 nível.
+• Captura em Johto e Hoenn ficou mais cara: em Johto, pelo menos ₽10.000 (₽15.000 nas linhas fortes, como Larvitar); em Hoenn, pelo menos ₽30.000 (₽45.000 nas linhas fortes).
+• XP das caças: o Chansey da Safari Zone dá menos XP, e nenhuma caça de Johto dá menos XP por abate que as de Charizard, Venusaur e Blastoise em Kanto.
+• Shiny Egg, Ovo Misterioso e outros ovos saíram do Mercado por enquanto.
+• Guildas: o nível agora vem do número de membros. Algumas guildas podem mudar de nível.
+✅ Correções
+• Celular em tema escuro: as janelas do jogo não ficam mais com campos pretos e texto sumindo.
+• Captura com o tier em Sem som não toca mais o grito do Pokémon.
+• Um ovo não choca mais duas vezes depois da caça offline.
+• Textos do jogo corrigidos onde diziam algo que mudou, e todos os textos traduzidos nos 7 idiomas.
+• Na hunt da Slowking, em Tohjo Falls, o treinador não fica mais preso numa cachoeira ao entrar.
+-------------------
+🛠️ Patch notes — Nov 6, 2026
+✨ New
+• Celadon Department Store by floor: on 2F, one clerk for X items and one for HMs; on 3F, incubators; on 4F, the Clothing Shop with a fitting room. Teleporting into the store needs Erika's badge.
+• X items: +10% for 15 minutes, valid in any battle - Buy at the Celadon store.
+• Pokémon Breeding on Two Island (quest 44): leave a pair with the Breeder and come back after 24 hours to see the result. Quest 45, Meowth's (Lv. 30), comes first. Both are in the MAP under PLACES.
+• Eggs: when the incubator's time is up, a HATCH button shows up in the bag and in the EGGS tab. An egg only hatches with you in the game, when you press it.
+• Chat: an emoji button next to Send, and emojis now show sharp and in color in the speech bubble.
+• Do not disturb: in Settings, Interaction tab. When on, you get no duel invites or trade requests, and whoever asked sees that you don't want to be disturbed.
+• Guild: an image on the crest, search and join requests, member profiles, guild chat with history, the Recruiter role and a name change for 5 diamonds. Members of your guild show in green in the chat.
+• Invites now arrive in a small card, one at a time. In Settings you choose who can invite you (Everyone, Friends only or No one) and you can block a player.
+• Sounds: in Settings > Audio, each capture tier picks its own sound, or No sound, and there is a new alert when a shiny appears.
+• Market: you can now sell diamonds for ₽, and diamond listings are highlighted on the Overview.
+• Trade: the cards for picking your Pokémon now show the total IV and the tier.
+• Analyzer: active boosts show with the time left, and the vote bonus is listed under Session boosts.
+• Discord: link your account in Social networks. Patch notes and game events now also go out on our Discord.
+• POKéPEDIA: 7 new guides, including Breeding, Celadon Store, Battle Pass and Guild War, and the old guides reviewed.
+• Diver outfit for girls: the female version of the diving outfit, unlocked for everyone who already has it. The Wardrobe's gender filter now also shows unisex outfits.
+🔧 Changes
+• To enter a water hunt you need the Diver outfit. In the MAP, the hunt’s button takes you to the Diver; if you already have the outfit, WEAR & ENTER puts it on, and when you leave your previous outfit comes back.
+• Anyone who was in a water hunt without the outfit was taken to the nearest Pokémon Center. To go back, get the outfit from the Cerulean Diver.
+• TopIdle vote: you can now vote every 12 hours, and the +5% XP bonus lasts 12 hours.
+• Psychic is now a straight beam with a range of 7 tiles instead of a circle. Its cooldown stays 5 s.
+• Offline hunting: every time you log in, the 24 hours of offline hunting start over.
+• Market: the 5% fee is rounded down. A sale of 1 diamond has no fee.
+• Reminder cards: at most one every 20 minutes, and none during duels and battles.
+• Invites: the wait before asking again only applies after a decline or no answer. An accepted trade makes no one wait.
+• Badge win announcements now show only in the chat's World tab.
+• Chat with a new, easier-to-read font, and the guild tag without the outline. Speech bubbles are smaller.
+• Johto and Hoenn quests, and the last three in Kanto, now give XP worth almost 1 level.
+• Catching in Johto and Hoenn costs more: in Johto, at least ₽10,000 (₽15,000 for strong lines like Larvitar); in Hoenn, at least ₽30,000 (₽45,000 for strong lines).
+• Hunt XP: Chansey in the Safari Zone gives less XP, and no Johto hunt gives less XP per knockout than the Charizard, Venusaur and Blastoise hunts in Kanto.
+• Shiny Egg, Mystery Egg and other eggs are off the Market for now.
+• Guilds: the level now comes from the number of members. Some guilds may change level.
+✅ Fixes
+• Phones in dark mode: game windows no longer get black fields and fading text.
+• A catch with its tier set to No sound no longer plays the Pokémon's cry.
+• An egg no longer hatches twice after offline hunting.
+• Game texts fixed where they described something that changed, and every text translated into all 7 languages.
+• In the Slowking hunt at Tohjo Falls, the trainer no longer gets stuck on a waterfall when entering.
+pokeAFK · pokeafk.io
+pokeAFK
+APP
+ — 07/11/2026, 03:48
+@everyone Saiu atualização nova no pokeAFK! · New pokeAFK update!
+🛠️ Notas da atualização — 07/11/2026
+✨ Novidades
+• Todo sábado às 16h, no coliseu. Inscreva-se em PVP, aba TORNEIO, até as 14h, quando a chave é sorteada. As lutas são manuais, e quem não estiver online na hora da luta perde por WO.
+• Na hora da luta, o jogo leva você de onde estiver, até de uma caça. Avisos no chat e na tela aos 10, 5 e 1 minuto lembram de colocar 6 Pokémon na equipe.
+• Com mais de 32 inscritos, a primeira derrota manda para a chave de baixo e só a segunda elimina, até sobrarem 32. Do 16 em diante, uma luta de cada vez, e dá para assistir.
+• Prêmios: R$ 100 no Pix para o campeão, 100 diamantes para o 2º, 60 para o 3º, 30 para o 4º e 10 do 5º ao 8º.
+• Nova missão em Two Island: a Criadora de Pássaros precisa de um Farfetch'd macho de IV Tier 3 ou melhor. Ela pede nível 50, 7 insígnias e a missão do MEOWTH de Celadon feita.
+• Quem ajuda ganha uma Incubadora Velha e passa a comprar as rações dela, que aumentam a chance de vir um ovo e de ele ser shiny.
+• O Criador abriu as portas no alto do Cape Brink, em Two Island: deixe um macho e uma fêmea do mesmo Pokémon, volte depois de 24 horas e fale com ele para ver se veio um ovo.
+• O ovo pode ser shiny. Sem ração, a chance de ovo é de 50% e nunca vem shiny; com as rações da Criadora, o ovo vai de 75% a 95% e o shiny de 1% a 3%.
+• Os ovos chocam na incubadora. Quando o tempo acaba, é só apertar CHOCAR na aba OVOS.
+• Nova missão em Celadon, A bolinha do Meowth: leve uma Pepita, uma Pérola ou uma Pérola Grande para o MEOWTH de uma senhora e depois compre uma roupa na Loja de Roupas.
+• A missão pede nível 30 e paga ₽50 mil. Quem já tinha comprado uma roupa na loja completa essa parte na hora.
+• A Loja de Celadon agora funciona por andar: X itens e HMs no 2F, incubadoras no 3F e a Loja de Roupas com provador no 4F.
+• Os X itens dão +10% num atributo por 15 minutos, em qualquer luta, e dá para usar todos ao mesmo tempo no mesmo Pokémon.
+• Na Loja de Roupas, as roupas custam de ₽50 mil a ₽1 milhão, e dá para provar antes de comprar. Os treinadores também ficam lá, por ₽1 milhão, e continuam na Loja de Diamantes, em Outfits, aba Treinadores, por 5 diamantes.
+• Para se teleportar para dentro da loja, é preciso a insígnia da Erika. Andando, ela fica aberta.
+• Vincule o seu Discord em Redes sociais e entre no servidor do pokeAFK: você ganha +5% de XP de treinador e de Pokémon, somado aos outros bônus, enquanto estiver vinculado e no servidor. Quem já tinha vinculado ganha sozinho.
+• Chegou a Coleção Zelda na Loja de Diamantes, em Outfits, aba Multiverso: Link, Zelda, Ganondorf, Skull Kid e Sheik, visuais permanentes. Cada um custa 15 diamantes, e os cinco juntos saem por 60.
+• As guildas agora sobem de nível com o XP de treinador dos membros, e cada nível libera mais 5 vagas, de 10 até 55.
+• Doe gold na aba Boost da guilda: cada ₽1 milhão doado dá +1% de XP de treinador e de Pokémon para todos os membros, até +10% com ₽10 milhões.
+• O menu ganhou EVENTOS: o torneio, o Passe de Batalha e o voto no mesmo lugar, e as novidades do jogo em cards que levam você direto para o que mudou.
+🔧 Ajustes
+• Os ovos agora só são sorteados com você online: o casal sai falando com o Criador, e os ovos prontos abrem no botão CHOCAR.
+• O Shiny Egg e o Ovo Misterioso ficam fora do mercado por enquanto.
+• As caças em mar aberto agora são feitas surfando, sem roupa de mergulho. Nas águas rasas, a roupa continua.
+-------------------
+🛠️ Patch notes — Nov 7, 2026
+✨ New
+• Every Saturday at 4 PM, at the coliseum. Sign up for PVP, tab TOURNAMENT, by 2 PM, when the key is drawn. The battles are manual, and those who are not online at the time of the battle lose by WO.
+• At the time of the battle, the game takes you from wherever you are, even from a hunt. Alerts in the chat and on the screen at 10, 5, and 1 minute remind you to put 6 Pokémon on the team.
+• With more than 32 entrants, a first loss sends you to the lower bracket and only a second one knocks you out, until 32 are left. From the last 16 on, one fight at a time, and everyone can watch.
+• Prizes: $20 in USDT for the champion, 100 Diamonds for 2nd, 60 for 3rd, 30 for 4th and 10 for 5th to 8th.
+• New quest on Two Island: the Bird Breeder needs a male Farfetch'd of IV Tier 3 or better. She asks for level 50, 7 badges and Celadon's MEOWTH quest done.
+• Whoever helps gets an Old Incubator and can buy her feeds, which raise the chance of an egg and of it being shiny.
+• The Pokémon Breeder opened his doors at the top of Cape Brink, on Two Island: leave a male and a female of the same Pokémon, come back after 24 hours and talk to him to see if there's an egg.
+• The egg can be shiny. Without feed, the egg chance is 50% and it's never shiny; with the Bird Breeder's feeds, the egg goes from 75% to 95% and shiny from 1% to 3%.
+• Eggs hatch in the incubator. When the time is up, just press HATCH in the EGGS tab.
+• New quest in Celadon, Meowth’s little ball: bring a Nugget, a Pearl or a Big Pearl to a lady's MEOWTH, then buy an outfit at the Clothing Shop.
+• The quest asks for level 30 and pays ₽50,000. If you had already bought an outfit at the shop, that part is done at once.
+• The Celadon Department Store now works floor by floor: X items and HMs on 2F, incubators on 3F and the Clothing Shop with a fitting room on 4F.
+• X items give +10% to one stat for 15 minutes, in any battle, and you can use them all at once on the same Pokémon.
+• At the Clothing Shop, outfits cost from ₽50,000 to ₽1 million, and you can try them on before buying. Trainers are there too, for ₽1 million, and are still in the Diamond Shop, under Outfits, Trainers tab, for 5 Diamonds.
+• To teleport inside the store, you need Erika's badge. On foot, it's open.
+• Link your Discord in Social media and join the pokeAFK server: you get +5% trainer and Pokémon XP, on top of other bonuses, while linked and on the server. Those already linked get it automatically.
+• The Zelda Collection is in the Diamond Shop, under Outfits, Multiverse tab: Link, Zelda, Ganondorf, Skull Kid and Sheik, permanent looks. Each costs 15 Diamonds, and all five together cost 60.
+• Guilds now level up with their members' Trainer XP, and each level opens 5 more slots, from 10 up to 55.
+• Donate gold in the guild's Boost tab: every ₽1 million donated gives +1% trainer and Pokémon XP to all members, up to +10% with ₽10 million.
+• The menu now has EVENTS: the tournament, the Battle Pass and the vote in one place, and the game's news in cards that take you straight to what changed.
+🔧 Changes
+• Eggs are now only rolled while you're online: the pair comes out when you talk to the Pokémon Breeder, and ready eggs open with the HATCH button.
+• The Shiny Egg and the Mystery Egg are off the market for now.
+• Open-sea hunts are now done surfing, with no diving suit. In shallow water, the suit stays.
+pokeAFK · pokeafk.io
+pokeAFK
+APP
+ — 08/11/2026, 05:30
+@everyone Saiu atualização nova no pokeAFK! · New pokeAFK update!
+🛠️ Notas da atualização — 08/11/2026
+🔧 Ajustes
+• Cada vitória contra o Campeão sorteia os drops separadamente: você pode receber vários itens. A chance de Golden Candy é 3% em Kanto, 6% em Johto e 9% em Hoenn.
+• Nas três Ligas: Heart Scale 50%, Incubadora Rápida 10%, Boss Token 0,1%, Exp. Share 1% e TM Box 1%.
+• Há também 10% de chance de receber um pacote de 100 AFK Balls. Os prêmios garantidos da primeira vitória continuam valendo.
+• Psybeam tem 3 segundos de recarga e Future Sight, 6 segundos. Future Sight marca o local e acerta após 2,5 segundos. O preparo continua curto, permitindo agir antes do impacto. Poder dos golpes e atributos dos Pokémon preservados.
+• Treinadores e Pokémon com Doce Dourado têm uma progressão mais longa após o nível 100. Níveis e percentuais de XP já conquistados são preservados. O bônus de Treinador experiente e o Exp. Share continuam funcionando.
+• Johto tem selvagens até o nível 175 e Lance no 173. Hoenn abre no nível 200, com selvagens de 175 a 275 e Wallace no 288. Ginásios e treinadores de rota acompanham a escala de suas Ligas. Outland abre no nível 300. Os passes das Ligas continuam necessários.
+✅ Correções
+• Quem voltava depois de muitas horas caçando offline ficava preso em CALCULANDO A SUA CAÇA. Agora a caça offline é calculada em poucos segundos, mesmo depois de 24 horas fora e com o PC cheio.
+-------------------
+🛠️ Patch notes — Nov 8, 2026
+🔧 Changes
+• Each victory over the Champion rolls each drop separately, so you can receive multiple items. The Golden Candy chance is 3% in Kanto, 6% in Johto and 9% in Hoenn.
+• In all three Leagues: Heart Scale 50%, Fast Incubator 10%, Boss Token 0.1%, Exp. Share 1% and TM Box 1%.
+• There is also a 10% chance to receive a bundle of 100 AFK Balls. The guaranteed first-victory rewards still apply.
+• Psybeam has a 3-second cooldown and Future Sight a 6-second cooldown. Future Sight marks a location and strikes after 2.5 seconds. Its short preparation still lets you act before impact. Move power and Pokémon stats are unchanged.
+• Trainers, and Pokémon that have received Golden Candy, now have a longer progression after level 100. Existing levels and XP percentages are preserved. The Seasoned trainer bonus and Exp. Share still work.
+• Johto has wild Pokémon up to level 175 and Lance at 173. Hoenn opens at level 200, with wild Pokémon from 175 to 275 and Wallace at 288. Gyms and route Trainers follow their League’s level scale. Outland opens at level 300. League passes are still required.
+✅ Fixes
+• Who returned after many hours hunting offline got stuck on CALCULATING YOUR HUNT. Now the offline hunt is calculated in a few seconds, even after 24 hours away and with the PC full.
+pokeAFK · pokeafk.io
+pokeAFK
+APP
+ — 08/11/2026, 15:10
+@everyone Saiu atualização nova no pokeAFK! · New pokeAFK update!
+🛠️ Notas da atualização — 08/11/2026
+✨ Novidades
+• A missão Bem-vindo a Johto ganha um ovo viajante: aqueça-o nas caças da região e conheça lugares diferentes antes de apresentar o bebê ao Professor Elm.
+• Ajude a Fazenda Moomoo a trazer Malhada, Pintada e Estrela de volta pela porteira. Aproxime-se por trás para conduzi-las; as vacas que voltaram ficam guardadas no seu progresso.
+• Continue a campanha da Rocket ou da Polícia em Goldenrod. Vença as 15 lutas do 2F e use os esconderijos do 3F para mexer nos quatro painéis durante a ronda do Sentinela.
+• A missão disponível depende do lado escolhido em Kanto. Cada lado tem seus próprios aliados e adversários.
+• Se o Sentinela pegar você, haverá uma batalha e o retorno à escada. Os painéis já concluídos ficam salvos.
+• A recompensa final inclui 100 AFK Balls, 30 Hiperpoções e 100 Reviver vinculados.
+• Ofereça gold, diamantes ou os dois por um anúncio. Confira os detalhes do Pokémon ou item, o valor oferecido, a taxa de 5% e quanto o vendedor recebe antes de confirmar.
+• Acompanhe suas ofertas enviadas e recebidas. O vendedor pode aceitar ou recusar; o comprador pode cancelar enquanto a oferta estiver pendente.
+• A aba Histórico abre nas últimas vendas de todos os jogadores. Alterne para Meu histórico para consultar somente suas compras e vendas.
+🔧 Ajustes
+• A caça de Gengar em Kanto mantém até seis selvagens por treinador, com Hypnosis e Dream Eater. Derrotá-los concede 15% menos XP ao treinador e aos Pokémon.
+• O remédio secreto de Cianwood e A trilha da Liga agora concedem 50% de um nível de XP. A prova do Covil concede 25%. Dinheiro e itens permanecem iguais.
+• Veja mais negociações de uma vez, com ícones de itens e Pokémon. Use os filtros no topo e abra uma venda para conferir seus detalhes e valores.
+✅ Correções
+• Pokémon controlados automaticamente deixam de gastar Dream Eater em alvos acordados e ajustam a aproximação aos golpes que conseguem usar.
+• Os encontros selvagens de Kanto e das Ilhas Sevii agora trazem apenas Pokémon da Pokédex de Kanto. Altering Cave volta a ter Zubat nos encontros do mapa.
+• As caçadas de Gengar e Golem continuam disponíveis. Pokémon já capturados permanecem com seus treinadores.
+-------------------
+🛠️ Patch notes — Nov 8, 2026
+✨ New
+• Welcome to Johto now includes a travelling egg: warm it up in the region’s hunts and visit different places before showing the baby to Professor Elm.
+• Help Moomoo Farm guide Spotty, Dapple and Star back through the gate. Approach from behind to steer them; cows already returned are saved in your progress.
+• Continue the Team Rocket or Police campaign in Goldenrod. Win all 15 battles on 2F, then use the hiding spots on 3F to work on the four panels during the Sentinel’s patrol.
+• The available mission depends on the side you chose in Kanto. Each side has its own allies and opponents.
+• If the Sentinel catches you, you’ll battle and return to the stairs. Completed panels stay saved.
+• The final reward includes 100 AFK Balls, 30 Hyper Potions and 100 Revives, all bound.
+• Offer gold, diamonds or both for a listing. Before confirming, review the Pokémon or item details, your offer, the 5% fee and how much the seller receives.
+• Track your sent and received offers. The seller can accept or decline; the buyer can cancel while the offer is pending.
+• The History tab opens with the latest sales from all players. Switch to My history to view only your own purchases and sales.
+🔧 Changes
+• The Gengar hunt in Kanto keeps up to six wild Pokémon per Trainer, with Hypnosis and Dream Eater. Defeating them grants Trainers and Pokémon 15% less XP.
+• Cianwood's secret medicine and The League trail now each grant 50% of a level's XP. The Den's trial grants 25%. Money and items remain unchanged.
+• See more trades at once, with item and Pokémon icons. Use the filters at the top and open a sale to check its details and amounts.
+✅ Fixes
+• Automatically controlled Pokémon no longer waste Dream Eater on awake targets and adjust their approach to the moves they can use.
+• Wild encounters in Kanto and the Sevii Islands now feature only Pokémon from the Kanto Pokédex. Zubat returns to map encounters in Altering Cave.
+• The Gengar and Golem hunts remain available. Pokémon already caught stay with their Trainers.
+pokeAFK · pokeafk.io
+@everyone Saiu atualização nova no pokeAFK! · New pokeAFK update!
+🛠️ Notas da atualização — 08/11/2026
+✨ Novidades
+• O Cassino de Celadon está aberto: jogue nas máquinas, acumule fichas e troque na Sala de Prêmios. Escolha entre três níveis de aposta e confira os prêmios antes de jogar.
+• Use o botão TROCAR na máquina para abrir a Sala de Prêmios.
+• Depois do Doce Dourado e do nível 300, a Semente de Arceus libera a progressão do Pokémon até o nível 1000. Continue ganhando XP para subir de nível.
+• O efeito é permanente e acompanha o Pokémon em trocas e vendas. O nível do treinador continua limitando a progressão.
+• Cai dos bosses: 0,01% abaixo do nível 400, 1% no 400, 2% no 500, 3% no 750 e 4% em Rayquaza e Mewtwo.
+🔧 Ajustes
+• Bosses passam a oferecer Incubadora Rápida, pacotes de 100 AFK Balls e Exp. Share. Pepita, Pérola Grande e Pedaço de Estrela saem da tabela.
+• As chances de TM Box, Incubadora Rápida, AFK Balls, Escama Coração, Doce Dourado e Exp. Share crescem gradualmente com o nível do boss.
+• Cada prêmio tem seu próprio sorteio: uma vitória pode dar vários itens. O pacote de AFK Balls entrega 100 de uma vez.
+• Fragmento de Mega Stone e Shiny Egg mantêm suas chances anteriores. Consulte a tabela de cada boss antes de lutar.
+-------------------
+🛠️ Patch notes — Nov 8, 2026
+✨ New
+• The Celadon Game Corner is open: play the machines, collect chips and exchange them in the Prize Room. Choose from three bet levels and check the prizes before playing.
+• Use the EXCHANGE button on the machine to open the Prize Room.
+• After Golden Candy and level 300, Arceus Seed unlocks Pokémon progression up to level 1000. Keep earning XP to level up.
+• The effect is permanent and stays with the Pokémon through trades and sales. The Trainer’s level still limits progression.
+• Drops from bosses: 0.01% below level 400, 1% at 400, 2% at 500, 3% at 750 and 4% from Rayquaza and Mewtwo.
+🔧 Changes
+• Bosses now offer Fast Incubators, bundles of 100 AFK Balls and Exp. Share. Nugget, Big Pearl and Star Piece are removed from the table.
+• The chances of TM Box, Fast Incubator, AFK Balls, Heart Scale, Golden Candy and Exp. Share increase gradually with the boss’s level.
+• Each reward has its own roll: one victory can award multiple items. The AFK Ball bundle gives 100 at once.
+• Mega Stone Shard and Shiny Egg keep their previous chances. Check each boss’s table before fighting.
+pokeAFK · pokeafk.io
+pokeAFK
+APP
+ — 09/11/2026, 05:33
+@everyone Saiu atualização nova no pokeAFK! · New pokeAFK update!
+🛠️ Notas da atualização — 09/11/2026
+🔧 Ajustes
+• Stomp e Spark atingem os inimigos ao redor; Tri Attack dispara três faixas; Sludge explode no impacto e Smog cobre um corredor. Cross Chop, Pin Missile, ViceGrip, Rolling Kick e Comet Punch também alcançam vários inimigos.
+• Megahorn, Wing Attack e Low Kick agora avançam acertando os inimigos no trajeto e terminam num espaço livre. Os avanços respeitam paredes e os limites da luta. Os golpes também mudam para os outros Pokémon que os aprendem.
+• Night Shade agora lança uma bola fantasma por até 5 passos, com o caminho marcado no chão. Cada inimigo no trajeto recebe dano uma vez. A bola continua após atingir um alvo e para nas paredes.
+-------------------
+🛠️ Patch notes — Nov 9, 2026
+🔧 Changes
+• Stomp and Spark hit nearby enemies; Tri Attack fires three lanes; Sludge explodes on impact and Smog covers a corridor. Cross Chop, Pin Missile, ViceGrip, Rolling Kick and Comet Punch also hit multiple enemies.
+• Megahorn, Wing Attack and Low Kick now dash forward, hitting enemies along the path and ending on a free tile. Dashes respect walls and battle boundaries. These changes also apply to other Pokémon that learn the moves.
+• Night Shade now launches a ghostly orb up to 5 tiles, with its path marked on the ground. Each enemy along the path takes damage once. The orb continues after hitting a target and stops at walls.
+pokeAFK · pokeafk.io
+pokeAFK
+APP
+ — 09/11/2026, 16:28
+@everyone Saiu atualização nova no pokeAFK! · New pokeAFK update!
+🛠️ Notas da atualização — 09/11/2026
+✨ Novidades
+• Músicas de GBA acompanham os lugares e as batalhas quando você ativa o som. Música e efeitos têm ajustes separados em Configurações → Áudio. O som fica desligado por padrão.
+-------------------
+🛠️ Patch notes — Nov 9, 2026
+✨ New
+• GBA music accompanies the places and battles when you turn on the sound. Music and effects have separate adjustments in Settings → Audio. The sound is off by default.
+pokeAFK · pokeafk.io
+@everyone Saiu atualização nova no pokeAFK! · New pokeAFK update!
+🛠️ Notas da atualização — 09/11/2026
+✨ Novidades
+• O menu Bônus de live permite vincular sua Twitch e sua Kick. Nos canais parceiros configurados, os pontos do canal podem ser trocados por bônus no jogo.
+-------------------
+🛠️ Patch notes — Nov 9, 2026
+✨ New
+• The live Bonus menu allows you to link your Twitch and your Kick. In the configured partner channels, channel points can be exchanged for in-game bonuses.
+pokeAFK · pokeafk.io
+@everyone Saiu atualização nova no pokeAFK! · New pokeAFK update!
+🛠️ Notas da atualização — 09/11/2026
+✨ Novidades
+• A máquina ganhou os botões Chances e Histórico. Cada um abre a sua tela, e o Histórico mostra os seus giros, vendas e trocas dos últimos 30 dias.
+• Cada linha tem a hora, o que aconteceu e quanto mexeu no seu dinheiro. Dá para filtrar por giros, vendas ou trocas.
+• A partir do nível 90, conheça os cientistas no laboratório de Elm e visite o tanque do Mewtwo. A missão libera o refino dos seus Pokémon de +1 a +10.
+• Somente Pokémon acima do nível 80: uma vaga, 12 horas por etapa. O Pokémon fica com o técnico, fora da equipe e do PC, até você retirá-lo. A retirada o devolve ao PC.
+• Cada etapa custa 100 materiais da espécie e ₽1.000.000. Acrescenta 1 IV extra em cada atributo, separado dos IVs originais, podendo ultrapassar 31. Confira o Poder atual e após o Boost antes de confirmar.
+• O contador fica acima do Acelerador de Partícula, disponível após o depósito. Compre uma unidade por ₽250.000 e use Acelerar agora para concluir a espera sem pagar novamente taxa e pedras. Quando pronto, retire o Pokémon para o PC.
+• O card da ficha mostra Poder e classe de IV, sem HP atual. Filtre por IV mínimo, Tier e origem Equipe/PC. O saldo segue a Bolsa; Atributos começa recolhido. Pedras, valor e prazo ficam em Requisitos.
+• O guia Como funciona usa os ícones da Bolsa e do jogo: Pokébola, PC, relógio, informações e os símbolos de cada atributo, com IV original e bônus separados. Os sprites dos Pokémon voltaram a aparecer no seletor.
+• Nos seis atributos da ficha, o IV exibido inclui o Boost:31 original com+10 aparece como41/31. O tooltip explica os valores. Tier, porcentagem, barras e radar continuam baseados nos IVs originais.
+🔧 Ajustes
+• No Cassino de Celadon, cada giro custa ₽5.000 e você escolhe quantos quer seguidos: 1, 5, 10, 20, 50, 100 ou até 1.000. Cada giro tem o seu próprio sorteio e o seu prêmio.
+• Cada giro roda na máquina, um depois do outro, e o botão PARAR interrompe quando você quiser. O giro rápido só deixa cada volta mais curta. No fim, a máquina mostra quantos giros saíram, o que você ganhou e o resultado.
+• As apostas de ₽25.000 e ₽100.000 saíram: para apostar mais, é só jogar mais giros.
+• O botão de vender da máquina agora abre uma tela com cada item ganho, quanto você tem e quanto vale. Venda um item, só uma parte dele ou tudo de uma vez.
+• O preço da máquina é o do balconista da Poké Mart. Quando um item vale mais no MERCADO, entre jogadores, a tela marca em verde: você pode guardar e vender lá.
+• Os prêmios raros aparecem na mesma tela com o valor do MERCADO e continuam na mochila.
+• Os 5 giros de cortesia da missão Jogue por mim agora têm um sorteio próprio a cada giro, com prêmios em dinheiro de até ₽25.000.
+• A chance de cada prêmio aparece na própria máquina enquanto os giros de cortesia durarem.
+• O Boost do Pokémon aparece em um selo verde logo após o nome, também nas trocas, no mercado e nos cards do chat.
+✅ Correções
+• No manual, Destiny Bond cria uma aura azul por 4 segundos e devolve 50% do HP perdido em cada golpe direto ao qual seu Pokémon sobreviver. Recarga de 20 segundos.
+• O dano recebido continua inteiro. Se o golpe derrubar seu Pokémon, não há reflexo. Veneno, recoil e outros reflexos também não ativam o efeito.
+• Lendários, míticos, bosses e bandeiras de guerra não recebem esse reflexo. Um adversário comum pode ser derrotado pelo dano devolvido.
+• Só capturas reais marcam Capturado. Inicial, evolução, ovos, recompensas, compras e trocas marcam Visto. A primeira captura mostra um aviso por 10 segundos com a EXP recebida, também registrada na Pokédex.
+-------------------
+🛠️ Patch notes — Nov 9, 2026
+✨ New
+• The machine now has Odds and History buttons, each opening its own screen. History shows your spins, sales and exchanges from the last 30 days.
+• Each entry shows the time, what happened and how your money changed. Filter by spins, sales or exchanges.
+• From level 90, meet the scientists in Elm’s laboratory and visit Mewtwo’s tank. The quest unlocks refinement for your Pokémon from +1 to +10.
+• Only Pokémon above level 80 are eligible: one slot, 12 hours per stage. Your Pokémon stays with the technician, outside your party and PC, until collected. Collecting returns it to your PC.
+• Each stage costs 100 of the species’ materials and ₽1,000,000. It adds 1 extra IV to every stat, separate from the original IVs and able to exceed 31. Check Power before and after the Boost before confirming.
+• The timer sits above the Particle Accelerator, available after deposit. Buy one for ₽250,000 and use Accelerate now to finish the wait without paying the fee or stones again. When ready, collect your Pokémon to the PC.
+• The summary card shows Power and IV class, without current HP. Filter by minimum IV, Tier and Party/PC. The balance uses the Bag’s style; Stats starts collapsed. Stones, cost and time are grouped under Requirements.
+• The How it works guide uses Bag and game icons: Poké Ball, PC, clock, information and each stat’s symbol, with original IVs and bonuses shown separately. Pokémon sprites are visible in the selector again.
+• All six summary stats display IVs including Boost: an original 31 with +10 appears as 41/31. The tooltip explains the values. Tier, percentage, bars and radar still use the original IVs.
+🔧 Changes
+• In the Celadon Casino, each spin costs ₽5,000 and you choose how many you want in a row: 1, 5, 10, 20, 50, 100 or even 1,000. Each spin has its own draw and its own prize.
+• Each spin rolls in the machine, one after the other, and the STOP button interrupts whenever you want. The fast spin only makes each round shorter. In the end, the machine shows how many spins came out, what you won, and the result.
+• The ₽25,000 and ₽100,000 stakes have been removed. To wager more, simply play more spins.
+• The machine’s Sell button now opens a list of every prize, how many you own and its value. Sell a single item, part of a stack or everything at once.
+• The machine pays the same price as the Poké Mart clerk. If an item is worth more in the player MARKET, its value is marked in green so you can keep it and sell it there.
+• Rare prizes appear on the same screen with their MARKET value and remain in your Bag.
+• The 5 free spins from the Play for Me quest now each have their own draw, with cash prizes of up to ₽25,000.
+• The machine displays each prize’s odds while you still have free spins available.
+• Your Pokémon’s Boost appears in a green badge right after its name, including in trades, the market and chat cards.
+✅ Fixes
+• In manual mode, Destiny Bond creates a blue aura for 4 seconds and reflects 50% of the HP lost to each direct hit your Pokémon survives. Cooldown: 20 seconds.
+• Incoming damage is not reduced. If the hit knocks out your Pokémon, no damage is reflected. Poison, recoil and other reflections do not trigger the effect either.
+• Legendary and Mythical Pokémon, bosses and war flags are immune to this reflection. A regular opponent can be knocked out by the reflected damage.
+• Only actual catches mark a Pokémon as Caught. Starters, evolutions, eggs, rewards, purchases and trades mark it as Seen. Your first catch shows a 10-second notice with the EXP earned, also recorded in the Pokédex.
+pokeAFK · pokeafk.io
+@everyone Saiu atualização nova no pokeAFK! · New pokeAFK update!
+🛠️ Notas da atualização — 09/11/2026
+✨ Novidades
+• Calculadoras à venda no balcão de eletrônicos de Celadon, no 5º andar: Simples por 250.000, Intermediária por 1.000.000 e Avançada por 2.500.000 de dinheiro do jogo. O item chega à Bolsa: use sem consumir e consulte enquanto estiver com ele.
+• A Simples mostra histórico, sorte acumulada, chance da próxima bola, médias e comparação entre bolas. A Intermediária acrescenta o limite de bolas até a garantia. A Avançada acrescenta a estimativa de tempo.
+• A melhor calculadora na Bolsa inclui os recursos dos modelos anteriores. O seletor começa na bola mais usada para aquela espécie e categoria. A taxa própria mostra o resultado das suas tentativas registradas.
+• Ao comprar uma melhor, o preço inteiro é cobrado. A antiga continua na Bolsa e pode ser anunciada no mercado pelo preço que você escolher, com a taxa normal de 5%.
+• Anunciar retira o aparelho da Bolsa e os recursos que dependem dele. Cancelar o anúncio ou recebê-lo de volta restaura esses recursos. Usar não consome a calculadora.
+• A calculadora informa; ela não aumenta chances. A média ajuda a planejar, mas você pode capturar com menos ou mais bolas. A garantia em bolas não garante um prazo para encontrar o Pokémon.
+-------------------
+🛠️ Patch notes — Nov 9, 2026
+✨ New
+• Calculators for sale at the electronics counter in Celadon, on the 5th floor: Simple for 250,000, Intermediate for 1,000,000, and Advanced for 2,500,000 in game money. The item goes to the Bag: use without consuming and check while you have it.
+• Simple shows history, accumulated luck, the next ball's chance, averages and ball comparisons. Intermediate adds the ball limit for a guaranteed capture. Advanced adds the time estimate.
+• The best calculator in the Stock Exchange includes features from previous models. The selector starts at the most used ball for that species and category. The own rate shows the result of your recorded attempts.
+• Upgrading costs the full price. Your old calculator stays in the Bag and can be listed in the market at your chosen price, with the usual 5% fee.
+• Listing a calculator removes it from the Bag and disables the features that depend on it. Cancel the listing or get the item back to restore those features. Using a calculator does not consume it.
+• The calculator provides information; it does not improve your odds. Averages help you plan, but you may catch with fewer or more balls. A guarantee in balls does not guarantee when you will encounter the Pokémon.
+pokeAFK · pokeafk.io
+@everyone Saiu atualização nova no pokeAFK! · New pokeAFK update!
+🛠️ Notas da atualização — 09/11/2026
+✨ Novidades
+• Nova missão Nv.35 em Celadon, após A bolinha do Meowth: entregue 5 pedras evolutivas, um Magnemite e um Voltorb ao programador no 3º andar. Depois compre uma calculadora no 5º andar e receba ₽250.000 de volta uma vez. Compras anteriores no balcão também valem.
+🔧 Ajustes
+• Cada TM Box dá 1 TM aleatório entre 20 ataques, com 5% de chance para cada um. Confira todas as opções na Poképédia.
+✅ Correções
+• Corrigida a travada ao começar a andar nos ginásios, nas Ligas e no PvP. Ao terminar a abertura ou entrar outro Pokémon, segurar a direção mantém o movimento sem precisar apertar várias vezes.
+-------------------
+🛠️ Patch notes — Nov 9, 2026
+✨ New
+• New Lv.35 quest in Celadon, after Meowth’s little ball: deliver 5 evolution stones, a Magnemite and a Voltorb to the programmer on the 3rd floor. Then buy a calculator on the 5th floor for a one-time ₽250,000 refund. Earlier purchases at the counter count too.
+🔧 Changes
+• Each TM Box gives you 1 random TM from 20 attacks, each with a 5% chance. See all the options in the Poképedia.
+✅ Fixes
+• Fixed the freeze when you start moving in Gyms, Leagues and PvP. After the opening animation or when another Pokémon enters, holding a direction keeps you moving without repeated presses.
+pokeAFK · pokeafk.io
