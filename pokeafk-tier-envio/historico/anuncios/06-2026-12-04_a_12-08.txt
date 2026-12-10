@@ -1,0 +1,128 @@
+🛠️ Notas da atualização — 04/12/2026
+✨ Novidades
+• Agora a Pedra do Rei evolui o Tyrogue em qualquer nível, e você escolhe o resultado: Hitmonlee, Hitmonchan ou Hitmontop. Use pela BOLSA ou pela ficha do Pokémon. Subir de nível continua evoluindo como antes, pelo Ataque e pela Defesa.
+• As caças de Hariyama, Lairon, Mawile, Medicham, Aggron e Metagross agora são num mapa aberto, sem escadas nem passagens apertadas. Os níveis, os Pokémon e o loot continuam iguais, e a bola no MAPA continua na Victory Road. Quem estava caçando lá, online ou offline, continua caçando no mapa novo.
+• Quando um Pokémon passa para +11 ou mais no Reator, todo mundo vê em MUNDO: "Fulano refinou TYRANITAR +11 no Reator! (ver ficha)", com o cartão do Reator no canto da tela e a ficha do Pokémon como saiu de lá. Falha ou queda de nível não aparece.
+• Na lista de Pokémon da Sobrevivência, cada um aparece na cor e com as estrelas da sua raridade, os lendários em dourado, e o que acabou de sair dos baús vem marcado como NOVO.
+• Filtros novos: Shiny, Favoritos (marque com a estrela no cartão do Pokémon), raridade e ordem por Nº, Nome, Raridade, Obtidos recentemente ou Mais usados. O botão Limpar volta ao começo.
+🔧 Ajustes
+• No Cassino de Celadon, a máquina agora tem só giros grátis: 5 por dia, e os do castelo para a guilda dona. O giro pago de ₽5.000 e o pote saíram.
+• As fichas que você já tem continuam valendo na Sala de Prêmios, pelo botão TROCAR da máquina ou com os atendentes.
+• Os giros de cortesia de Seu Nilo continuam iguais, e a tela Chances mostra os prêmios do giro grátis.
+• O golpe Psychic deixou de ser a faixa de 3 casas e agora atinge todos num círculo de 3 casas em volta de quem usa, como o Earthquake. Ele avisa antes de cair, então dá para sair do círculo a tempo.
+• A recarga passou de 5 para 6 segundos, e o poder e o efeito continuam os mesmos. Vale para todos os Pokémon que usam Psychic, como Alakazam, Espeon, Gardevoir, Starmie e Metagross.
+• A captura do Aerodactyl ficou bem mais leve: o preço de captura caiu para menos da metade, e a captura garantida (VIP) chega em cerca de metade do tempo de antes. O Aerodactyl shiny acompanha. Quem já estava tentando não perde nada: as bolas já jogadas continuam contando.
+✅ Correções
+• As 719 contas que entraram quando o servidor voltou da manutenção de 03/12 ficaram sem a caça offline. Ela foi refeita: EXP, capturas, shinies e drops chegam sozinhos (o drop pode ter pago as bolas e poções gastas). Se a caça offline não for calculada a tempo no login, a EXP chega logo depois.
+• A raid de 02/12 devia ser gratuita, mas cobrou a entrada. Cada jogador recebe de volta o ₽ exato que pagou para entrar nela, uma vez só, direto no saldo, com um aviso no registro do jogo.
+• A Ranqueada não junta mais duas pessoas com mais de 300 de ELO de diferença (antes eram até 600). As lutas ficam mais parelhas: quem está no topo não cai mais contra alguém muito abaixo para ganhar quase nada e perder muito.
+• A fila continua procurando primeiro o ELO mais perto do seu e abre a diferença aos poucos enquanto você espera, agora só até 300.
+• Com o Game Boy aberto, o jogo não troca mais você de canal sozinho para equilibrar os canais. E quando sai uma versão nova e a página recarrega, a partida termina como no PARAR antes, com moedas, bilhetes e baú guardados.
+• Se a internet cair por um instante ou você trocar de canal com o Game Boy aberto, a partida da Sobrevivência fica pausada e continua de onde parou quando o jogo volta. Se a conta for aberta em outro lugar, ela termina como no PARAR, com moedas, bilhetes e baú guardados.
+• Quando a Sobrevivência demorava para carregar, o jogo dizia que não deu para abrir, mesmo ainda carregando. Agora ele recarrega sozinho uma vez e, se ainda demorar, mostra Tentar de novo e Fechar. Se carregar nesse meio tempo, o modo abre sozinho.
+• A aba NOVIDADES desenhava todos os cards e todos os mapas de uma vez, e em alguns aparelhos o jogo caía para 1 FPS. Agora ela abre com as 30 mais recentes, o botão Ver mais novidades mostra mais 30, e os mapas dos cards só são desenhados quando aparecem na tela.
+• Revisamos as telas mais usadas do jogo em chinês. No ranking e na guilda, a posição agora aparece como 第1名, e o alcance dos golpes, os castelos, as Megas e os nomes de Pokémon e cidades que faltavam também estão em chinês.
+• O poder do Pokémon agora é 战力 e o poder do golpe é 威力, para não confundir. Líder do time, do ginásio e da guilda também têm cada um o seu nome.
+• Joga em chinês e viu um texto estranho? Mande o print no nosso Discord.
+-------------------
+🛠️ Patch notes — Dec 4, 2026
+✨ New
+• Now the King's Rock evolves Tyrogue at any level, and you choose the result: Hitmonlee, Hitmonchan, or Hitmontop. Use it from the BAG or from the Pokémon's sheet. Leveling up continues to evolve as before, based on Attack and Defense.
+• The hunts for Hariyama, Lairon, Mawile, Medicham, Aggron, and Metagross are now in an open map, without stairs or tight passages. The levels, the Pokémon, and the loot remain the same, and the ball on the MAP remains in Victory Road. Those who were hunting there, online or offline, continue hunting in the new map.
+• When a Pokémon reaches +11 or more in the Reactor, everyone sees in WORLD: "Fulano refined TYRANITAR +11 in the Reactor! (view card)", with the Reactor card in the corner of the screen and the Pokémon's card as it came out of there. Failure or level drop does not appear.
+• In the Survival Pokémon list, each one appears in the color and with the stars of its rarity, the legendary ones in gold, and the one that just came out of the chests is marked as NEW.
+• New filters: Shiny, Favorites (mark with the star on the Pokémon card), rarity and order by No., Name, Rarity, Recently Obtained or Most Used. The Clear button goes back to the beginning.
+🔧 Changes
+• In the Celadon Casino, the machine now only has free spins: 5 per day, and the ones from the castle for the guild owner. The paid spin of ₽5,000 and the pot are gone.
+• The tokens you already have are still valid in the Prize Room, through the EXCHANGE button on the machine or with the attendants.
+• The courtesy spins from Mr. Nilo remain the same, and the Chances screen shows the prizes from the free spin.
+• The Psychic move is no longer a 3-tile range and now hits everyone in a 3-tile circle around the user, like Earthquake. It warns before it falls, so you can get out of the circle in time.
+• The recharge went from 5 to 6 seconds, and the power and effect remain the same. This applies to all Pokémon that use Psychic, such as Alakazam, Espeon, Gardevoir, Starmie, and Metagross.
+• The capture of Aerodactyl has become much easier: the capture price has dropped to less than half, and the guaranteed capture (VIP) takes about half the time it did before. The shiny Aerodactyl is included. Those who were already trying lose nothing: the balls already thrown continue to count.
+✅ Fixes
+• The 719 accounts that logged in as the server came back from the 03/12 maintenance missed their offline hunt. It was replayed: EXP, captures, shinies and drops arrive on their own (the drops may have paid for the balls and potions spent). If your offline hunt isn’t calculated in time at login, its EXP arrives right after.
+• The 02/12 raid should have been free, but it charged an entry fee. Every player gets back the exact ₽ they paid to enter it, once, straight into their balance, with a notice in the game log.
+• The Ranked mode no longer matches two players with more than 300 ELO difference (before it was up to 600). The fights become more balanced: those at the top no longer face someone much lower to gain almost nothing and lose a lot.
+• The queue continues looking for the closest ELO to yours and gradually opens the gap while you wait, now only up to 300.
+• With the Game Boy open, the game no longer switches channels by itself to balance the channels. And when a new version comes out and the page reloads, the match ends like in STOP before, with coins, tickets, and chest saved.
+• If the internet goes down for a moment or you change the channel with the Game Boy open, the Survival match is paused and continues from where it left off when the game returns. If the account is opened elsewhere, it ends like in STOP, with coins, tickets, and chest saved.
+• When Survival took a long time to load, the game said it couldn't open, even while still loading. Now it reloads by itself once and, if it still takes a while, it shows Try again and Close. If it loads in the meantime, the mode opens by itself.
+• The NEWS tab used to draw all the cards and all the maps at once, and on some devices the game would drop to 1 FPS. Now it opens with the 30 most recent, the See more news button shows 30 more, and the maps of the cards are only drawn when they appear on the screen.
+• We reviewed the game's most used screens in Chinese. In the ranking and the guild, your place now shows as 第1名, and the move ranges, castles, Megas and the Pokémon and city names that were missing are in Chinese too.
+• A Pokémon's power is now 战力 and a move's power is 威力, so they don't get mixed up. The team, gym and guild leaders each have their own name too.
+• Playing in Chinese and found an odd text? Send a screenshot on our Discord.
+pokeAFK · pokeafk.io
+pokeAFK
+APP
+ — 08/12/2026, 05:24
+@everyone Saiu atualização nova no pokeAFK! · New pokeAFK update!
+🛠️ Notas da atualização — 08/12/2026
+✨ Novidades
+• No Centro de Instrução, o Quadro de Tarefas mostra todo dia quatro Pokémon da Outland: um mais fraco e três do seu nível. Derrote, capture ou leve Pokémon: cada tarefa vale 25 pontos, que compram a Outland Box. Dá para trocar as tarefas uma vez por dia.
+• No cume do Monte Sombrio, na Outland, o Altar Star Sign (treinador Nv. 200) eleva um Pokémon do Star Sign 1 ao 5. Ele ganha atributos e uma aura que cresce a cada nível.
+• Para subir, sacrifique dois Pokémon exatamente iguais a ele (evolução não conta), com IV igual ou maior e o mesmo nível de Star Sign. Para um shiny, os dois também precisam ser shiny.
+• Cada nível soma ao multiplicador de atributos: +10%, +25%, +45%, +70% e +100% no Star Sign 5. Um shiny com Star Sign 1 fica com ×1,6.
+• Cada etapa custa gold, Poeira Estelar e, do Star Sign 3 em diante, Pedaço de Estrela. O Star Sign vai junto com o Pokémon na troca e no mercado e aparece no PC, na ficha e no perfil.
+• No Santuário das Estrelas, a Guardiã da Cratera leva você até a cratera onde a estrela caiu. No Altar da Estrela, você sacrifica Pokémon do PC junto com ₽, e toda oferenda volta com um prêmio.
+• Cada oferenda leva pelo menos um Pokémon e volta com Nuggets, Pérolas Grandes ou Pedaços de Estrela, às vezes mais do que você pôs. E pode sair um raro: Escama Coração, AFK Balls, Doce Dourado, Boss Token, Incubadora Rápida, TM Box, Exp. Share, Ovo Raro ou Shiny Egg.
+• Os raros maiores têm garantia: a barra de cada um enche com o peso oferecido e, ao chegar em 100%, o prêmio sai com certeza. A barra zera quando o prêmio dela sai. O botão Repetir faz até 200 oferendas de uma vez.
+• A missão já está aberta. Fale com sua mãe em Pallet Town. Ao concluir a missão, você recebe a Semente de Arceus e o Passe de Outland.
+• A partir do nível 300, o AUTO mostra os itens disponíveis para o Pokémon que está caçando. Marque os Itens X que quiser renovar em qualquer região e escolha a ordem dos golpes de cada Pokémon elegível na Outland ou na Frontier.
+• Depois que a ordem começa a ser usada, as edições valem na próxima caça. Ataques básicos não gastam PP.
+• Na BOLSA, clique na estrela de um loot para favoritá-lo. O VENDER LOOT do Poké Mart deixa os favoritos na bolsa, e um novo botão, LOOT FAVORITADO, vende só eles, com a mesma confirmação de lista e preço.
+• No Poké Mart agora são três vendas de uma vez: LOOT NA BOLSA, PEDRAS NA BOLSA e LOOT FAVORITADO.
+• Bolas, poções, Reviver, pedras, itens vinculados e o que uma missão ativa pede continuam fora de todas as vendas de uma vez.
+🔧 Ajustes
+• Os itens X de Celadon (Ataque, Defesa, Ataque Esp., Defesa Esp. e Velocidade) voltam a funcionar em Kanto, Johto e Hoenn, no PvP, na raid e na guerra. Na Outland e na Batalha da Fronteira só vale o X Total, vendido nos balcões de lá, e só nas caças. Os dois nunca somam.
+• O Thunder agora cai 0,3 segundo depois de marcar o quadrado no chão, quase na hora. E chega o Discharge: um choque em volta de quem usa, que pega todos num círculo de 2 casas.
+• Discharge tem 80 de poder, 30% de chance de paralisar e recarga de 5 segundos. Jolteon, Magneton, Ampharos e Raichu aprendem no nível 40 ou antes; Manectric no 36, Electabuzz no 34, Raikou no 54, e os outros Pokémon de Choque também. Quem já passou do nível pode reaprender com uma Escama Coração.
+• A Estrela cadente agora sai direto com o Jirachi, no cume do Monte Sombrio, a partir do nível 240, sem fazer O santuário das estrelas antes. Ao terminar, o altar e o caldeirão da Vigia das Estrelas abrem. A Inscrição na Batalha da Fronteira agora aparece como nível 275.
+• Um Pokémon com a Semente de Arceus foi tocado por Deus, e as regiões comuns não são mais para ele: fora da Outland ele ganha só 10% de XP. Na Outland, ganha tudo. Pokémon sem semente não muda.
+• Ao usar a semente, Arceus aparece e ilumina o Pokémon. Antes de confirmar, a janela avisa do corte.
+• O treinador continua subindo em qualquer lugar. Acima do nível 300, cada nível de treinador pede mais XP.
+• Um Pokémon tocado por Arceus não recebe o bônus de Treinador experiente: um treinador alto não sobe ele mais rápido.
+• O Altar agora avisa que cada oferenda queima os Pokémon e o ₽ para sempre. Os botões ×10, ×50 e ×200 pedem confirmação mostrando quantos Pokémon saem do PC, e o Repetir nunca pega um Pokémon Tier 1 nem acima do nível 100.
+• Na Batalha da Fronteira, a faixa mais difícil dá mais XP por abate e chega no pico com menos abates: 3.000 na 300, 2.850 na 320, 2.700 na 340, 2.575 na 360 e 2.450 na 380. O teto de XP por hora não mudou, e na mesma faixa todas as caças pagam igual.
+• No Mercado pelo celular, o menu lateral agora também tem a faixa IV total, em FAIXAS, entre Nível e Preço. Escreva o IV mínimo e o máximo que quer ver, de 0 a 186, e a lista mostra só esses Pokémon.
+• Antes essa faixa só aparecia no computador. A Classe de IV, de T1 a T5, continua lá para quem prefere filtrar por Tier.
+• O Pokémon recebido numa troca entre jogadores agora pode ir para uma das suas contas vinculadas depois das primeiras 24h, para você caçar com ele lá. A trava de 72h vai junto: até o fim dela, ele continua sem poder ser trocado nem anunciado no Mercado (RMT), em qualquer conta.
+✅ Correções
+• Em inglês e nas outras línguas, abrir o Relógio da Ancoragem pela bolsa ou pela placa do salão da Outland podia congelar o jogo até fechar a janela, mais ainda em contas com muitas caças liberadas. Agora a janela abre na hora e o jogo continua normal.
+• Alguns treinadores da Outland que também têm missão abriam a janela da missão em vez da batalha, mesmo com a missão bloqueada pelo nível ou já feita. Agora eles lutam, e a rota comprada passa por eles. A janela da missão só aparece quando ela está pronta para pegar ou em andamento.
+• Com o Reviver automático ligado, o Pokémon que você escolheu volta à luta toda vez que desmaia, mesmo que caia de novo sem derrubar ninguém. Desde domingo ele ficava caído e o próximo do time lutava no lugar.
+-------------------
+🛠️ Patch notes — Dec 8, 2026
+✨ New
+• In the Training Center, the Task Board shows four Outland Pokémon every day: one weaker and three of your level. Defeat, catch or bring Pokémon: each task is worth 25 points, which buy the Outland Box. You can swap the tasks once a day.
+• On the summit of Monte Sombrio, in Outland, the Star Sign Altar (trainer Lv. 200) raises a Pokémon from Star Sign 1 to 5. It gains stats and an aura that grows with each level.
+• To level up, sacrifice two Pokémon exactly the same as it (evolution does not count), with IV equal to or greater and the same level of Star Sign. For a shiny, both also need to be shiny.
+• Each level adds to the attribute multiplier: +10%, +25%, +45%, +70%, and +100% at Star Sign 5. A shiny with Star Sign 1 has ×1.6.
+• Each step costs gold, Stardust and, from Star Sign 3 on, Star Piece. The Star Sign goes with the Pokémon in trades and on the Market and shows in the PC, on its sheet and in the profile.
+• In the Sanctuary of the Stars, the Guardian of the Crater takes you to the crater where the star fell. At the Star Altar, you sacrifice Pokémon from the PC along with ₽, and every offering returns with a prize.
+• Each offering takes at least one Pokémon and returns with Nuggets, Big Pearls or Star Pieces, sometimes more than you put in. And a rare one can come out: Heart Scale, AFK Balls, Golden Candy, Boss Token, Quick Incubator, TM Box, Exp. Share, Rare Egg or Shiny Egg.
+• The larger rares have a guarantee: the bar of each one fills up with the offered weight and, when it reaches 100%, the prize comes out for sure. The bar resets when its prize comes out. The Repeat button makes up to 200 offerings at once.
+• The quest is already open. Talk to your mother in Pallet Town. Completing the quest earns you the Arceus Seed and the Outland Pass.
+• From level 300, AUTO shows the items available to the Pokémon that is hunting. Tick the X items you want renewed in any region and choose the move order for each eligible Pokémon in Outland or the Frontier.
+• Once the order is in use, edits apply from the next hunt. Basic attacks do not spend PP.
+• In the BAG, click a loot item's star to make it a favorite. The Poké Mart's SELL LOOT leaves favorites in the bag, and a new button, FAVORITE LOOT, sells only them, with the same list and price confirmation.
+• The Poké Mart now has three sell-all options: LOOT IN BAG, STONES IN BAG and FAVORITE LOOT.
+• Balls, potions, Revives, stones, bound items and what an active quest asks for stay out of every sell-all.
+🔧 Changes
+• Celadon's X items (Attack, Defense, Sp. Attack, Sp. Defense and Speed) work again in Kanto, Johto and Hoenn, in PvP, raids and war. In Outland and the Battle Frontier only the X All counts, sold at the counters there, and only in hunts. The two never stack.
+• Thunder now strikes 0.3 seconds after the square is marked on the ground, almost instantly. And here comes Discharge: a shock around the user that hits everyone in a 2-tile circle.
+• Discharge has 80 power, a 30% chance to paralyze and a 5-second cooldown. Jolteon, Magneton, Ampharos and Raichu learn it at level 40 or earlier; Manectric at 36, Electabuzz at 34, Raikou at 54, and the other Electric-type Pokémon too. Those past the level can relearn it with a Heart Scale.
+• The Falling Star now comes straight from Jirachi, on the summit of Monte Sombrio, from level 240, without The Star Sanctuary first. Once done, the altar and the Star Watcher's cauldron open. The Battle Frontier Registration now shows level 275.
+• A Pokémon with the Arceus Seed has been touched by God, and the common regions are no longer for it: outside of the Outland it gains only 10% of XP. In the Outland, it gains everything. Pokémon without a seed does not change.
+• When you use the seed, Arceus appears and lights up the Pokémon. Before you confirm, the window warns about the XP cut.
+• The trainer keeps leveling up anywhere. Above level 300, each trainer level requires more XP.
+• A Pokémon touched by Arceus does not get the Experienced Trainer bonus: a high-level trainer does not level it up faster.
+• The Altar now warns that every offering burns the Pokémon and the ₽ forever. The ×10, ×50 and ×200 buttons ask for confirmation, showing how many Pokémon leave your PC, and Repeat never takes a Tier 1 Pokémon or one above level 100.
+• In the Battle Frontier, a harder band gives more XP per knockout and reaches the peak with fewer knockouts: 3,000 in the 300, 2,850 in the 320, 2,700 in the 340, 2,575 in the 360 and 2,450 in the 380. The XP per hour ceiling is unchanged, and every hunt in a band pays the same.
+• In the Market on mobile, the side menu now has the Total IV range too, under RANGES, between Level and Price. Type the lowest and highest IV you want to see, from 0 to 186, and the list shows only those Pokémon.
+• Before, this range only showed on desktop. The IV class, from T1 to T5, is still there if you'd rather filter by Tier.
+• A Pokémon received in a trade between players can now go to one of your linked accounts after the first 24 hours, so you can hunt with it there. The 72-hour lock goes with it: until it ends, it still cannot be traded or listed on the Market (RMT), on any account.
+✅ Fixes
+• In English and other languages, opening the Anchoring Clock from the Bag or from the sign in the Outland hall could freeze the game until the window was closed, especially on accounts with many hunts unlocked. Now the window opens right away and the game keeps running.
+• Some Outland trainers who also have a quest opened the quest window instead of the battle, even when the quest was locked by level or already done. Now they fight, and the bought route goes through them. The quest window only shows when the quest is ready to take or in progress.
+• With the automatic Revive turned on, the Pokémon you chose goes back into the fight every time it faints, even if it falls again without knocking anything out. Since Sunday it stayed down and the next one on the team fought instead.
+pokeAFK · pokeafk.io
