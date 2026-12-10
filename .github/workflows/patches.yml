@@ -1,0 +1,39 @@
+# Recebe os patches que o robô do n8n grava em entrada/, publica no site e atualiza dados e impacto.
+name: Patches do Discord
+on:
+  push:
+    branches: [main]
+    paths: ['entrada/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: site
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --omit=dev --no-audit --no-fund
+        working-directory: extrator
+      - name: Conferir e gravar os patches
+        run: node ferramentas/receber-patches.js
+      - name: Atualizar os dados da Poképédia (só troca se a auditoria aprovar)
+        run: node atualizar.js || echo "::warning::Auditoria reprovou ou o pokeafk.io não respondeu; o site segue com os dados anteriores."
+        working-directory: extrator
+      - name: Impacto na tier list
+        run: node ferramentas/impacto.js
+      - name: Gravar no repositório
+        run: |
+          git config user.name "pokeafk-robo"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A dados.js patches.js estado historico entrada
+          git diff --cached --quiet && exit 0
+          git commit -m "Patch do Discord publicado ($(date -u +%Y-%m-%dT%H:%MZ))"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
