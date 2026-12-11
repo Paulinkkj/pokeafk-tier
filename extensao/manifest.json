@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "pokeAFK · Minha conta",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Mostra no site da tier list o seu bônus de XP, a caça atual e as suas bolas, lidos da tela do pokeAFK. Só lê; nada sai do seu navegador.",
   "permissions": [
     "storage"

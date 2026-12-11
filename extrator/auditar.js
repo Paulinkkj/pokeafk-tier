@@ -19,8 +19,15 @@ const checar = (cond, msg) => (cond ? ok : falhas).push(msg);
 
 // 1) leitura
 checar(!(L._leia_me.nao_encontradas || []).length, 'Todas as tabelas do jogo foram encontradas' + (L._leia_me.nao_encontradas?.length ? ': faltam ' + L._leia_me.nao_encontradas.join(', ') : ''));
-const constantes = ['treinadorMultAbate', 'xpAlem100Taxa', 'estagio', 'critico', 'multiHit', 'confusaoFalha', 'sementeKeep', 'classeIv', 'natureza', 'ordemNatureza', 'xpPorCacaLista', 'treinadorPorAbate', 'nivelRegiao'];
+const constantes = ['precoBolas', 'treinadorMultAbate', 'xpAlem100Taxa', 'estagio', 'critico', 'multiHit', 'confusaoFalha', 'sementeKeep', 'classeIv', 'natureza', 'ordemNatureza', 'xpPorCacaLista', 'treinadorPorAbate', 'nivelRegiao'];
 const semConst = constantes.filter(k => L.constantes?.[k] === undefined);
+{ // Calculadora de captura: as 5 bolas com valor, o gasto que garante a bola e a margem do jogo por dia.
+  const pb = L.constantes?.precoBolas || {}, cap = L.config?.capture || {}, ps = cap.profitSchedule || {};
+  const bolasOk = ['poke-ball', 'great-ball', 'net-ball', 'ultra-ball', 'afk-ball'].every(k => pb[k] > 0) && pb['poke-ball'] < pb['great-ball'] && pb['great-ball'] < pb['net-ball'] && pb['net-ball'] < pb['ultra-ball'] && pb['ultra-ball'] < pb['afk-ball'];
+  checar(bolasOk, `Valor das bolas na captura em ordem crescente (${['poke-ball', 'great-ball', 'net-ball', 'ultra-ball', 'afk-ball'].map(k => pb[k]).join(' < ')})`);
+  checar(cap.certainAt > 1 && cap.shiny > 0 && cap.shinyCatch && cap.ivCatch?.iv1 > 0 && cap.ivCatch?.iv100 && typeof ps.start === 'string' && ps.from > 0 && ps.to > 0 && typeof ps.stepPerDay === 'number',
+    `Regras da captura completas (bola certa com ${cap.certainAt}× o preço, shiny, IV, margem ${ps.from} → ${ps.to})`);
+}
 checar(!semConst.length, 'Todas as constantes do código foram encontradas' + (semConst.length ? ': faltam ' + semConst.join(', ') : ''));
 const bonusEsperados = ['vip', 'boostXp', 'discord', 'live', 'castelo', 'cla', 'guildaMax'];
 const semBonus = bonusEsperados.filter(k => L.constantes?.bonusXp?.[k] === undefined);

@@ -6,8 +6,9 @@
 <title>Patch Notes · Tier list pokeAFK</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#191410">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Pixelify+Sans:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap">
 <style>
 /* Mesma base visual da tier list (cabeçalho vermelho, Inter no texto, Pixelify Sans só no nome do site).
    Cada categoria tem uma cor e um símbolo, para ler o patch de relance: ▼ nerf, ▲ buff, ⚙ ajuste, ✦ novidade, ✓ correção. */
@@ -120,23 +121,17 @@ details.orig summary{cursor:pointer;padding:12px 16px;font:700 18px var(--ft);mi
 details.orig div{white-space:pre-wrap;padding:0 16px 16px;font-size:15px;color:var(--ink)}
 footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 32px;font-size:14px;color:var(--mut)}
 </style>
+<link rel="stylesheet" href="tema.css?v=15">
 </head>
 <body>
 <header class="top band">
   <div class="in">
-    <h1><img class="logo" src="apple-touch-icon.png" alt="" width="180" height="180">Tier list pokeAFK</h1>
+    <h1><img class="logo" src="logo-quadro.png" alt="" width="192" height="192">Tier list pokeAFK</h1>
     <p class="src">Patch notes do canal #anuncios do Discord do pokeAFK</p>
   </div>
-  <nav aria-label="Seções">
-    <a href="index.html#tier">Tier list</a>
-    <a href="index.html#ginasios">Ginásios e Liga</a>
-    <a href="index.html#farm">Farm</a>
-    <a href="index.html#xp">XP</a>
-    <a href="index.html#dex">Pokédex</a>
-    <a href="index.html#tm">TMs</a>
-    <a href="patches.html" aria-current="page">Patch Notes</a>
-  </nav>
+  <nav id="menu" aria-label="Seções"></nav>
 </header>
+<script src="menu.js?v=15"></script>
 <main class="dupla">
   <nav class="hist" aria-label="Histórico de patches">
     <label class="menu">Escolha o anúncio <select id="escolha"></select></label>
@@ -147,9 +142,9 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 32px;font-size:14p
 </main>
 <footer>A separação em buff, nerf, ajuste, novidade e correção é uma leitura do anúncio. Em caso de dúvida, vale o anúncio original.</footer>
 
-<script src="dados.js?v=14"></script>
-<script src="sprites.js?v=14"></script>
-<script src="patches.js?v=14"></script>
+<script src="dados.js?v=15"></script>
+<script src="sprites.js?v=15"></script>
+<script src="patches.js?v=15"></script>
 <script>
 const D = self.DADOS, S = self.SPRITES || {}, P = self.PATCHES || [];
 const $ = id => document.getElementById(id);

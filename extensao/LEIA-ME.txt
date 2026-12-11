@@ -4,6 +4,8 @@ O que faz
 - Com o pokeAFK aberto numa aba, lê da tela, a cada 5 segundos: nível e dinheiro do treinador,
   Pokémon principal, quantidade de cada Poké Ball, buffs de mundo e a Análise da Caça
   (caça atual, ₽ e XP por hora, bônus de XP de cada fonte, abates, drops e gastos).
+- Quando você abre o PC, lê também a sua equipe (espécie, nível, shiny, IVs, natureza e Boost).
+  A extensão guarda a última equipe lida: abra o PC de novo quando a equipe mudar.
 - Na aba "Minha conta" do site da tier list, mostra esses números e as calculadoras com eles.
 
 O que NÃO faz
@@ -19,5 +21,10 @@ Como instalar (Chrome, Edge, Brave ou Opera)
 5. Abra o pokeAFK e, uma vez por sessão, abra o ANALISADOR (tecla H) para a Análise da Caça
    aparecer na página. Pode fechar depois: ela continua atualizando.
 6. Abra o site da tier list na aba "Minha conta".
+
+Como atualizar (para quem já tinha instalado)
+1. Apague os arquivos da pasta antiga e descompacte a versão nova no mesmo lugar.
+2. Em chrome://extensions, clique no botão de recarregar da extensão (a setinha circular).
+3. Recarregue a aba do pokeAFK.
 
 No celular não funciona: o Chrome do celular não aceita extensões.

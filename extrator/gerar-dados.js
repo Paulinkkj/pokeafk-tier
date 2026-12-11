@@ -50,6 +50,9 @@ const captura = {
   curve: cap.curve, first: cap.first, groups: cap.groups, speciesSale: cap.speciesSale, regionSale: cap.regionSale,
   regionFloor: cap.regionFloor, profitTo: cap.profitSchedule?.to, caughtLevel: C.caughtLevel, caughtMaxLevel: C.caughtMaxLevel,
   maxLevel: C.maxLevel, caughtStageLevel: C.caughtStageLevel, caughtRegionLevel: C.caughtRegionLevel, tier: L.tiersCaptura,
+  // Calculadora de captura: preço do shiny, de IV Tier 1/IV100 e de espécies especiais; gasto que garante a bola; margem do jogo por dia.
+  shiny: cap.shiny, shinyCatch: cap.shinyCatch, speciesCatch: cap.speciesCatch, ivCatch: cap.ivCatch, certainAt: cap.certainAt,
+  profitSchedule: cap.profitSchedule, bolas: L.constantes.precoBolas,
 };
 
 // slot = [espécie, peso, forma, [nível mín, nível máx] do slot]. main/hand/mode decidem a caça "de referência"

@@ -6,8 +6,9 @@
 <title>Tier list pokeAFK</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#191410">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Pixelify+Sans:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap">
 <style>
 /* VOICE everyday: a player's reference, quick to scan between hunts
    IDEA the Pokédex handheld: red shell on top, the PC box of ranked Pokémon below
@@ -67,7 +68,7 @@ select,input{font:16px var(--fb);min-height:44px;padding:8px 10px;border:1.5px s
 .ccard dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:15px}.ccard dt{color:var(--mut)}.ccard dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .ccard ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}.ccard li{display:flex;justify-content:space-between;gap:8px}.ccard li span:last-child{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
 .ccard .note{margin:8px 0 0}
-.chip[hidden]{display:none}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.meus:empty{display:none}.meus{margin:0 0 18px}.meus h2{margin-bottom:4px}
+.chip[hidden]{display:none}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}details.como{margin:0 0 8px;border:0;padding:0}details.como summary{font-weight:600;font-size:15px;min-height:36px}.meus:empty{display:none}.meus{margin:0 0 18px}.meus h2{margin-bottom:4px}
 .ccard li small{display:block;font-weight:400}.ccard ol{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}.ccard ol li{display:flex;justify-content:space-between;gap:8px}.ccard ol li>span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
 .ccard .chip{margin-top:10px}
 .mtab input[type=number]{width:6em}.mtab td{vertical-align:middle}
@@ -162,29 +163,26 @@ nav{gap:2px}nav a{padding:10px 7px;font-size:15px}
 }
 @media(prefers-reduced-motion:no-preference){.chip{transition:border-color .12s}#det{transition:transform .2s,visibility .2s}}
 </style>
+<link rel="stylesheet" href="tema.css?v=15">
 </head>
 <body>
 <header class="top band">
   <div class="in">
-    <h1><img class="logo" src="apple-touch-icon.png" alt="" width="180" height="180">Tier list pokeAFK</h1>
+    <h1><img class="logo" src="logo-quadro.png" alt="" width="192" height="192">Tier list pokeAFK</h1>
     <p class="src" id="src">Dados da <a href="https://pokeafk.io/pokepedia/">Poképédia do pokeAFK</a></p>
   </div>
-  <nav aria-label="Seções">
-    <a href="#tier" id="n-tier">Tier list</a>
-    <a href="#ginasios" id="n-ginasios">Ginásios e Liga</a>
-    <a href="#farm" id="n-farm">Farm</a>
-    <a href="#xp" id="n-xp">XP</a>
-    <a href="#dex" id="n-dex">Pokédex</a>
-    <a href="#tm" id="n-tm">TMs</a>
-    <a href="#xpfarm" id="n-xpfarm">XP + Farm</a>
-    <a href="#conta" id="n-conta">Minha conta</a>
-    <a href="patches.html" id="n-patch">Patch Notes</a>
-  </nav>
+  <nav id="menu" aria-label="Seções"></nav>
 </header>
+<script src="menu.js?v=15"></script>
 <main>
   <div class="ctl golpes" id="golpes"><div class="grupo"><span id="r-modo">Golpes</span><div class="regs" id="modo" role="group" aria-labelledby="r-modo">
-    <button data-v="natural">Naturais</button><button data-v="tm">+ HMs e TMs</button>
+    <button data-v="natural">Naturais</button><button data-v="loja">+ HMs</button><button data-v="tm">+ HMs e TMs</button>
   </div></div><p class="note" id="modonota"></p></div>
+  <section id="v-inicio" aria-labelledby="n-inicio" hidden>
+    <div class="inicio-hero"><img src="logo-quadro.png" alt="" width="192" height="192"><div><h2>Bem-vindo à galeria</h2><p id="ini-sub">Tier list, caças, captura e patch notes do pokeAFK, com os números do próprio jogo.</p></div></div>
+    <div class="quadros" id="inicio"></div>
+  </section>
+
   <section id="v-tier" aria-labelledby="n-tier">
     <div class="ctl">
       <div class="grupo"><span id="r-crit">Classificar por</span><div class="regs" id="crit" role="group" aria-labelledby="r-crit">
@@ -217,34 +215,11 @@ nav{gap:2px}nav a{padding:10px 7px;font-size:15px}
     <div class="card" id="gdet" style="margin-top:16px"></div>
   </section>
 
-  <section id="v-farm" aria-labelledby="n-farm" hidden>
-    <div class="ctl">
-      <label for="freg">Região<select id="freg"><option value="">Todas as regiões</option></select></label>
-      <label for="ftipo">Fracos contra o tipo<select id="ftipo"><option value="">Qualquer tipo</option></select></label>
-      <label for="fnivel">Nível do seu Pokémon<input id="fnivel" type="number" min="1" inputmode="numeric" placeholder="Qualquer" style="width:9em"></label>
-      <label for="fbusca">Buscar<input id="fbusca" type="search" placeholder="Pokémon" autocomplete="off"></label>
-    </div>
-    <p class="note">₽ por abate = soma de (chance de cada drop × preço de venda ao balconista), pela regra de loot do jogo em cada caça: taxa de loot, nível do selvagem, teto de ₽ por abate, corte da caça e bônus de venda da região. Cada Pokémon vale o que dá na melhor caça dele (região e nível escolhidos). P.Market = quanto o balconista paga pelo Pokémon capturado nessa caça. Com o nível do seu Pokémon preenchido, ficam apagados os que só aparecem em caças acima dele. Toque num Pokémon para ver os drops e o ₽ em cada caça.</p>
-    <div id="fmeus" class="meus"></div>
-    <h2>O que caçar</h2>
-    <div id="ftiers"></div>
-  </section>
-
-  <section id="v-xp" aria-labelledby="n-xp" hidden>
-    <div class="ctl">
-      <div class="grupo pkbusca" data-sel="xpk" data-vazio="Nenhum (só XP por abate)"><label for="xpk-b">Seu Pokémon</label><select id="xpk" hidden><option value="">Nenhum (só XP por abate)</option></select></div>
-      <label for="xreg">Região<select id="xreg"><option value="">Todas as regiões</option></select></label>
-      <label for="xtipo">Fracos contra o tipo<select id="xtipo"><option value="">Qualquer tipo</option></select></label>
-      <label for="xnivel">Nível do seu Pokémon<input id="xnivel" type="number" min="1" inputmode="numeric" placeholder="Qualquer" style="width:9em"></label>
-      <label for="xshiny" style="display:flex;align-items:center;gap:6px;align-self:end;min-height:40px"><input id="xshiny" type="checkbox">Shiny (atributos ×1,5)</label>
-      <label for="xbusca">Buscar<input id="xbusca" type="search" placeholder="Pokémon" autocomplete="off"></label>
-    </div>
-    <p class="note">XP por abate = a regra do jogo: XP base da espécie × nível ÷ 7 × 0,25 (Chansey e Blissey dão menos; piso por região), com o ajuste de XP de cada caça (Hoenn, Johto e algumas de Kanto), na média dos níveis da caça. Com o seu Pokémon escolhido, o número vira o XP/h estimado numa simulação de 30 min de caça (atributos, golpes, recarga, esquiva, bando); ela não conta o tempo andando entre os bandos, então tende a dar um pouco acima do Analisador. Só Kanto, Johto e Hoenn: Outland, Fronteira, Orre e Nightmare têm regra de XP própria que o site ainda não copia. Bônus (VIP, live, Exp. Share, treinador experiente) ficam de fora. Toque num Pokémon para ver a XP em cada caça.</p>
-    <p class="st" id="xst" role="status"></p>
-    <div id="xmeus" class="meus"></div>
-    <h2>O que caçar</h2>
-    <div id="xtiers"></div>
-  </section>
+  <!-- Filtros internos do ranking de espécies (antigas abas Farm e XP): a aba Caças preenche estes campos. -->
+  <div hidden>
+    <select id="freg"><option value="">Todas as regiões</option></select><select id="ftipo"><option value="">Qualquer tipo</option></select><input id="fnivel" type="number"><input id="fbusca" type="search">
+    <select id="xpk"><option value="">Nenhum</option></select><select id="xreg"><option value="">Todas as regiões</option></select><select id="xtipo"><option value="">Qualquer tipo</option></select><input id="xnivel" type="number"><input id="xshiny" type="checkbox"><input id="xbusca" type="search">
+  </div>
 
   <section id="v-dex" aria-labelledby="n-dex" hidden>
     <div class="ctl">
@@ -268,11 +243,11 @@ nav{gap:2px}nav a{padding:10px 7px;font-size:15px}
 
   <section id="v-xpfarm" aria-labelledby="n-xpfarm" hidden>
     <div class="ctl">
-      <div class="grupo pkbusca" data-sel="xfpk" data-vazio=""><label for="xfpk-b">Seu Pokémon</label><select id="xfpk" hidden><option value="">Escolha</option></select></div>
+      <div class="grupo pkbusca" data-sel="xfpk" data-vazio="Nenhum"><label for="xfpk-b">Seu Pokémon</label><select id="xfpk" hidden><option value="">Nenhum</option></select></div>
       <label for="xfnivel">Nível<input id="xfnivel" type="number" min="1" max="1000" inputmode="numeric" placeholder="ex.: 80" style="width:7em"></label>
       <label for="xfbonus">Bônus de XP (%)<input id="xfbonus" type="number" min="0" max="500" step="0.1" inputmode="decimal" placeholder="0" style="width:7em"></label>
       <label for="xftreinador">Nível do treinador<input id="xftreinador" type="number" min="1" max="1000" inputmode="numeric" placeholder="igual" style="width:7em"></label>
-      <label for="xfreg">Região<select id="xfreg"><option value="">Kanto, Johto e Hoenn</option><option value="kanto">Kanto</option><option value="johto">Johto</option><option value="hoenn">Hoenn</option></select></label>
+      <label for="xfreg">Região<select id="xfreg"><option value="">Todas as regiões</option></select></label>
       <label class="chk" for="xfshiny"><input id="xfshiny" type="checkbox"> Shiny (atributos ×1,5)</label>
       <label class="chk" for="xfacima"><input id="xfacima" type="checkbox"> Incluir caças acima do nível dele</label>
       <div class="grupo"><span id="r-xfpri">Prioridade</span><div class="regs" id="xfpri" role="group" aria-labelledby="r-xfpri">
@@ -280,26 +255,70 @@ nav{gap:2px}nav a{padding:10px 7px;font-size:15px}
       </div></div>
       <button type="button" id="xfconta" class="chip" hidden>Usar o meu Pokémon (Minha conta)</button>
     </div>
-    <p class="note">Para o seu Pokémon no nível informado, simula 30 min em cada caça de Kanto, Johto e Hoenn (golpes de farm dele, atributos, recarga, esquiva, bando) e junta a XP/h e o ₽/h do loot. A nota mistura os dois conforme a prioridade: XP só a XP, Dinheiro só o ₽, Equilíbrio metade de cada (cada um comparado com a melhor caça da lista). Outland, Fronteira, Orre e Nightmare têm regra de XP própria que o site ainda não copia. O ₽/h é o loot, sem descontar poções.</p>
+    <p class="note">A prioridade vale para a aba inteira: os seus Pokémon cadastrados, o ranking de caças do Pokémon escolhido e o que caçar.</p>
     <div id="xfmeus" class="meus"></div>
     <div id="xf"></div>
+    <details class="como"><summary>Como o ranking do seu Pokémon é calculado</summary><p class="note">Para o seu Pokémon no nível informado, simula 30 min em cada caça de Kanto, Johto e Hoenn (golpes de farm dele, atributos, recarga, esquiva, bando) e junta a XP/h e o ₽/h do loot. A nota mistura os dois conforme a prioridade: XP só a XP, Dinheiro só o ₽, Equilíbrio metade de cada (cada um comparado com a melhor caça da lista). Outland, Fronteira, Orre e Nightmare têm regra de XP própria que o site ainda não copia. O ₽/h é o loot, sem descontar poções.</p></details>
+    <h2>O que caçar</h2>
+    <div class="ctl">
+      <label for="ctipo">Fracos contra o tipo<select id="ctipo"><option value="">Qualquer tipo</option></select></label>
+      <label for="cbusca">Buscar<input id="cbusca" type="search" placeholder="Pokémon" autocomplete="off"></label>
+    </div>
+    <div id="cnota-din" class="cnota"><p class="note">₽ por abate = soma de (chance de cada drop × preço de venda ao balconista), pela regra de loot do jogo em cada caça: taxa de loot, nível do selvagem, teto de ₽ por abate, corte da caça e bônus de venda da região. Cada Pokémon vale o que dá na melhor caça dele (região e nível escolhidos). P.Market = quanto o balconista paga pelo Pokémon capturado nessa caça. Com o nível do seu Pokémon preenchido, só entram os que aparecem em caças até ele; marcando "Incluir caças acima do nível dele", entram todos e os de caças acima ficam apagados. Toque num Pokémon para ver os drops e o ₽ em cada caça.</p></div>
+    <div id="cnota-xp" class="cnota"><p class="note">XP por abate = a regra do jogo: XP base da espécie × nível ÷ 7 × 0,25 (Chansey e Blissey dão menos; piso por região), com o ajuste de XP de cada caça (Hoenn, Johto e algumas de Kanto), na média dos níveis da caça. Com o seu Pokémon escolhido, o número vira o XP/h estimado numa simulação de 30 min de caça (atributos, golpes, recarga, esquiva, bando); ela não conta o tempo andando entre os bandos, então tende a dar um pouco acima do Analisador. Só Kanto, Johto e Hoenn: Outland, Fronteira, Orre e Nightmare têm regra de XP própria que o site ainda não copia. Bônus (VIP, live, Exp. Share, treinador experiente) ficam de fora. Com o nível preenchido, só entram os que aparecem em caças até ele (ou todos, apagados, com "Incluir caças acima do nível dele"). Toque num Pokémon para ver a XP em cada caça.</p></div>
+    <div id="cnota-meio" class="cnota"><p class="note">Equilíbrio: cada espécie vale metade pelo ₽ por abate e metade pela XP (por abate, ou XP/h com o seu Pokémon escolhido), cada um comparado com o melhor da lista; só Kanto, Johto e Hoenn. Embaixo da nota, o ₽ por abate e a XP. Com o nível preenchido, só entram os que aparecem em caças até ele. Toque num Pokémon para ver a XP e o ₽ em cada caça.</p></div>
+    <p class="st" id="xst" role="status"></p>
+    <div id="ftiers"></div><div id="xtiers"></div><div id="mtiers"></div>
+  </section>
+
+  <section id="v-captura" aria-labelledby="n-captura" hidden>
+    <div class="ctl">
+      <div class="grupo pkbusca" data-sel="cpk" data-vazio=""><label for="cpk-b">Pokémon</label><select id="cpk" hidden><option value="">Escolha</option></select></div>
+      <label for="ccaca">Onde<select id="ccaca"><option value="">Escolha o Pokémon</option></select></label>
+      <label for="cnivel">Nível do selvagem<input id="cnivel" type="number" min="1" max="1000" inputmode="numeric" placeholder="ex.: 20" style="width:8em"></label>
+      <label for="ccomo">Qual<select id="ccomo"><option value="comum">Comum</option><option value="shiny">Shiny</option><option value="iv1">IV Tier 1</option><option value="iv100">IV100</option></select></label>
+      <label for="cgasto">Sorte acumulada (₽)<input id="cgasto" type="number" min="0" step="1" inputmode="numeric" placeholder="0" style="width:9em"></label>
+      <label class="chk" for="cvip"><input id="cvip" type="checkbox"> VIP ativo</label>
+    </div>
+    <div class="ctl">
+      <label class="chk" for="cboost"><input id="cboost" type="checkbox"> Boost de captura (×2)</label>
+      <label class="chk" for="clive"><input id="clive" type="checkbox"> Bônus de live de Captura (+10%)</label>
+      <label class="chk" for="ctag"><input id="ctag" type="checkbox"> Tag do servidor no Discord (+10%)</label>
+      <label for="cmundo">Buff de mundo de Captura (%)<input id="cmundo" type="number" min="0" max="500" step="1" inputmode="numeric" placeholder="0" style="width:7em"></label>
+    </div>
+    <p class="note">A Sorte acumulada é o ₽ que você já gastou em bolas nessa espécie desde a última captura dela: o jogo mostra em MECÂNICAS, na Captura. Shiny, IV Tier 1 e IV100 têm a sorte deles, separada da do comum.</p>
+    <div id="cres"></div>
+    <details class="como"><summary>Como a captura funciona</summary>
+      <p class="note">Regras do guia de Captura do pokeAFK e do cliente do jogo; os números (preços, tiers, bolas) vêm dos dados do jogo e se atualizam junto com o site.</p>
+      <ul class="note">
+        <li>Preço de captura: o preço do nível em que o Pokémon chega à sua equipe × o fator do Tier de captura da espécie. Em Johto e Hoenn há um preço mínimo pela região da espécie. Shiny tem preço fixo pelo Tier; IV Tier 1 e IV100 usam o comum, com teto.</li>
+        <li>Nível em que chega: em Kanto, 70% a 80% do nível do selvagem, de 5 a 50 (a conta usa o meio, 75%, como a calculadora do jogo); em Johto e Hoenn, pelo estágio na linha de evolução (ex.: Chikorita 15, Bayleef 30, Meganium 65).</li>
+        <li>Cada bola vale o preço dela na Poké Mart (a AFK Ball vale como 52 Poké Balls). Uma bola mais cara conta como várias Poké Balls de uma vez: em média, todas gastam quase o mesmo ₽; a cara só deixa a captura mais rápida.</li>
+        <li>Com VIP, cada bola que erra soma o valor dela na Sorte acumulada da espécie e deixa a próxima mais fácil; quando a sorte chega a 3× o preço, a bola é certa. Em média, sem bônus, gasta-se o preço ÷ (1 + a margem do jogo, hoje 5%). Sem VIP, toda bola tem a chance da primeira e nenhuma é certa (em média, o dobro do preço).</li>
+        <li>Bônus de captura multiplicam a chance: Boost ×2, live +10%, buff de mundo e tag do Discord +10%. Com VIP, eles diminuem o gasto médio, mas não o número de bolas da garantia, que é só pelo gasto.</li>
+        <li>Espécies cuja sorte começou antes da mudança de regra do jogo seguem a regra antiga, um pouco diferente no começo; a calculadora usa a regra atual.</li>
+      </ul>
+    </details>
   </section>
 
   <section id="v-conta" aria-labelledby="n-conta" hidden>
     <h2>Meus Pokémon</h2>
-    <p class="note">Cadastre os seus Pokémon uma vez: as abas Farm, XP e XP + Farm passam a mostrar as melhores caças de cada um, sem precisar trocar o Pokémon toda hora. A lista fica salva só neste navegador.</p>
+    <p class="note">Cadastre os seus Pokémon uma vez: a aba Caças passa a mostrar as melhores caças de cada um, sem precisar trocar o Pokémon toda hora. A lista fica salva só neste navegador.</p>
     <div class="ctl">
       <div class="grupo pkbusca" data-sel="mpk" data-vazio=""><label for="mpk-b">Pokémon</label><select id="mpk" hidden><option value="">Escolha</option></select></div>
       <label for="mnivel">Nível<input id="mnivel" type="number" min="1" max="1000" inputmode="numeric" placeholder="ex.: 80" style="width:7em"></label>
       <label class="chk" for="mshiny"><input id="mshiny" type="checkbox"> Shiny</label>
       <button type="button" id="madd" class="chip">Adicionar</button>
       <button type="button" id="mjogo" class="chip" hidden>Adicionar o do jogo</button>
+      <button type="button" id="mequipe" class="chip" hidden>Puxar a equipe do jogo</button>
     </div>
+    <p class="note" id="meqnota" hidden></p>
     <p class="st" id="mst" role="status"></p>
     <div id="mlista"></div>
     <div class="ctl">
       <label for="mtreinador">Nível do treinador<input id="mtreinador" type="number" min="1" max="1000" inputmode="numeric" placeholder="igual" style="width:9em"></label>
       <label for="mbonus">Bônus de XP (%)<input id="mbonus" type="number" min="0" max="500" step="0.1" inputmode="decimal" placeholder="0" style="width:7em"></label>
+      <button type="button" id="mbjogo" class="chip" hidden>Usar o bônus do jogo</button>
     </div>
     <p class="note">Treinador e bônus valem para todos da lista (o bônus só muda a XP, não o ₽).</p>
     <div id="conta"></div>
@@ -316,11 +335,12 @@ nav{gap:2px}nav a{padding:10px 7px;font-size:15px}
   </details>
 </main>
 <!-- Mude o ?v= (aqui e no worker.js abaixo) a cada atualização de dados.js ou calc.js: o GitHub Pages deixa cada arquivo 10 min no cache do navegador e, sem isso, a página nova pode rodar com o arquivo antigo. -->
-<script src="dados.js?v=14"></script>
-<script src="patches.js?v=14"></script>
-<script src="aplicar-patches.js?v=14"></script>
-<script src="calc.js?v=14"></script>
-<script src="xpcalc.js?v=14"></script>
+<script src="dados.js?v=15"></script>
+<script src="patches.js?v=15"></script>
+<script src="aplicar-patches.js?v=15"></script>
+<script src="calc.js?v=15"></script>
+<script src="xpcalc.js?v=15"></script>
+<script src="captura.js?v=15"></script>
 <script src="sprites.js"></script>
 <script src="treinadores.js"></script>
 <script>
@@ -336,9 +356,10 @@ const CRIT = { geral: 'Geral (1x1 + ginásios + Liga)', ginasios: 'Todos os gin�
 for (const [k, n] of [['kanto', 'Kanto'], ['johto', 'Johto'], ['hoenn', 'Hoenn']]) Object.assign(CRIT, { ['geral-' + k]: `Geral em ${n} (1x1 + ginásios + Liga de ${n})`, ['gin-' + k]: `Ginásios de ${n}`, ['liga-' + k]: `Liga de ${n}` });
 CRIT.farm = 'Bom para farmar (vence as caças que mais rendem)';
 let crit = 'geral', treg = '', modo = 'natural';
-const NOME_MODO = { natural: 'naturais', tm: 'naturais + HMs e TMs' };
+const NOME_MODO = { natural: 'naturais', loja: 'naturais + HMs', tm: 'naturais + HMs e TMs' };
 const NOTA_MODO = {
   natural: 'Só golpes que o Pokémon aprende subindo de nível.',
+  loja: 'Soma as 7 HMs de dano do 2º andar da Loja de Celadon: Cut, Rock Smash, Strength, Surf, Waterfall, Fly e Dive. Cada HM é de uso único, mas se compra com ₽ sempre que precisar. Sem os TMs, que saem de sorteio (TM Box), da Mini TM Box ou do Dojo.',
   tm: 'Soma as 7 HMs de dano da Loja de Celadon (compradas com ₽) e todos os TMs: TM Box (sorteio, 5% cada), Mini TM Box e Dojo de Saffron. Todos de uso único: é o teto do Pokémon, não o que você já tem.',
 };
 const chave = () => !treg || crit === 'farm' ? crit : ({ geral: 'geral-', ginasios: 'gin-', liga: 'liga-' })[crit] + treg;
@@ -375,9 +396,9 @@ const ondeCaca = {};
 for (const c of D.cacas) for (const [d] of c.slots) (ondeCaca[d] ||= []).push(c);
 
 $('src').innerHTML = `Dados da <a href="https://pokeafk.io/pokepedia/">Poképédia do pokeAFK</a>, extraídos em ${esc(new Date(D.geradoEm).toLocaleDateString('pt-BR'))}${D.patchesAplicados ? ` · com o <a href="patches.html">patch de ${esc(D.patchesAplicados.split(',').map(d => d.split('-').reverse().slice(0, 2).join('/')).join(' e '))}</a> aplicado` : ''}`;
-for (const id of ['tipo', 'ftipo', 'xtipo', 'dtipo', 'ttipo']) $(id).insertAdjacentHTML('beforeend', Object.entries(TIPOS).filter(([k]) => k !== 'crystal').map(([k, [n]]) => `<option value="${k}">${esc(n)}</option>`).join(''));
+for (const id of ['tipo', 'ftipo', 'xtipo', 'ctipo', 'dtipo', 'ttipo']) $(id).insertAdjacentHTML('beforeend', Object.entries(TIPOS).filter(([k]) => k !== 'crystal').map(([k, [n]]) => `<option value="${k}">${esc(n)}</option>`).join(''));
 $('xpk').insertAdjacentHTML('beforeend', Object.keys(D.especies).sort((a, b) => sp(a).name.localeCompare(sp(b).name)).map(id => `<option value="${id}">${esc(sp(id).name)}</option>`).join(''));
-$('freg').insertAdjacentHTML('beforeend', Object.entries(REG).filter(([k]) => k !== 'castelo').map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join(''));
+for (const id of ['freg', 'xfreg']) $(id).insertAdjacentHTML('beforeend', Object.entries(REG).filter(([k]) => k !== 'castelo').map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join(''));
 $('xreg').insertAdjacentHTML('beforeend', Object.entries(REG).filter(([k]) => XP_REG.has(k)).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join(''));
 
 const celular = matchMedia('(max-width: 900px)');
@@ -593,17 +614,20 @@ const cacaOk = (p, c) => !$(p + 'reg').value || c.region === $(p + 'reg').value;
 const acima = (p, c) => c.levels[1] > (+$(p + 'nivel').value || Infinity) * (p === 'x' && $('xshiny').checked ? 1.5 : 1);
 
 // O que caçar: tiers dos caçáveis da região escolhida pelo valor de cada um (₽ ou XP).
-function renderCacas(p, valor, fmt, entra = () => true) {
+function renderCacas(p, valor, fmt, entra = () => true, alvo = p + 'tiers') {
   const q = $(p + 'busca').value.trim().toLowerCase(), sep = $('lend').checked;
   const fora = id => sep && LEND.has(+id);
   const ft = $(p + 'tipo').value, doTipo = d => !ft || (sp(d) && Calc.efetividade(D, ft, sp(d).types) > 1);
   const okQ = id => doTipo(id) && (!q || sp(id).name.toLowerCase().includes(q));
-  const base = Object.keys(D.especies).filter(id => ondeCaca[id]?.some(c => cacaOk(p, c)) && entra(id)).map(Number);
+  // Com o nível preenchido, só entram espécies que aparecem em alguma caça até ele (ou todas, apagadas, com "Incluir caças acima do nível dele").
+  const alcanca = id => !$(p + 'nivel').value || $('xfacima').checked || ondeCaca[id].some(c => cacaOk(p, c) && !acima(p, c));
+  const base = Object.keys(D.especies).filter(id => ondeCaca[id]?.some(c => cacaOk(p, c)) && entra(id) && alcanca(id)).map(Number);
   const v = Object.fromEntries(base.map(id => [id, valor(id)]));
   const T = Calc.tiers(base.filter(id => !fora(id)).map(id => ({ id })), x => v[x.id]);
   if (sep && base.some(fora)) T.L = base.filter(fora).map(id => ({ id })).sort((a, b) => v[b.id] - v[a.id]);
-  $(p + 'tiers').innerHTML = Object.entries(T).map(([t, l]) => faixa(t, l.map(x => x.id).filter(okQ), id => fmt(v[id], id), false)).join('');
-  for (const b of $(p + 'tiers').querySelectorAll('.chip')) if (!ondeCaca[b.dataset.id].some(c => cacaOk(p, c) && !acima(p, c))) { b.classList.add('acima'); b.title = 'Só aparece em caças acima do seu nível'; }
+  if (!base.length) { $(alvo).innerHTML = '<p class="note">Nenhuma espécie com esses filtros' + ($(p + 'nivel').value ? ' até o nível do seu Pokémon. Marque "Incluir caças acima do nível dele" para ver todas.' : '.') + '</p>'; return; }
+  $(alvo).innerHTML = Object.entries(T).map(([t, l]) => faixa(t, l.map(x => x.id).filter(okQ), id => fmt(v[id], id), false)).join('');
+  for (const b of $(alvo).querySelectorAll('.chip')) if (!ondeCaca[b.dataset.id].some(c => cacaOk(p, c) && !acima(p, c))) { b.classList.add('acima'); b.title = 'Só aparece em caças acima do seu nível'; }
 }
 // P.Market sem o ₽ e com milhares/milhões abreviados, para caber no chip do celular.
 const realCurto = v => v >= 1e6 ? (v / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + 'mi' : v >= 1e4 ? (v / 1e3).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + 'mil' : v.toLocaleString('pt-BR');
@@ -614,7 +638,7 @@ function cacaMaisRendosa(id) {
   return l.reduce((m, c) => (!m || lucroCaca(c, id).total > lucroCaca(m, id).total ? c : m), null);
 }
 const vendaNa = (id, c) => c ? Calc.vendaBalconista(D, id, Calc.nivelCapturado(D, id, c.region, (c.levels[0] + c.levels[1]) / 2)) : 0;
-const renderFarm = () => (renderMeus('f'), renderCacas('f', id => { const c = cacaMaisRendosa(id); return c ? lucroCaca(c, id).total : 0; }, (x, id) => real(x) + '<br><span class="pm">P.Market ' + realCurto(vendaNa(id, cacaMaisRendosa(id))) + '</span>'));
+const renderFarm = () => (renderCacas('f', id => { const c = cacaMaisRendosa(id); return c ? lucroCaca(c, id).total : 0; }, (x, id) => real(x) + '<br><span class="pm">P.Market ' + realCurto(vendaNa(id, cacaMaisRendosa(id))) + '</span>'));
 
 // XP por abate: regra do jogo com o ajuste de cada caça, na média dos níveis da espécie naquela caça.
 const xpAbateCache = new Map();
@@ -640,7 +664,7 @@ function prepararXpHora() {
     if (chave !== xpHoraChave) return;
     for (const c of fila.slice(i, i + 6)) xpHora.set(c.id, XPCalc.caca(c, { dex: +pk, lv: xpNivelPara(c), treinador: xpNivelPara(c), golpes: g, shiny: $('xshiny').checked }).xpPokemonH); // treinador = nível do Pokémon: sem bônus de treinador experiente
     if (i + 6 < fila.length) { $('xst').textContent = `Simulando as caças com ${sp(pk).name}: ${Math.min(i + 6, fila.length)} de ${fila.length}… por enquanto, por XP por abate.`; xpHoraFila = setTimeout(() => passo(i + 6), 0); }
-    else renderXp();
+    else renderOQue();
   };
   passo(0);
 }
@@ -653,7 +677,6 @@ function xpMelhor(id) {
   return l.length ? Math.max(...l.map(c => xpValor(id, c))) : 0;
 }
 function renderXp() {
-  renderMeus('x');
   const id = $('xpk').value;
   prepararXpHora();
   const pronto = xpPronto();
@@ -668,14 +691,16 @@ function renderDetXp() {
 }
 
 function rota() {
-  const v = ['tier', 'ginasios', 'farm', 'xp', 'dex', 'tm', 'xpfarm', 'conta'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'tier';
-  $('golpes').hidden = ['farm', 'xp', 'dex', 'tm', 'xpfarm', 'conta'].includes(v); // no Farm e no XP vale o modo escolhido na Tier list
-  for (const k of ['tier', 'ginasios', 'farm', 'xp', 'dex', 'tm', 'xpfarm', 'conta']) { $('v-' + k).hidden = k !== v; $('n-' + k).toggleAttribute('aria-current', k === v); if (k === v) $('n-' + k).setAttribute('aria-current', 'page'); }
+  // Farm, XP e XP + Farm viraram a aba Caças: os endereços antigos continuam abrindo nela.
+  const h = location.hash.slice(1), v = ['farm', 'xp', 'cacas'].includes(h) ? 'xpfarm' : ['inicio', 'tier', 'ginasios', 'dex', 'tm', 'xpfarm', 'captura', 'conta'].includes(h) ? h : 'inicio';
+  $('golpes').hidden = ['inicio', 'dex', 'tm', 'xpfarm', 'captura', 'conta'].includes(v); // no Farm e no XP vale o modo escolhido na Tier list
+  self.MENU?.marcar(v);
+  for (const k of ['inicio', 'tier', 'ginasios', 'dex', 'tm', 'xpfarm', 'captura', 'conta']) { $('v-' + k).hidden = k !== v; $('n-' + k).toggleAttribute('aria-current', k === v); if (k === v) $('n-' + k).setAttribute('aria-current', 'page'); }
   // Depois de mostrar a aba: o painel de Meus Pokémon só calcula a aba que está aberta.
   if (v === 'conta') { renderConta(); renderMeusLista(); }
-  if (v === 'farm') renderMeus('f');
-  if (v === 'xp') renderMeus('x');
-  if (v === 'xpfarm') renderXF();
+  if (v === 'xpfarm') { renderXF(); renderOQue(); }
+  if (v === 'captura') renderCaptura();
+  if (v === 'inicio') renderInicio();
 }
 
 // ---------- Minha conta: números lidos da tela do jogo pela extensão "pokeAFK · Minha conta" ----------
@@ -684,7 +709,10 @@ let conta = null, contaEm = 0;
 addEventListener('message', e => {
   if (e.source !== window || !e.data || e.data.origem !== 'pokeafk-extensao') return;
   conta = e.data.conta; contaEm = Date.now();
+  equipeNova();
   if (!$('v-conta').hidden) { renderConta(); renderMeusLista(); }
+  if (!$('v-captura').hidden) renderCaptura();
+  if (!$('v-inicio').hidden) renderInicio();
   if (!$('v-xpfarm').hidden) renderXF();
 });
 postMessage({ origem: 'pokeafk-site', pedido: 'conta' }, location.origin);
@@ -694,13 +722,22 @@ const curto = x => x == null || !isFinite(x) ? '—' : Math.abs(x) >= 1e6 ? nBR(
 const haQuanto = ms => { const s = Math.round(ms / 1000); return s < 60 ? `há ${s} s` : s < 3600 ? `há ${Math.round(s / 60)} min` : `há ${Math.round(s / 3600)} h`; };
 // Bônus de XP efetivo nesta sessão: XP que veio dos boosts ÷ XP que viria sem eles.
 const bonusEfetivo = (ganho, boost) => ganho > boost && boost > 0 ? boost / (ganho - boost) : 0;
+// Ascensão (buff de mundo): o jogo soma todos os bônus de XP numa conta só, XP = base × (1 + VIP + Guild + Discord + … + Ascensão),
+// com a Ascensão pela faixa do nível do treinador. O Analisador lista cada boost, menos a Ascensão, e calcula o percentual sobre
+// a XP sem os boosts listados, que já tem a Ascensão dentro: por isso VIP +25% aparece como +19,2% com Ascensão +30%.
+// Aqui: bônus real = bônus lido × (1 + Ascensão) + Ascensão. O +% da Ascensão vem do buff de mundo, que o jogo mostra já na sua faixa.
+const ascensaoDe = c => { const b = (c?.buffsMundo || []).find(x => /ascens/i.test(x.nome)); return b?.pct > 0 ? b.pct / 100 : 0; };
+function bonusDoJogo(c, quem) {
+  const k = c?.caca, x = k?.xp?.find(v => (quem === 'pokemon' ? /Pokémon/i : /treinador/i).test(v.quem)), a = ascensaoDe(c);
+  return bonusEfetivo(x?.ganho, k?.boostTotal?.[quem]) * (1 + a) + a;
+}
 // Simulação de 30 min em cada caça de Kanto, Johto e Hoenn para um Pokémon (xpcalc.js), em partes, sem travar a página.
 // Guarda o resultado por combinação (espécie, nível, treinador, bônus, shiny, golpes); aoMudar é chamado a cada parte.
 const simCacas = new Map();
 function simularCacas(op, aoMudar) {
   const golpes = A?.res[op.dex]?.golpesFarm;
   if (!golpes) return null;
-  const chave = [op.dex, op.lv, op.treinador, Math.round((op.bonus || 0) * 1000), op.shiny ? 1 : 0, golpes.join('.')].join('|');
+  const chave = [op.dex, op.lv, op.treinador, Math.round((op.bonus || 0) * 1000), op.shiny ? 1 : 0, golpes.join('.'), (op.ivs || []).join('.'), op.natureza ?? '', op.lab || 0].join('|');
   let s = simCacas.get(chave);
   if (s) { s.ouvintes.add(aoMudar); return s; }
   if (simCacas.size > 60) simCacas.delete(simCacas.keys().next().value); // folga para a lista de Meus Pokémon
@@ -708,7 +745,7 @@ function simularCacas(op, aoMudar) {
   s = { chave, res: null, feitos: 0, total: fila.length, ouvintes: new Set([aoMudar]), bonus: op.bonus || 0 };
   simCacas.set(chave, s);
   const passo = i => {
-    for (const cc of fila.slice(i, i + 8)) { const r = XPCalc.caca(cc, { dex: op.dex, lv: op.lv, treinador: op.treinador || op.lv, golpes, bonus: op.bonus || 0, shiny: !!op.shiny }); out.push({ c: cc, xp: r.xpPainelH, xpPk: r.xpPokemonH, din: r.dinheiroH, abates: r.abatesH }); }
+    for (const cc of fila.slice(i, i + 8)) { const r = XPCalc.caca(cc, { dex: op.dex, lv: op.lv, treinador: op.treinador || op.lv, golpes, bonus: op.bonus || 0, shiny: !!op.shiny, ivs: op.ivs || undefined, natureza: op.natureza ?? undefined, lab: op.lab || 0 }); out.push({ c: cc, xp: r.xpPainelH, xpPk: r.xpPokemonH, din: r.dinheiroH, abates: r.abatesH }); }
     s.feitos = Math.min(i + 8, fila.length);
     if (i + 8 < fila.length) setTimeout(() => passo(i + 8), 0); else s.res = out;
     for (const f of s.ouvintes) f();
@@ -719,8 +756,9 @@ function simularCacas(op, aoMudar) {
 function rankConta(c) {
   const p = c.principal, t = c.treinador;
   if (!A || !p?.dex || !sp(p.dex) || !p.nivel) return null;
-  const xpPk = c.caca?.xp?.find(x => /Pokémon/i.test(x.quem));
-  return simularCacas({ dex: p.dex, lv: p.nivel, treinador: t?.nivel || p.nivel, bonus: bonusEfetivo(xpPk?.ganho, c.caca?.boostTotal?.pokemon) }, ouvirConta);
+  // Se a equipe já foi lida no PC, usa os IVs, a natureza e o Boost do Pokémon principal.
+  const eq = (c.equipe?.pokemon || []).find(x => x.dex === p.dex && x.nivel === p.nivel);
+  return simularCacas({ dex: p.dex, lv: p.nivel, treinador: t?.nivel || p.nivel, bonus: bonusDoJogo(c, 'pokemon'), shiny: !!eq?.shiny, ivs: eq?.ivs?.length === 6 ? eq.ivs : undefined, natureza: eq?.natureza && NATUREZAS.includes(eq.natureza) ? NATUREZAS.indexOf(eq.natureza) : undefined, lab: eq?.lab || 0 }, ouvirConta);
 }
 // Ouvintes fixos (a mesma função a cada chamada), para a simulação avisar cada tela uma vez só.
 function ouvirConta() { if (!$('v-conta').hidden) renderConta(); }
@@ -741,7 +779,7 @@ function renderConta() {
   }
   const c = conta, t = c.treinador || {}, p = c.principal || {}, k = c.caca || {}, idade = Date.now() - (c.lidoEm || contaEm);
   const xpT = k.xp?.find(x => /treinador/i.test(x.quem)), xpP = k.xp?.find(x => /Pokémon/i.test(x.quem));
-  const bT = bonusEfetivo(xpT?.ganho, k.boostTotal?.treinador), bP = bonusEfetivo(xpP?.ganho, k.boostTotal?.pokemon);
+  const bT = bonusDoJogo(c, 'treinador'), bP = bonusDoJogo(c, 'pokemon'), asc = ascensaoDe(c);
   const baseT = xpT?.ganho > (k.boostTotal?.treinador || 0) ? xpT.ganho - k.boostTotal.treinador : 0;
   const temCaca = !!(k.onde && (xpT || xpP));
   const avisos = [];
@@ -758,10 +796,10 @@ function renderConta() {
     html += `<div class="ccard"><h3>Caça atual</h3><dl>${linha('Onde', esc(k.onde))}${linha('Sessão', esc(k.sessao))}${linha('Saldo', '₽ ' + curto(k.saldo))}${linha('Estimado por hora', '₽ ' + curto(k.saldoHora))}${linha('Loot total', '₽ ' + curto(k['Loot total']))}${linha('Custo de reposição', '₽ ' + curto(k['Custo de reposição']))}${at.Abates ? linha('Abates', nBR(at.Abates.total) + ' · ' + nBR(at.Abates.porHora) + '/h') : ''}${at.Capturas ? linha('Capturas', nBR(at.Capturas.total)) : ''}${at.Shiny ? linha('Shiny', esc(nBR(at.Shiny.total) + ' ' + (at.Shiny.nota || ''))) : ''}</dl></div>`;
     html += `<div class="ccard"><h3>Experiência</h3><dl>${[xpT, xpP].filter(Boolean).map(x => linha(x.alvo || x.quem, curto(x.porHora) + '/h')).join('')}${[xpT, xpP].filter(Boolean).map(x => linha('Falta (' + (x.alvo || x.quem).replace(/ Nv\. \d+/, '') + ')', curto(x.faltam) + (x.estimativa ? ' · ' + esc(x.estimativa) : ''))).join('')}</dl></div>`;
     const boosts = (k.boosts || []).filter(b => b.treinador || b.pokemon);
-    html += `<div class="ccard"><h3>Bônus de XP nesta sessão: +${nBR(bT * 100, 1)}%</h3><ul>${boosts.map(b => `<li><span>${esc(b.nome)} <small class="note">${esc(b.estado || '')}</small></span><span>+${nBR(baseT ? b.treinador / baseT * 100 : 0, 1)}% · ${curto(b.treinador)} XP</span></li>`).join('') || '<li>Nenhum boost de XP ativo.</li>'}</ul>
+    html += `<div class="ccard"><h3>Bônus de XP nesta sessão: +${nBR(bT * 100, 1)}%</h3><ul>${boosts.map(b => `<li><span>${esc(b.nome)} <small class="note">${esc(b.estado || '')}</small></span><span>+${nBR(baseT ? b.treinador / baseT * (1 + asc) * 100 : 0, 1)}% · ${curto(b.treinador)} XP</span></li>`).join('')}${asc ? `<li><span>Ascensão <small class="note">buff de mundo, na faixa do seu nível</small></span><span>+${nBR(asc * 100, 1)}%</span></li>` : ''}${boosts.length || asc ? '' : '<li>Nenhum boost de XP ativo.</li>'}</ul>
       ${(k.boosts || []).filter(b => !b.treinador && !b.pokemon).map(b => `<p class="note">${esc(b.nome)}: ${esc(b.estado)}${b.nota ? ' · ' + esc(b.nota) : ''}</p>`).join('')}
       ${(k.dicas || []).map(d => `<p class="note">${esc(d)}</p>`).join('')}
-      <p class="note">Percentual = XP que veio de cada boost ÷ XP que você ganharia sem eles, nesta sessão (treinador; no Pokémon deu +${nBR(bP * 100, 1)}%).</p></div>`;
+      <p class="note">Percentual = XP que veio de cada boost ÷ XP que você ganharia sem nenhum bônus, nesta sessão (treinador; no Pokémon deu +${nBR(bP * 100, 1)}%).${asc ? ' A Ascensão não aparece nos boosts do Analisador: o site soma o +% dela pelo buff de mundo, do jeito que o jogo soma.' : ''}</p></div>`;
   }
   if ((c.buffsMundo || []).length) html += `<div class="ccard"><h3>Buffs de mundo</h3><ul>${c.buffsMundo.map(b => `<li><span>${esc(b.nome)} <small class="note">${esc(b.resta || '')}</small></span><span>${b.pct != null ? '+' + nBR(b.pct, 1) + '%' : ''}</span></li>${b.descricao ? `<li><small class="note">${esc(b.descricao)}</small></li>` : ''}`).join('')}</ul></div>`;
   if ((c.bolas || []).length) html += `<div class="ccard"><h3>Poké Balls</h3><ul>${c.bolas.map(b => `<li><span>${esc(b.nome)}</span><span>${nBR(b.qtd)}</span></li>`).join('')}</ul></div>`;
@@ -779,7 +817,7 @@ function renderConta() {
     const lista = R.res.filter(x => x.c.levels[0] <= p.nivel).sort((a, b) => b.xp - a.xp).slice(0, 15);
     if (atual && !lista.includes(atual)) lista.push(atual);
     html += `<h2>Melhores caças para o seu ${esc(sp(p.dex).name)} Nv. ${p.nivel}</h2>
-      <p class="note">Simulação de 30 min em cada caça de Kanto, Johto e Hoenn com os golpes de farm dele, treinador Nv. ${nBR(t.nivel)} e o seu bônus de XP desta sessão (+${nBR(R.bonus * 100, 1)}%). XP/h como no Analisador (quem caça + quem segura o Exp. Share). ${fator ? `Na sua caça atual o site estima ${curto(atual.xp)}/h e o Analisador mostra ${curto(real)}/h, então a coluna "ajustada" multiplica tudo por ${nBR(fator, 2)}.` : atual ? 'Com 10 min de sessão na caça atual, a tabela passa a ter a coluna ajustada pela sua XP real.' : 'A sua caça atual não está entre as que o site simula (Outland, Fronteira, Orre e Nightmare ainda não).'}${(c.buffsMundo || []).some(b => /ascens/i.test(b.nome)) ? ' O buff de mundo Ascensão não aparece nos boosts do Analisador e o site não sabe como ele se soma aos outros: a coluna ajustada já inclui o efeito dele.' : ''} Só caças que começam até o nível dele.</p>
+      <p class="note">Simulação de 30 min em cada caça de Kanto, Johto e Hoenn com os golpes de farm dele, treinador Nv. ${nBR(t.nivel)} e o seu bônus de XP desta sessão (+${nBR(R.bonus * 100, 1)}%). XP/h como no Analisador (quem caça + quem segura o Exp. Share). ${fator ? `Na sua caça atual o site estima ${curto(atual.xp)}/h e o Analisador mostra ${curto(real)}/h, então a coluna "ajustada" multiplica tudo por ${nBR(fator, 2)}.` : atual ? 'Com 10 min de sessão na caça atual, a tabela passa a ter a coluna ajustada pela sua XP real.' : 'A sua caça atual não está entre as que o site simula (Outland, Fronteira, Orre e Nightmare ainda não).'}${ascensaoDe(c) ? ` O bônus já inclui a Ascensão (+${nBR(ascensaoDe(c) * 100, 1)}%), que o Analisador não lista.` : ''} Só caças que começam até o nível dele.</p>
       <div class="scroll"><table class="rank"><thead><tr><th>Caça</th><th>Região</th><th class="num">Nível</th><th class="num">XP/h (site)</th>${fator ? '<th class="num">XP/h ajustada</th>' : ''}<th class="num">Loot/h</th></tr></thead><tbody>
       ${lista.map(x => `<tr class="${x === atual ? 'atual' : ''}${x.c.levels[0] > p.nivel ? ' acimaN' : ''}"><td>${esc(x.c.name)}${x === atual ? ' <small>(você está aqui)</small>' : ''}${x.c.levels[0] > p.nivel ? ' <small>(acima do nível dele)</small>' : ''}</td><td>${esc(REG[x.c.region] || x.c.region)}</td><td class="num">${x.c.levels[0]}–${x.c.levels[1]}</td><td class="num">${curto(x.xp)}</td>${fator ? `<td class="num"><b>${curto(x.xp * fator)}</b></td>` : ''}<td class="num">₽ ${curto(x.din)}</td></tr>`).join('')}
       </tbody></table></div>`;
@@ -790,16 +828,48 @@ function renderConta() {
 // ---------- Meus Pokémon: lista salva neste navegador; Farm, XP e XP + Farm mostram as melhores caças de cada um ----------
 // Mesma simulação da aba XP + Farm (30 min em cada caça de Kanto, Johto e Hoenn, golpes de farm, atributos, bando).
 const MAX_MEUS = 30;
-let meus = (() => { try { const l = JSON.parse(ler('pkafk-meus') || '[]'); return Array.isArray(l) ? l.filter(m => m && sp(m.dex) && m.lv >= 1).map(m => ({ dex: +m.dex, lv: Math.min(1000, Math.round(+m.lv)), shiny: !!m.shiny })).slice(0, MAX_MEUS) : []; } catch { return []; } })();
+const NATUREZAS = D.regras.atributos.naturezas;
+// Um Pokémon da lista: espécie, nível e shiny; os que vêm da equipe do jogo trazem também IVs, natureza e Boost do Laboratório.
+function limparMeu(m) {
+  if (!m || !sp(m.dex) || !(m.lv >= 1)) return null;
+  const o = { dex: +m.dex, lv: Math.min(1000, Math.round(+m.lv)), shiny: !!m.shiny };
+  if (Array.isArray(m.ivs) && m.ivs.length === 6 && m.ivs.every(v => Number.isInteger(v) && v >= 0 && v <= 31)) o.ivs = m.ivs;
+  if (NATUREZAS.includes(m.nat)) o.nat = m.nat;
+  if (Number.isInteger(m.lab) && m.lab > 0 && m.lab <= 50) o.lab = m.lab;
+  if (m.eq) o.eq = true;
+  return o;
+}
+let meus = (() => { try { const l = JSON.parse(ler('pkafk-meus') || '[]'); return Array.isArray(l) ? l.map(limparMeu).filter(Boolean).slice(0, MAX_MEUS) : []; } catch { return []; } })();
 const salvarMeus = () => guardar('pkafk-meus', JSON.stringify(meus));
 const meusBonus = () => Math.max(0, +String($('mbonus').value).replace(',', '.') || 0) / 100;
-const simMeu = m => simularCacas({ dex: m.dex, lv: m.lv, treinador: +$('mtreinador').value || m.lv, bonus: meusBonus(), shiny: m.shiny }, ouvirMeus);
-function ouvirMeus() { if (!$('v-farm').hidden) renderMeus('f'); if (!$('v-xp').hidden) renderMeus('x'); if (!$('v-xpfarm').hidden) renderMeus('xf'); }
+const simMeu = m => simularCacas({ dex: m.dex, lv: m.lv, treinador: +$('mtreinador').value || m.lv, bonus: meusBonus(), shiny: m.shiny, ivs: m.ivs, natureza: m.nat ? NATUREZAS.indexOf(m.nat) : undefined, lab: m.lab }, ouvirMeus);
+function ouvirMeus() { if (!$('v-xpfarm').hidden) renderMeus('xf'); if (!$('v-inicio').hidden) renderInicio(); }
 // Lista editável na aba Minha conta.
+// Equipe do jogo (a extensão lê quando o PC está aberto): troca os Pokémon que vieram da equipe e atualiza os que você
+// já tinha posto à mão (mesma espécie e shiny). Depois de puxar uma vez, cada leitura nova da equipe atualiza a lista sozinha.
+const equipeDoJogo = () => (conta?.equipe?.pokemon || []).map(p => limparMeu({ dex: p.dex, lv: p.nivel, shiny: p.shiny, ivs: p.ivs, nat: p.natureza, lab: p.lab, eq: true })).filter(Boolean);
+function puxarEquipe(avisar = true) {
+  const eq = equipeDoJogo(); if (!eq.length) return;
+  const manuais = meus.filter(m => !m.eq && !eq.some(e => e.dex === m.dex && e.shiny === m.shiny));
+  meus = [...eq, ...manuais].slice(0, MAX_MEUS); salvarMeus();
+  guardar('pkafk-meus-eqem', String(conta.equipe.lidaEm || Date.now()));
+  renderMeusLista(); if (!$('v-xpfarm').hidden) renderMeus('xf');
+  if (avisar) $('mst').textContent = `Equipe do jogo (lida ${haQuanto(Date.now() - (conta.equipe.lidaEm || Date.now()))}): ${eq.map(m => sp(m.dex).name + ' Nv. ' + m.lv).join(', ')}.`;
+}
+function equipeNova() {
+  if (ler('pkafk-meus-sinc') !== '1' || !conta?.equipe?.lidaEm) return;
+  if (String(conta.equipe.lidaEm) !== ler('pkafk-meus-eqem')) puxarEquipe(false);
+}
 function renderMeusLista() {
+  const sinc = ler('pkafk-meus-sinc') === '1', temEq = !!conta?.equipe?.pokemon?.length;
+  $('mequipe').hidden = !temEq && !sinc;
+  $('mequipe').textContent = sinc ? 'Parar de puxar a equipe' : 'Puxar a equipe do jogo';
+  $('meqnota').hidden = !sinc;
+  $('meqnota').textContent = sinc ? (temEq ? `Puxando a equipe do jogo: lida ${haQuanto(Date.now() - conta.equipe.lidaEm)}. Quando a equipe mudar, abra o PC no jogo.` : 'Puxando a equipe do jogo: abra o PC no jogo para a extensão ler a equipe.') : '';
   $('mjogo').hidden = !(conta?.principal?.dex && sp(conta.principal.dex) && conta.principal.nivel);
+  $('mbjogo').hidden = !(conta?.treinador?.nivel || bonusDoJogo(conta, 'pokemon'));
   $('mlista').innerHTML = meus.length ? `<div class="scroll"><table class="rank mtab"><thead><tr><th>Pokémon</th><th>Nível</th><th>Shiny</th><th><span class="vh">Remover</span></th></tr></thead><tbody>
-    ${meus.map((m, i) => `<tr><td>${ico(m.dex)} ${esc(sp(m.dex).name)}</td><td><input type="number" min="1" max="1000" inputmode="numeric" value="${m.lv}" data-i="${i}" data-campo="lv" aria-label="Nível de ${esc(sp(m.dex).name)}"></td><td><label class="chk"><input type="checkbox" data-i="${i}" data-campo="shiny"${m.shiny ? ' checked' : ''} aria-label="${esc(sp(m.dex).name)} shiny"></label></td><td><button type="button" class="chip" data-i="${i}" data-campo="tirar">Remover</button></td></tr>`).join('')}
+    ${meus.map((m, i) => `<tr><td>${ico(m.dex)} ${esc(sp(m.dex).name)}${m.eq ? `<br><small class="note">da equipe${m.ivs ? ' · IVs ' + m.ivs.join('/') : ''}${m.nat ? ' · ' + esc(m.nat) : ''}${m.lab ? ' · Boost +' + m.lab : ''}</small>` : ''}</td><td><input type="number" min="1" max="1000" inputmode="numeric" value="${m.lv}" data-i="${i}" data-campo="lv" aria-label="Nível de ${esc(sp(m.dex).name)}"></td><td><label class="chk"><input type="checkbox" data-i="${i}" data-campo="shiny"${m.shiny ? ' checked' : ''} aria-label="${esc(sp(m.dex).name)} shiny"></label></td><td><button type="button" class="chip" data-i="${i}" data-campo="tirar">Remover</button></td></tr>`).join('')}
     </tbody></table></div>` : '<p class="note">Nenhum Pokémon cadastrado ainda.</p>';
 }
 function addMeu(dex, lv, shiny) {
@@ -815,14 +885,14 @@ function addMeu(dex, lv, shiny) {
 }
 // Painel no topo das abas: p = 'f' (Farm, por ₽/h), 'x' (XP, por XP/h) ou 'xf' (XP + Farm, pela prioridade escolhida).
 function renderMeus(p) {
-  const el = $(p + 'meus'); if (!el || $({ f: 'v-farm', x: 'v-xp', xf: 'v-xpfarm' }[p]).hidden) return; // só calcula a aba aberta
-  if (!meus.length) { el.innerHTML = `<p class="note">Dica: cadastre os seus Pokémon em <a href="#conta">Minha conta</a> e as melhores caças de cada um aparecem aqui.</p>`; return; }
-  const reg = $({ f: 'freg', x: 'xreg', xf: 'xfreg' }[p]).value;
-  const titulo = { f: 'Onde cada um dos seus Pokémon faz mais ₽', x: 'Onde cada um dos seus Pokémon sobe mais rápido', xf: `Melhores caças dos seus Pokémon (${{ xp: 'prioridade XP', meio: 'equilíbrio entre XP e ₽', din: 'prioridade dinheiro' }[xfPri]})` }[p];
+  const el = $(p + 'meus'); if (!el || $('v-xpfarm').hidden) return; // só calcula com a aba aberta
+  if (!meus.length) { el.innerHTML = `<p class="note">Dica: cadastre os seus Pokémon em <a href="#conta">Minha conta</a> e as melhores caças de cada um aparecem aqui, sem trocar o Pokémon toda hora.</p>`; return; }
+  const reg = $('xfreg').value;
+  const titulo = { xp: 'Onde cada um dos seus Pokémon sobe mais rápido', meio: 'Melhores caças dos seus Pokémon (equilíbrio entre XP e ₽)', din: 'Onde cada um dos seus Pokémon faz mais ₽' }[xfPri];
   let html = `<h2>${esc(titulo)}</h2><p class="note">Simulação de 30 min em cada caça${reg && XP_REG.has(reg) ? ' de ' + esc(REG[reg]) : ' de Kanto, Johto e Hoenn'}, só as que começam até o nível de cada um (shiny: até 1,5× o nível). Treinador ${+$('mtreinador').value ? 'Nv. ' + nBR(+$('mtreinador').value) : 'no nível do Pokémon'}${meusBonus() ? `, bônus de XP +${nBR(meusBonus() * 100, 1)}%` : ', sem bônus de XP'}. <a href="#conta">Editar a lista</a></p>`;
   if (reg && !XP_REG.has(reg)) { el.innerHTML = html + `<p class="note">A simulação ainda não cobre ${esc(REG[reg] || reg)}: escolha Kanto, Johto, Hoenn ou todas as regiões para ver os seus Pokémon aqui.</p>`; return; }
   if (!A) { el.innerHTML = html + '<p class="note">Calculando os golpes de farm… a lista aparece em seguida.</p>'; return; }
-  const [px, pd] = p === 'f' ? [0, 1] : p === 'x' ? [1, 0] : { xp: [1, 0], meio: [0.5, 0.5], din: [0, 1] }[xfPri];
+  const [px, pd] = { xp: [1, 0], meio: [0.5, 0.5], din: [0, 1] }[xfPri];
   html += '<div class="conta-grid">' + meus.map((m, i) => {
     const cab = `<h3>${ico(m.dex)} ${esc(sp(m.dex).name)} <small class="note">Nv. ${m.lv}${m.shiny ? ' · shiny' : ''}</small></h3>`;
     const S = simMeu(m);
@@ -833,8 +903,8 @@ function renderMeus(p) {
     const maxXp = Math.max(1, ...l.map(x => x.xp)), maxDin = Math.max(1, ...l.map(x => x.din));
     const nota = x => px * x.xp / maxXp + pd * x.din / maxDin;
     const top = l.sort((a, b) => nota(b) - nota(a)).slice(0, 3);
-    const val = x => p === 'f' ? `₽ ${curto(x.din)}/h` : p === 'x' ? `${curto(x.xp)} XP/h` : `${curto(x.xp)} XP/h<br>₽ ${curto(x.din)}/h`;
-    return `<div class="ccard">${cab}${top.length ? `<ol>${top.map((x, j) => `<li><span>${j + 1}. ${esc(x.c.name)}<small class="note">${esc(REG[x.c.region] || x.c.region)} · nível ${x.c.levels[0]}–${x.c.levels[1]}</small></span><span>${val(x)}</span></li>`).join('')}</ol>` : '<p class="note">Nenhuma caça até o nível dele nesta região.</p>'}${p === 'xf' ? `<button type="button" class="chip" data-meu="${i}">Ver a lista completa</button>` : ''}</div>`;
+    const val = x => xfPri === 'din' ? `₽ ${curto(x.din)}/h` : xfPri === 'xp' ? `${curto(x.xp)} XP/h` : `${curto(x.xp)} XP/h<br>₽ ${curto(x.din)}/h`;
+    return `<div class="ccard">${cab}${top.length ? `<ol>${top.map((x, j) => `<li><span>${j + 1}. ${esc(x.c.name)}<small class="note">${esc(REG[x.c.region] || x.c.region)} · nível ${x.c.levels[0]}–${x.c.levels[1]}</small></span><span>${val(x)}</span></li>`).join('')}</ol>` : '<p class="note">Nenhuma caça até o nível dele nesta região.</p>'}<button type="button" class="chip" data-meu="${i}">Ver a lista completa</button></div>`;
   }).join('') + '</div>';
   el.innerHTML = html;
 }
@@ -842,9 +912,20 @@ $('mpk').insertAdjacentHTML('beforeend', Object.keys(D.especies).sort((a, b) => 
 $('madd').addEventListener('click', () => { if (addMeu($('mpk').value, $('mnivel').value, $('mshiny').checked)) { $('mpk').value = ''; $('mnivel').value = ''; $('mshiny').checked = false; BUSCAS.mpk?.(); } });
 $('mnivel').addEventListener('keydown', e => { if (e.key === 'Enter') $('madd').click(); });
 $('mjogo').addEventListener('click', () => { const p = conta?.principal; if (p?.dex) addMeu(p.dex, p.nivel, false); });
+$('mequipe').addEventListener('click', () => {
+  if (ler('pkafk-meus-sinc') === '1') { guardar('pkafk-meus-sinc', ''); $('mst').textContent = 'A lista não segue mais a equipe do jogo (os Pokémon continuam nela).'; renderMeusLista(); return; }
+  guardar('pkafk-meus-sinc', '1'); puxarEquipe(); renderMeusLista();
+});
+$('mbjogo').addEventListener('click', () => {
+  const b = bonusDoJogo(conta, 'pokemon'), tn = conta?.treinador?.nivel;
+  if (tn) $('mtreinador').value = tn;
+  $('mbonus').value = b ? Math.round(b * 1000) / 10 : '';
+  for (const k of ['mtreinador', 'mbonus']) guardar('pkafk-' + k, $(k).value);
+  $('mst').textContent = `Treinador Nv. ${tn ? nBR(tn) : '—'} e bônus de XP +${nBR(b * 100, 1)}% do jogo${ascensaoDe(conta) ? ' (com a Ascensão)' : ''}.`;
+});
 $('mlista').addEventListener('change', e => {
   const t = e.target, i = +t.dataset.i, m = meus[i]; if (!m) return;
-  if (t.dataset.campo === 'lv') { const v = Math.round(+t.value); if (v >= 1 && v <= 1000) { m.lv = v; salvarMeus(); $('mst').textContent = `${sp(m.dex).name} agora Nv. ${v}.`; } else t.value = m.lv; }
+  if (t.dataset.campo === 'lv') { const v = Math.round(+t.value); if (v >= 1 && v <= 1000) { m.lv = v; delete m.eq; salvarMeus(); $('mst').textContent = `${sp(m.dex).name} agora Nv. ${v}.`; } else t.value = m.lv; }
   if (t.dataset.campo === 'shiny') { m.shiny = t.checked; salvarMeus(); }
 });
 $('mlista').addEventListener('click', e => {
@@ -859,9 +940,161 @@ $('xfmeus').addEventListener('click', e => {
   $('xftreinador').value = $('mtreinador').value; $('xfbonus').value = $('mbonus').value;
   for (const id of ['xfpk', 'xfnivel', 'xftreinador', 'xfbonus']) guardar('pkafk-' + id, $(id).value);
   guardar('pkafk-xfshiny', m.shiny ? '1' : '');
-  BUSCAS.xfpk?.(); renderXF(); $('xf').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  BUSCAS.xfpk?.(); renderXF(); renderOQue(); $('xf').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 renderMeusLista();
+
+// ---------- Início: atalhos em quadros (o que caçar agora, minha equipe, tier S, último patch, captura) ----------
+const icone = k => document.querySelector(`#menu [data-k="${k}"] svg`)?.outerHTML || '';
+function renderInicio() {
+  const el = $('inicio'); if (!el || $('v-inicio').hidden) return;
+  $('ini-sub').textContent = `Tier list, caças, captura e patch notes do pokeAFK, com os números do próprio jogo (dados de ${new Date(D.geradoEm).toLocaleDateString('pt-BR')}).`;
+  const q = [];
+  // O que caçar agora: a melhor caça de cada Pokémon da lista, pela prioridade escolhida na aba Caças.
+  let caca;
+  if (!meus.length) caca = '<p>Cadastre os seus Pokémon (ou puxe a equipe do jogo com a extensão) e aqui aparece a melhor caça de cada um.</p><a class="ir" href="#conta">Montar a minha lista</a>';
+  else if (!A) caca = '<p class="note">Calculando os golpes de farm… os quadros aparecem em seguida.</p>';
+  else {
+    const [px, pd] = { xp: [1, 0], meio: [0.5, 0.5], din: [0, 1] }[xfPri];
+    const linhas = meus.slice(0, 4).map(m => {
+      const S = simMeu(m), nome = `${ico(m.dex)} ${esc(sp(m.dex).name)} <small>Nv. ${m.lv}</small>`;
+      if (!S) return `<li><span>${nome}</span><span>—</span></li>`;
+      if (!S.res) return `<li><span>${nome}</span><span><small>simulando ${S.feitos}/${S.total}</small></span></li>`;
+      const teto = m.lv * (m.shiny ? 1.5 : 1), l = S.res.filter(x => x.c.levels[0] <= teto && (px ? x.xp > 0 : true) && (pd ? x.din > 0 : true));
+      if (!l.length) return `<li><span>${nome}</span><span>—</span></li>`;
+      const mx = Math.max(1, ...l.map(x => x.xp)), md = Math.max(1, ...l.map(x => x.din)), b = l.reduce((a, x) => px * x.xp / mx + pd * x.din / md > px * a.xp / mx + pd * a.din / md ? x : a);
+      return `<li><span>${nome}<small>${esc(b.c.name)} · ${esc(REG[b.c.region] || b.c.region)}</small></span><span>${xfPri === 'din' ? '₽ ' + curto(b.din) + '/h' : curto(b.xp) + ' XP/h'}</span></li>`;
+    });
+    caca = `<ul>${linhas.join('')}</ul>${meus.length > 4 ? `<p class="note">E mais ${meus.length - 4} na aba Caças.</p>` : ''}<a class="ir" href="#cacas">Ver todas as caças</a>`;
+  }
+  q.push(`<div class="quadro"><h3>${icone('xpfarm')}O que caçar agora</h3>${caca}</div>`);
+  // Minha equipe
+  const eqLida = conta?.equipe?.lidaEm;
+  q.push(`<div class="quadro"><h3>${icone('conta')}Minha equipe</h3>${meus.length ? `<div class="pks">${meus.slice(0, 12).map(m => `<a href="#cacas">${ico(m.dex)}${esc(sp(m.dex).name)} <small>Nv. ${m.lv}${m.shiny ? ' ★' : ''}</small></a>`).join('')}</div>` : '<p>Nenhum Pokémon na lista ainda.</p>'}
+    <p class="note">${ler('pkafk-meus-sinc') === '1' ? `Seguindo a equipe do jogo${eqLida ? ', lida ' + haQuanto(Date.now() - eqLida) : ''}.` : conta ? 'Extensão conectada: dá para puxar a equipe em Minha conta.' : 'Com a extensão, a equipe vem sozinha quando você abre o PC no jogo.'}</p><a class="ir" href="#conta">Abrir Minha conta</a></div>`);
+  // Tier S agora (critério e região escolhidos na Tier list)
+  if (A) {
+    const crit = chave(), dReg = Object.values(A.res).filter(r => naRegiao(r.id, treg));
+    const T = Calc.tiers(dReg.filter(r => !$('lend').checked || !LEND.has(r.id)), r => r.notas[crit]);
+    const S = (T.S || []).slice().sort((a, b) => b.notas[crit] - a.notas[crit]).slice(0, 10);
+    q.push(`<div class="quadro"><h3>${icone('tier')}Tier S agora</h3><p class="note">${esc(CRIT[crit])}, golpes ${esc(NOME_MODO[modo])}.</p><div class="pks">${S.map(r => `<a href="#tier" data-ini-pk="${r.id}">${ico(r.id)}${esc(sp(r.id).name)}</a>`).join('')}</div><a class="ir" href="#tier">Ver a tier list</a></div>`);
+  }
+  // Último patch
+  const ult = [...(self.PATCHES || [])].sort((a, b) => String(b.id).localeCompare(String(a.id)))[0];
+  if (ult) {
+    const dt = String(ult.data || ult.id).slice(0, 10).split('-').reverse().slice(0, 2).join('/');
+    const resumo = String(ult.resumo || '');
+    q.push(`<div class="quadro"><h3>${icone('patch')}Último patch</h3><span class="data-patch">${esc(dt)}</span><p><b>${esc(ult.titulo || 'Atualização')}</b></p><p class="note">${esc(resumo.length > 220 ? resumo.slice(0, 219).replace(/\s+\S*$/, '') + '…' : resumo)}</p><a class="ir" href="patches.html#${encodeURIComponent(ult.id)}">Ler o patch</a></div>`);
+  }
+  // Captura
+  const cp = +ler('pkafk-cpk');
+  q.push(`<div class="quadro"><h3>${icone('captura')}Captura</h3><p>Quanto custa capturar, a chance de cada bola e em quantas bolas a captura fica garantida com VIP.</p>${sp(cp) ? `<p class="note">Última consulta: ${ico(cp)}${esc(sp(cp).name)}</p>` : ''}<a class="ir" href="#captura">Abrir a calculadora</a></div>`);
+  el.innerHTML = q.join('');
+}
+$('inicio').addEventListener('click', e => { const a = e.target.closest('[data-ini-pk]'); if (a) sel = +a.dataset.iniPk; });
+
+// ---------- Captura: chance de cada bola, média de bolas e garantia (captura.js, mesmas regras do jogo) ----------
+const NOME_BOLA = b => D.itens[b]?.name || (b === 'afk-ball' ? 'AFK Ball' : b);
+const pctCap = p => p >= 1 ? '100%' : p <= 0 ? '0%' : (p >= 0.1 ? nBR(p * 100, 1) : p >= 0.001 ? nBR(p * 100, 2) : nBR(p * 100, 4)) + '%';
+const umEm = p => p > 0 && p < 0.5 ? `<br><small class="note">1 em ${nBR(Math.round(1 / p))}</small>` : '';
+function opcoesCacaCaptura() {
+  const dex = +$('cpk').value, sel = $('ccaca');
+  if (!sp(dex)) { sel.innerHTML = '<option value="">Escolha o Pokémon</option>'; return; }
+  // Nível do selvagem pela faixa da própria espécie na caça (a caça pode ter faixas diferentes por espécie).
+  const faixa = c => { const ss = c.slots.filter(x => x[0] === dex); return [Math.min(...ss.map(x => (x[3] || c.levels)[0])), Math.max(...ss.map(x => (x[3] || c.levels)[1]))]; };
+  const l = [...new Set(ondeCaca[dex] || [])].map(c => ({ ...c, levels: faixa(c) })).sort((a, b) => a.levels[0] - b.levels[0]);
+  CACAS_CAPTURA = new Map(l.map(c => [c.id, c]));
+  const reg = dex <= 151 ? 'kanto' : dex <= 251 ? 'johto' : 'hoenn';
+  sel.innerHTML = l.map(c => `<option value="${esc(c.id)}">${esc(c.name)} · ${esc(REG[c.region] || c.region)} · Nv. ${c.levels[0]}–${c.levels[1]}</option>`).join('')
+    + `<option value="">Outro lugar (região da espécie: ${esc(REG[reg])})</option>`;
+}
+let CACAS_CAPTURA = new Map();
+function cacaCaptura() { const id = $('ccaca').value; return id ? CACAS_CAPTURA.get(id) || null : null; }
+let capturaFila = 0;
+function renderCaptura() {
+  const el = $('cres'); if (!el || $('v-captura').hidden) return;
+  const dex = +$('cpk').value;
+  if (!sp(dex)) { el.innerHTML = '<p class="note">Escolha o Pokémon e onde você caça ele.</p>'; return; }
+  const c = cacaCaptura(), nivel = +$('cnivel').value || (c ? Math.round((c.levels[0] + c.levels[1]) / 2) : 0);
+  if (!(nivel >= 1)) { el.innerHTML = '<p class="note">Informe o nível do selvagem.</p>'; return; }
+  const regiao = c ? c.region : dex <= 151 ? 'kanto' : dex <= 251 ? 'johto' : 'hoenn';
+  const mult = ($('cboost').checked ? 2 : 1) * ($('clive').checked ? 1.1 : 1) * (1 + Math.max(0, +$('cmundo').value || 0) / 100) * ($('ctag').checked ? 1.1 : 1);
+  const op = { dex, nivel, regiao, tipo: $('ccomo').value, gasto: Math.max(0, +$('cgasto').value || 0), vip: $('cvip').checked, mult };
+  const vez = ++capturaFila;
+  el.innerHTML = '<p class="st">Calculando…</p>';
+  setTimeout(() => { // a conta de uma espécie cara leva alguns décimos de segundo: não trava a digitação
+    if (vez !== capturaFila) return;
+    const R = Captura.calcular(op);
+    if (!R) { el.innerHTML = '<p class="note">Sem preço de captura para essa espécie.</p>'; return; }
+    const tem = n => { const b = (conta?.bolas || []).find(x => x.nome && x.nome.toLowerCase() === n.toLowerCase()); return b ? nBR(b.qtd) : null; };
+    const temBolas = (conta?.bolas || []).length > 0;
+    const tierTxt = R.facil ? 'Tier 5 (dos mais fáceis)' : `Tier ${R.tier}`;
+    const sorte = op.vip ? `Sorte acumulada: ₽ ${nBR(op.gasto)} de ₽ ${nBR(R.teto)} (${nBR(Math.min(100, op.gasto / R.teto * 100), 1)}%); com ₽ ${nBR(R.teto)} a bola é certa.` : 'Sem VIP a sorte não vale: toda bola tem a chance da primeira e nenhuma é certa.';
+    el.innerHTML = `<h2>${ico(dex)} ${esc(sp(dex).name)}${op.tipo !== 'comum' ? ' · ' + esc({ shiny: 'shiny', iv1: 'IV Tier 1', iv100: 'IV100' }[op.tipo]) : ''}</h2>
+      <p class="note">Selvagem Nv. ${nBR(nivel)} em ${esc(REG[regiao] || regiao)}: chega à sua equipe no Nv. ${R.nivelChega}. Preço de captura <b>₽ ${nBR(R.preco)}</b> (${tierTxt}). ${sorte}${mult !== 1 ? ` Bônus de captura ×${nBR(mult, 2)}.` : ''}</p>
+      <div class="scroll"><table class="rank"><thead><tr><th>Bola</th><th class="num">Vale</th><th class="num">Chance desta bola</th><th class="num">Bolas em média</th><th class="num">Gasto médio</th>${op.vip ? '<th class="num">Bolas até a certa</th><th class="num">Gasto até a certa</th>' : ''}${temBolas ? '<th class="num">Você tem</th>' : ''}</tr></thead><tbody>
+      ${R.bolas.map(b => `<tr><td>${esc(NOME_BOLA(b.bola))}</td><td class="num">₽ ${nBR(b.valor)}</td><td class="num">${pctCap(b.chance)}${umEm(b.chance)}</td><td class="num">${nBR(b.media, b.media < 10 ? 1 : 0)}</td><td class="num">₽ ${nBR(Math.round(b.media * b.valor))}</td>${op.vip ? `<td class="num">${nBR(b.garantia)}</td><td class="num">₽ ${nBR(b.garantia * b.valor)}</td>` : ''}${temBolas ? `<td class="num">${tem(NOME_BOLA(b.bola)) ?? '—'}</td>` : ''}</tr>`).join('')}
+      </tbody></table></div>
+      <p class="note">"Bolas em média" conta a partir da sorte que você já tem${op.vip ? ', subindo a chance a cada bola que erra' : ''}. "Vale" é o valor da bola na conta da captura (o preço na Poké Mart; a AFK Ball, que não se compra com ₽, vale ₽ ${nBR(Captura.valorBola('afk-ball'))}).${op.tipo !== 'comum' ? ' Shiny e IV usam a margem fixa de ' + nBR(R.margem * 100) + '%.' : ''}${regiao === 'nightmare' ? ' No Nightmare todo selvagem aparece shiny, mas a captura é de um Pokémon comum.' : ''}</p>`;
+  }, 30);
+}
+$('cpk').insertAdjacentHTML('beforeend', Object.keys(D.especies).sort((a, b) => sp(a).name.localeCompare(sp(b).name)).map(id => `<option value="${id}">${esc(sp(id).name)}</option>`).join(''));
+for (const k of ['cpk', 'ccomo', 'cgasto', 'cmundo']) $(k).value = ler('pkafk-' + k) || $(k).value;
+for (const k of ['cvip', 'cboost', 'clive', 'ctag']) $(k).checked = (ler('pkafk-' + k) ?? (k === 'cvip' ? '1' : '')) === '1';
+opcoesCacaCaptura();
+{ const cc = ler('pkafk-ccaca'); if (cc !== null && [...$('ccaca').options].some(o => o.value === cc)) $('ccaca').value = cc; $('cnivel').value = ler('pkafk-cnivel') || ''; }
+$('cpk').addEventListener('change', () => {
+  guardar('pkafk-cpk', $('cpk').value); opcoesCacaCaptura();
+  const c = cacaCaptura(); $('cnivel').value = c ? Math.round((c.levels[0] + c.levels[1]) / 2) : '';
+  guardar('pkafk-ccaca', $('ccaca').value); guardar('pkafk-cnivel', $('cnivel').value); renderCaptura();
+});
+$('ccaca').addEventListener('change', () => {
+  const c = cacaCaptura(); if (c) $('cnivel').value = Math.round((c.levels[0] + c.levels[1]) / 2);
+  guardar('pkafk-ccaca', $('ccaca').value); guardar('pkafk-cnivel', $('cnivel').value); renderCaptura();
+});
+for (const k of ['cnivel', 'cgasto', 'cmundo']) $(k).addEventListener('input', () => { guardar('pkafk-' + k, $(k).value); renderCaptura(); });
+$('ccomo').addEventListener('change', () => { guardar('pkafk-ccomo', $('ccomo').value); renderCaptura(); });
+for (const k of ['cvip', 'cboost', 'clive', 'ctag']) $(k).addEventListener('change', () => { guardar('pkafk-' + k, $(k).checked ? '1' : '0'); renderCaptura(); });
+
+// ---------- Caças · O que caçar: ranking de espécies que segue a prioridade (₽ por abate, XP, ou metade de cada) ----------
+// Os filtros vêm da própria aba (região, nível, shiny, Pokémon, tipo, busca) e são copiados para os campos internos das antigas abas Farm e XP.
+function sincCacas() {
+  const reg = $('xfreg').value;
+  $('freg').value = reg; $('xreg').value = XP_REG.has(reg) ? reg : '';
+  $('ftipo').value = $('xtipo').value = $('ctipo').value;
+  $('fbusca').value = $('xbusca').value = $('cbusca').value;
+  $('fnivel').value = $('xnivel').value = $('xfnivel').value;
+  $('xshiny').checked = $('xfshiny').checked;
+  $('xpk').value = $('xfpk').value;
+}
+// ₽ por abate na melhor caça da espécie em Kanto, Johto e Hoenn (para o equilíbrio comparar com a XP nas mesmas caças).
+function farmXp(id) {
+  const cs = ondeCaca[id].filter(c => XP_REG.has(c.region) && cacaOk('x', c)), ok = cs.filter(c => !acima('x', c)), l = ok.length ? ok : cs;
+  return l.reduce((m, c) => Math.max(m, lucroCaca(c, id).total), 0);
+}
+function renderMix() {
+  prepararXpHora();
+  const pronto = xpPronto(), pk = $('xpk').value;
+  $('xst').textContent = pk && sp(pk) ? (pronto ? `XP pela XP/h estimada com ${sp(pk).name}.` : !A ? 'Calculando os golpes de farm… por enquanto, XP por abate.' : $('xst').textContent) : 'XP por abate.';
+  const base = Object.keys(D.especies).map(Number).filter(id => ondeCaca[id]?.some(c => XP_REG.has(c.region) && cacaOk('x', c)) && (!$('xnivel').value || $('xfacima').checked || ondeCaca[id].some(c => XP_REG.has(c.region) && cacaOk('x', c) && !acima('x', c))));
+  const F = new Map(base.map(id => [id, farmXp(id)])), X = new Map(base.map(id => [id, xpMelhor(id)]));
+  const mF = Math.max(1e-9, ...F.values()), mX = Math.max(1e-9, ...X.values());
+  renderCacas('x', id => 0.5 * (F.get(+id) || 0) / mF + 0.5 * (X.get(+id) || 0) / mX,
+    (v, id) => `${Math.round(v * 100)} pts<br><span class="pm">₽ ${realCurto(Math.round(F.get(+id) || 0))} · ${realCurto(Math.round(X.get(+id) || 0))} XP${pronto ? '/h' : ''}</span>`,
+    id => ondeCaca[id]?.some(c => XP_REG.has(c.region)), 'mtiers');
+}
+function renderOQue() {
+  if ($('v-xpfarm').hidden) return; // só calcula com a aba aberta
+  sincCacas();
+  const reg = $('xfreg').value, semXp = reg && !XP_REG.has(reg);
+  // Região sem regra de XP copiada (Outland, Orre, Nightmare): só o ranking por ₽ faz sentido.
+  const modo = semXp ? 'din' : xfPri;
+  for (const [id, m] of [['ftiers', 'din'], ['xtiers', 'xp'], ['mtiers', 'meio']]) $(id).hidden = m !== modo;
+  for (const m of ['din', 'xp', 'meio']) $('cnota-' + m).hidden = m !== modo;
+  if (modo === 'din') { $('xst').textContent = semXp && xfPri !== 'din' ? `XP só em Kanto, Johto e Hoenn: em ${REG[reg] || reg} o ranking é pelo ₽ por abate.` : ''; renderFarm(); }
+  else if (modo === 'xp') renderXp();
+  else renderMix();
+}
 
 // ---------- XP + Farm: melhor caça para o seu Pokémon, juntando XP/h e ₽/h ----------
 let xfPri = ['xp', 'meio', 'din'].includes(ler('pkafk-xfpri')) ? ler('pkafk-xfpri') : 'meio';
@@ -871,7 +1104,7 @@ function renderXF() {
   marcar('xfpri', xfPri);
   $('xfconta').hidden = !(conta?.principal?.dex && sp(conta.principal.dex));
   const id = +$('xfpk').value, lv = Math.max(1, Math.min(1000, +$('xfnivel').value || 0));
-  if (!id || !sp(id)) { el.innerHTML = '<p class="note">Escolha o seu Pokémon e o nível dele.</p>'; return; }
+  if (!id || !sp(id)) { el.innerHTML = '<p class="note">Escolha o seu Pokémon e o nível dele para ver o ranking de caças só dele. Sem Pokémon, o "O que caçar" abaixo usa ₽ e XP por abate.</p>'; return; }
   const cab = `<h2 class="dh">${ico(id, 'big')}${esc(sp(id).name)}</h2><p style="margin:0 0 8px">${dex(id)} ${sp(id).types.map(tyTag).join('')}</p>`;
   if (!lv) { el.innerHTML = cab + '<p class="note">Informe o nível do seu Pokémon.</p>'; return; }
   if (!A) { el.innerHTML = cab + '<p class="note">Calculando os golpes de farm… a lista aparece em seguida.</p>'; return; }
@@ -880,6 +1113,7 @@ function renderXF() {
   const golpes = `<p style="margin:0 0 8px">Golpes de farm (${NOME_MODO[modo]}): </p><div class="mv" style="margin-bottom:12px">${A.res[id].golpesFarm.map(g => mvTag(g, id)).join('') || '<span>Sem golpe de dano</span>'}</div>`;
   if (!S.res) { el.innerHTML = cab + golpes + `<p class="st">Simulando as caças com ${esc(sp(id).name)} Nv. ${lv}: ${S.feitos} de ${S.total}…</p>`; return; }
   const reg = $('xfreg').value;
+  if (reg && !XP_REG.has(reg)) { el.innerHTML = cab + golpes + `<p class="note">A simulação do seu Pokémon ainda não cobre ${esc(REG[reg] || reg)}: lá a regra de XP é própria e o site ainda não copia. O "O que caçar" abaixo mostra o ₽ por abate dessa região.</p>`; return; }
   // Shiny aguenta caças até 1,5× o nível (atributos ×1,5), como na aba XP.
   const teto = lv * ($('xfshiny').checked ? 1.5 : 1);
   const todas = S.res.filter(x => (!reg || x.c.region === reg) && ($('xfacima').checked || x.c.levels[0] <= teto));
@@ -895,29 +1129,30 @@ function renderXF() {
 $('xfpk').insertAdjacentHTML('beforeend', Object.keys(D.especies).sort((a, b) => sp(a).name.localeCompare(sp(b).name)).map(id => `<option value="${id}">${esc(sp(id).name)} · ${sp(id).types.map(t => TIPOS[t]?.[0] || t).join('/')}</option>`).join(''));
 for (const k of ['xfpk', 'xfnivel', 'xfbonus', 'xftreinador', 'xfreg']) {
   $(k).value = ler('pkafk-' + k) || '';
-  $(k).addEventListener(k === 'xfpk' || k === 'xfreg' ? 'change' : 'input', () => { guardar('pkafk-' + k, $(k).value); renderXF(); });
+  $(k).addEventListener(k === 'xfpk' || k === 'xfreg' ? 'change' : 'input', () => { guardar('pkafk-' + k, $(k).value); renderXF(); if (['xfpk', 'xfnivel', 'xfreg'].includes(k)) renderOQue(); });
 }
 $('xfshiny').checked = ler('pkafk-xfshiny') === '1';
 $('xfacima').checked = ler('pkafk-xfacima') === '1';
-$('xfacima').addEventListener('change', () => { guardar('pkafk-xfacima', $('xfacima').checked ? '1' : ''); renderXF(); });
-$('xfshiny').addEventListener('change', () => { guardar('pkafk-xfshiny', $('xfshiny').checked ? '1' : ''); renderXF(); });
-$('xfpri').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; xfPri = b.dataset.v; guardar('pkafk-xfpri', xfPri); renderXF(); });
+$('xfacima').addEventListener('change', () => { guardar('pkafk-xfacima', $('xfacima').checked ? '1' : ''); renderXF(); renderOQue(); });
+$('xfshiny').addEventListener('change', () => { guardar('pkafk-xfshiny', $('xfshiny').checked ? '1' : ''); renderXF(); renderOQue(); });
+$('xfpri').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; xfPri = b.dataset.v; guardar('pkafk-xfpri', xfPri); renderXF(); renderOQue(); });
+for (const k of ['ctipo', 'cbusca']) { $(k).value = ler('pkafk-' + k) || ''; $(k).addEventListener(k === 'cbusca' ? 'input' : 'change', () => { guardar('pkafk-' + k, $(k).value); renderOQue(); }); }
 $('xfconta').addEventListener('click', () => {
-  const p = conta?.principal, k = conta?.caca, xpP = k?.xp?.find(x => /Pokémon/i.test(x.quem));
+  const p = conta?.principal;
   if (!p?.dex) return;
   $('xfpk').value = p.dex; $('xfnivel').value = p.nivel || '';
   $('xftreinador').value = conta.treinador?.nivel || '';
-  const b = bonusEfetivo(xpP?.ganho, k?.boostTotal?.pokemon); $('xfbonus').value = b ? (Math.round(b * 1000) / 10) : '';
+  const b = bonusDoJogo(conta, 'pokemon'); $('xfbonus').value = b ? (Math.round(b * 1000) / 10) : '';
   for (const id of ['xfpk', 'xfnivel', 'xftreinador', 'xfbonus']) guardar('pkafk-' + id, $(id).value);
   BUSCAS.xfpk?.();
-  renderXF();
+  renderXF(); renderOQue();
 });
 
 function pronto(res) {
   A = res;
   for (const r of Object.values(A.res)) for (const k of Object.keys(DEX)) r.notas['geral-' + k] = 0.4 * r.counter + 0.3 * r.notas['gin-' + k] + 0.3 * r.notas['liga-' + k];
   if (sel == null) sel = +Object.keys(D.especies).find(k => sp(k).name === 'Charizard');
-  renderTiers(); renderDet(); renderGin(); renderFarm(); renderXp(); renderConta(); renderXF();
+  renderTiers(); renderDet(); renderGin(); renderOQue(); renderConta(); renderXF(); renderInicio();
 }
 
 $('crit').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; crit = b.dataset.v; marcar('crit', crit); guardar('pkafk-crit', crit); renderTiers(); });
@@ -925,9 +1160,9 @@ $('tipo').addEventListener('change', renderTiers);
 $('treg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; treg = b.dataset.v; marcar('treg', treg); guardar('pkafk-treg', treg); renderTiers(); });
 $('busca').addEventListener('input', renderTiers);
 $('vgolpes').addEventListener('change', () => { guardar('pkafk-vgolpes', $('vgolpes').checked ? 'sim' : 'nao'); renderTiers(); });
-$('lend').addEventListener('change', () => { guardar('pkafk-lend', $('lend').checked ? 'sim' : 'nao'); renderTiers(); renderGin(); renderFarm(); renderXp(); });
+$('lend').addEventListener('change', () => { guardar('pkafk-lend', $('lend').checked ? 'sim' : 'nao'); renderTiers(); renderGin(); renderOQue(); });
 $('ftiers').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; sel = +b.dataset.id; renderDetFarm(); abrirDet(true); });
-$('xtiers').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; sel = +b.dataset.id; renderDetXp(); abrirDet(true); });
+for (const id of ['xtiers', 'mtiers']) $(id).addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; sel = +b.dataset.id; renderDetXp(); abrirDet(true); });
 $('tiers').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; sel = +b.dataset.id; renderTiers(); if (celular.matches) abrirDet(); });
 // No celular o detalhe é um painel por cima da lista: fecha no botão, no Esc ou tocando fora, e o foco volta ao Pokémon.
 // flutuante: aberto fora da Tier list (aba Farm); o painel sai da Tier list e abre por cima da aba atual.
@@ -1015,7 +1250,7 @@ for (const box of document.querySelectorAll('.pkbusca')) {
   BUSCAS[sel.id] = mostrar;
   mostrar();
 }
-rota(); renderFarm(); renderGin(); renderXp();
+rota(); renderGin();
 
 // Cada modo de golpes tem a própria análise, guardada no navegador; só recalcula quando os dados ou o cálculo mudam.
 const chaveCache = m => 'pkafk-analise-' + Calc.VERSAO + '-' + m + '-' + D.geradoEm + (D.patchesAplicados ? '-p' + D.patchesAplicados : '');
@@ -1070,11 +1305,11 @@ function carregar(m) {
     <div class="pbar" id="pbarw" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progresso do cálculo"><b id="pbar"></b></div>
     <p class="note">Leva ${m === 'natural' ? 'uns 10 a 20' : 'uns 20 a 40'} segundos só na primeira vez neste modo (ou depois de atualizar os dados). Nas próximas, abre na hora.</p></div>`;
   $('st').textContent = 'Calculando…';
-  renderGin(); renderFarm(); renderXp();
+  renderGin(); renderOQue();
   calcular(m);
 }
 $('modo').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.v !== modo) carregar(b.dataset.v); });
-const m0 = ler('pkafk-modo'); carregar(m0 === 'loja' ? 'tm' : Calc.MODOS[m0] ? m0 : 'natural');
+const m0 = ler('pkafk-modo'); carregar(Calc.MODOS[m0] ? m0 : 'natural');
 }
 </script>
 </body>

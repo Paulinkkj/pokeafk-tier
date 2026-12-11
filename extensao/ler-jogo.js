@@ -1,5 +1,5 @@
 // pokeAFK · Minha conta — roda na aba do pokeafk.io.
-// Só LÊ o que já está na tela do jogo (perfil, Análise da Caça, bolas e buffs de mundo) a cada 5 s
+// Só LÊ o que já está na tela do jogo (perfil, Análise da Caça, bolas, buffs de mundo e a equipe no PC) a cada 5 s
 // e guarda no armazenamento da extensão, neste computador. Não clica, não envia nada para o jogo,
 // não lê senha nem token e não manda nada para servidor nenhum.
 (() => {
@@ -46,6 +46,22 @@
       return m ? { nome: m[1].trim(), pct: num(m[2]), resta: m[3].trim(), descricao: m[4].replace(/^[^:]*?:\s*/, '').trim() } : { nome: t };
     });
 
+    // Equipe: só aparece com o PC aberto (PC DO TREINADOR → Equipe). Cada cartão tem espécie (pela imagem), nível,
+    // shiny, os 6 IVs (PS, Atq, Def, AtE, DfE, Vel), natureza e o Boost do Laboratório (+N).
+    const zona = q('[data-pc-zone="party"]');
+    if (zona) out.equipe = {
+      lidaEm: out.lidoEm,
+      pokemon: qa('.t5-mon', zona).map(b => {
+        const m = ((b.querySelector('img.pcx-spr') || b.querySelector('img'))?.getAttribute('src') || '').match(/\/(\d+)[^/]*\.(?:png|webp|gif)(?:\?|$)/);
+        const ivs = qa('.pcx-ivc b', b).map(e => num(txt(e)));
+        return {
+          dex: m ? +m[1] : null, nome: txt(b.querySelector('.pcx-top strong')), nivel: nivel(txt(b.querySelector('.pcx-lv'))),
+          shiny: b.classList.contains('shiny'), ivs: ivs.length === 6 && ivs.every(v => v != null) ? ivs : null,
+          natureza: txt(b.querySelector('.pcx-nat')) || null, lab: num(txt(b.querySelector('.lab-refinement'))) || 0,
+        };
+      }).filter(p => p.dex && p.nivel),
+    };
+
     // Análise da Caça: fica na página mesmo com o painel fechado
     const pane = q('section.ha-pane');
     if (pane) {
@@ -82,11 +98,14 @@
   // Exposto para teste; a extensão usa direto.
   if (typeof window !== 'undefined') window.__pokeafkLerTela = lerTela;
   if (typeof chrome === 'undefined' || !chrome.storage) return;
-  let ultimo = '';
+  let ultimo = '', equipe = null;
+  // Com o PC fechado a equipe some da tela: guarda a última lida e manda junto.
+  chrome.storage.local.get('pokeafkConta').then(r => { equipe = equipe || r?.pokeafkConta?.equipe || null; }).catch(() => {});
   const passo = () => {
     let dados = null;
     try { dados = lerTela(document); } catch (e) { dados = null; }
     if (!dados) return;
+    if (dados.equipe?.pokemon?.length) equipe = dados.equipe; else if (equipe) dados.equipe = equipe; else delete dados.equipe;
     const sem = JSON.stringify({ ...dados, lidoEm: 0 });
     if (sem === ultimo && Date.now() - (passo.gravadoEm || 0) < 30000) return; // nada mudou: grava no máximo a cada 30 s
     ultimo = sem; passo.gravadoEm = Date.now();

@@ -4,8 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 rm -rf publico && mkdir publico
-cp index.html patches.html dados.js patches.js aplicar-patches.js calc.js xpcalc.js worker.js sprites.js treinadores.js \
-   favicon-32.png apple-touch-icon.png logo-512.png pokeafk-minha-conta.zip publico/
+cp index.html patches.html dados.js patches.js aplicar-patches.js calc.js xpcalc.js captura.js menu.js tema.css worker.js sprites.js treinadores.js \
+   favicon-32.png apple-touch-icon.png logo-512.png logo-quadro.png pokeafk-minha-conta.zip publico/
 # Cabeçalhos: nada de cache longo (os dados mudam), e a página não roda dentro de outro site.
 cat > publico/_headers <<'H'
 /*

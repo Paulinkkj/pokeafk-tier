@@ -192,6 +192,17 @@ if ((m = ancora(shell, /ganha só \$\{Math\.round\(([\w$]+)\.keep\*100\)\}% da E
   }
 }
 
+// Captura: quanto cada bola vale na conta da captura (preço na Poké Mart) e o valor da AFK Ball, que não é vendida.
+// Tabela de preços da loja: {"poke-ball":5,"great-ball":20,"net-ball":60,"ultra-ball":130,potion:...}
+for (const src of Object.values(fontes)) {
+  const mm = src.match(/\{"poke-ball":(\d+),"great-ball":(\d+),"net-ball":(\d+),"ultra-ball":(\d+),potion:\d+/);
+  if (mm) { constantes.precoBolas = { 'poke-ball': +mm[1], 'great-ball': +mm[2], 'net-ball': +mm[3], 'ultra-ball': +mm[4] }; break; }
+}
+// AFK Ball: número logo depois da lista de nomes das bolas ({..."afk-ball":{name:"AFK Ball"}},I=260).
+for (const src of Object.values(fontes)) {
+  const mm = src.match(/"afk-ball":\{name:"AFK Ball"\}\},[\w$]+=(\d+)[,;]/);
+  if (mm) { if (constantes.precoBolas) constantes.precoBolas['afk-ball'] = +mm[1]; break; }
+}
 // Loot: taxa de loot das caças da Fronteira, logo antes da tabela de XP por abate de cada faixa ({300:3e3,...})
 for (const [nome, src] of Object.entries(fontes)) {
   const mm = src.match(/[,;\s]([\w$]+)=([\d.]+),[\w$]+=\{300:[\d.e]+,320:/);

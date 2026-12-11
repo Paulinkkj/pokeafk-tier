@@ -1,0 +1,101 @@
+/* Tema "Galeria de museu", a partir do ícone do servidor: parede escura cor de óleo, molduras douradas,
+   o azul do céu do quadro e o amarelo do sorriso como destaque. Vale para a tier list e para o Patch Notes;
+   vem depois do estilo de cada página e troca só cores, fontes, molduras e o menu. */
+:root{color-scheme:dark;
+  --bg:#191410;--panel:#231c16;--ink:#f1e8d5;--mut:#b5a789;--line:#4a3b2a;
+  --red:#e3a82f;--redd:#7d5f27;
+  --ouro:#c9a24b;--ourol:#e6c873;--ourod:#7d5f27;--ceu:#5b7299;--ceuc:#97aacb;--sol:#f2b632;
+  --ft:"Cormorant Garamond",Georgia,serif;--fl:"Cinzel",Georgia,serif;--fb:Inter,system-ui,sans-serif}
+body{background:radial-gradient(ellipse 120% 70% at 50% -10%,#2a2119 0%,#191410 55%,#130f0c 100%) fixed}
+::selection{background:#5b7299;color:#fff}
+
+/* Cabeçalho: o céu do quadro escurecendo até a parede, com um friso dourado embaixo */
+.top{position:relative;background:radial-gradient(130% 160% at 50% -20%,#5b7299 0%,#34405a 38%,#211b16 78%,#191410 100%);border-bottom:0;padding-top:20px;color:var(--ink)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#6e5220,#e6c873 18%,#9a7530 40%,#e6c873 62%,#9a7530 82%,#6e5220)}
+.top .in{align-items:center}
+h1{font:600 clamp(28px,4.4vw,42px)/1.1 var(--fl);letter-spacing:.05em;color:#f6ecd5;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.logo{width:1.7em;height:1.7em;margin-right:14px;vertical-align:-.5em;border-radius:3px;border:3px solid var(--ouro);box-shadow:0 0 0 2px #4a3410,inset 0 0 0 1px #f3dc95,0 6px 14px rgba(0,0,0,.55);filter:none;object-fit:cover}
+.src{color:#d9cdb3;opacity:1}.src a{color:var(--ourol)}
+
+/* Abas com ícone no topo */
+#menu{gap:2px}
+#menu a{display:inline-flex;align-items:center;gap:8px;color:#e6dcc4;font:600 16px var(--fb);padding:10px 14px;border-radius:8px 8px 0 0}
+#menu a:hover{background:rgba(255,255,255,.07)}
+#menu a[aria-current=page]{background:var(--bg);color:var(--sol);box-shadow:inset 0 3px 0 var(--ouro)}
+#menu .ic,.barra .ic,.mais-folha .ic{width:20px;height:20px;flex:none}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,nav a:focus-visible{outline:3px solid var(--ceuc);outline-offset:2px}
+
+/* Títulos com cara de placa de museu */
+h2{font:600 30px/1.1 var(--ft);letter-spacing:.01em;color:#f6ecd5}
+h3{color:#f0e3c4}
+p.note,.st{color:var(--mut)}
+
+/* Molduras: os quadros (tiers, cartões, painéis) ganham borda dourada fina */
+.tier,.ccard,aside,.card:not(.cards>.card),.carga,.imp,details.orig,.quadro{border:1.5px solid var(--ourod);box-shadow:inset 0 0 0 1px rgba(230,200,115,.16),0 10px 24px rgba(0,0,0,.35)}
+.tier{border-radius:6px}
+.tl{font-family:var(--fl);font-weight:700;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+/* Tiers em tinta a óleo: vermelhão, ocre, amarelo do sorriso, verde-folha e cinza */
+.tS{background:linear-gradient(160deg,#c24a33,#8b2c20)}.tA{background:linear-gradient(160deg,#df8c31,#a65f1c);color:#2a1400}
+.tB{background:linear-gradient(160deg,#f2c040,#c8921f);color:#2a2000}.tC{background:linear-gradient(160deg,#6c9a63,#476d40)}.tD{background:linear-gradient(160deg,#77727c,#4f4b55)}
+.tL{background:linear-gradient(160deg,#5b7299,#38496a)}
+.chips{background:rgba(0,0,0,.18)}
+.chip{background:#1f1914;border-color:#3e3226;color:var(--ink)}
+.chip:hover{border-color:var(--ouro)}
+.chip[aria-pressed=true]{border-color:var(--sol);box-shadow:0 0 0 2px var(--sol)}
+select,input,.pkbusca input,.hist select{background:#130f0c;border-color:#47392a;color:var(--ink)}
+.pkbusca ul{background:#1d1712;border-color:var(--ourod)}
+.regs button,.tr button{background:#1f1914;border-color:#3e3226;color:var(--ink)}
+.regs button[aria-pressed=true],.tr button[aria-pressed=true]{background:var(--ceu);border-color:var(--ceuc);color:#fff}
+.chk input,.hist .filtro input{accent-color:var(--sol)}
+.pbar b,.bar b{background:linear-gradient(90deg,var(--ceu),var(--sol))}
+.rank tr.atual td{background:rgba(242,182,50,.12)}
+.velho{border-left-color:var(--sol)}
+aside,.card{background:#1c1612}
+.cards>.card{border-color:#3e3226;border-left-color:var(--c);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+#det.flutuante .fechar,.fechar{background:#1f1914;border-color:var(--ourod);color:var(--ink)}
+details{border-top-color:var(--line)}
+.selo{background:var(--ceu)}
+
+/* Barra de baixo no celular */
+.barra,.mais-folha{display:none}
+@media(max-width:760px){
+  #menu{display:none}
+  .top{padding-bottom:16px}
+  body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  .barra{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:28;max-width:none;margin:0;gap:2px;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:#14100c;border-top:2px solid var(--ourod);box-shadow:0 -8px 20px rgba(0,0,0,.45)}
+  .barra a,.barra button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:56px;padding:6px 2px;border:0;border-radius:10px;background:none;color:#cbbd9d;text-decoration:none;font:600 12px/1.1 var(--fb);cursor:pointer}
+  .barra .ic{width:24px;height:24px}
+  .barra [aria-current],.barra .mais-b.atual{color:var(--sol);background:rgba(242,182,50,.1)}
+  .mais-folha:not([hidden]){display:grid;position:fixed;left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:28;padding:6px;background:#1d1712;border:1.5px solid var(--ouro);border-radius:12px;box-shadow:0 -10px 30px rgba(0,0,0,.55)}
+  .mais-folha a{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:16px}
+  .mais-folha a[aria-current]{color:var(--sol);background:rgba(242,182,50,.1)}
+}
+
+/* Tela inicial */
+.inicio-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 24px;align-items:center;margin:4px 0 22px}
+.inicio-hero img{width:120px;height:120px;border:4px solid var(--ouro);border-radius:3px;box-shadow:0 0 0 3px #4a3410,inset 0 0 0 1px #f3dc95,0 10px 24px rgba(0,0,0,.5);object-fit:cover}
+.inicio-hero h2{font-size:clamp(28px,4vw,40px);margin:0 0 6px}
+.inicio-hero p{margin:0;color:var(--mut);max-width:62ch}
+@media(max-width:560px){.inicio-hero{grid-template-columns:minmax(0,1fr)}.inicio-hero img{width:88px;height:88px}}
+.quadros{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.quadro{position:relative;border-radius:6px;padding:16px 18px 14px;background:linear-gradient(180deg,#221b15,#1a1511)}
+.quadro h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:600 22px/1.15 var(--ft);color:#f6ecd5}
+.quadro h3 .ic{width:22px;height:22px;color:var(--sol);flex:none}
+.quadro p{margin:6px 0;font-size:15px}
+.quadro ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.quadro li{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.quadro li>span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.quadro li small{display:block;color:var(--mut);font-weight:400}
+.quadro .ir{display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:40px;padding:6px 14px;border:1.5px solid var(--ourod);border-radius:20px;color:var(--ourol);text-decoration:none;font:600 15px var(--fb)}
+.quadro .ir:hover{border-color:var(--ourol);background:rgba(230,200,115,.08)}
+.quadro .pks{display:flex;flex-wrap:wrap;gap:6px}
+.quadro .pks a{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:2px 10px 2px 4px;border:1.5px solid #3e3226;border-radius:18px;color:var(--ink);text-decoration:none;font-size:14px;background:#1f1914}
+.quadro .data-patch{font:600 14px var(--fb);letter-spacing:.2em;text-transform:uppercase;color:var(--sol)}
+
+/* Algarismos alinhados também nas fontes de título (a Cormorant usa números "antigos" por padrão) */
+body,h1,h2,h3,.tl,.data,.hist a b,.cont b{font-variant-numeric:lining-nums}
+@media(max-width:560px){
+  h1{font-size:24px;letter-spacing:.03em}
+  .logo{width:1.9em;height:1.9em;margin-right:10px}
+  .inicio-hero img{display:none}
+}
