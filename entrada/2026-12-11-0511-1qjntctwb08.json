@@ -1,0 +1,107 @@
+{
+ "patch": {
+  "id": "2026-12-11-0511",
+  "data": "2026-12-11",
+  "titulo": "Outland: Antídoto e Antigelo, PokéPédia de chefes, ajuste de XP e correções",
+  "fonte": "#patch-notes do pokeAFK, 11/12 às 05:11",
+  "resumo": "A Outland agora vende Antídoto e Antigelo por ₽50, a PokéPédia ganhou páginas de chefes de castelos, e o Líder de Clã tem histórico de defesas. Acima do nível 225, a XP do Pokémon iguala a do treinador. Correções na Ranqueada e no mapa da Outland.",
+  "itens": [
+   {
+    "cat": "novo",
+    "titulo": "Outland vende Antídoto e Antigelo por ₽50",
+    "texto": "Os balcões da Outland vendem o Antídoto (veneno) e o Antigelo (congelamento), ₽50 cada. Ligue em AUTOMAÇÕES > Itens da Outland e o AUTO usa sozinho, como o Antiparalisante e o Antiqueimadura.",
+    "mudancas": [
+     {
+      "o": "Preço do Antídoto e Antigelo",
+      "depois": "₽50"
+     }
+    ],
+    "regioes": [
+     "Outland"
+    ]
+   },
+   {
+    "cat": "novo",
+    "titulo": "PokéPédia com páginas de chefes de castelos",
+    "texto": "A POKÉPÉDIA ganhou a página de cada chefe dos castelos: Butterfree Rosa, Squirtle Squad, Crystal Onix, Sparky, Jigglypuff Pop, Nidoking Pinkan, Sudowoodo Dourado e Growlithe Cop.",
+    "pokemon": [
+     "Butterfree Rosa",
+     "Squirtle Squad",
+     "Crystal Onix",
+     "Sparky",
+     "Jigglypuff Pop",
+     "Nidoking Pinkan",
+     "Sudowoodo Dourado",
+     "Growlithe Cop"
+    ]
+   },
+   {
+    "cat": "novo",
+    "titulo": "Páginas mostram castelo, tipo, status, golpes, TMs",
+    "texto": "Cada página mostra o castelo de onde ele vem, o tipo, a força, os status, as fraquezas e resistências, os golpes e os TMs, e como conseguir."
+   },
+   {
+    "cat": "novo",
+    "titulo": "Chefes aparecem na página da espécie e na busca",
+    "texto": "Eles também aparecem na página da espécie, como variante rara, na lista de Pokémon e na busca. No guia da Guerra de guildas, cada nome da tabela de chefes abre a página dele."
+   },
+   {
+    "cat": "novo",
+    "titulo": "Líderes de Clã: histórico de defesas e replay",
+    "texto": "Em Líderes de Clã, abra o seu clã e veja DEFESAS DO LÍDER: cada desafio dos últimos 7 dias, quem desafiou, o poder dos dois times e o resultado. Toque em Assistir para rever a luta com pausa, 2× e 4×."
+   },
+   {
+    "cat": "novo",
+    "titulo": "Líder e desafiante podem rever lutas",
+    "texto": "O líder vê como defendeu, o desafiante revê a própria luta e todos do clã podem assistir."
+   },
+   {
+    "cat": "ajuste",
+    "titulo": "XP de Pokémon igual à do treinador acima do nível 225",
+    "texto": "Acima do nível 225, cada nível do Pokémon pede a mesma XP que o mesmo nível do treinador. Como o treinador ganha 10% a mais de XP, ele fica sempre um pouco à frente do time.",
+    "tierList": true,
+    "mudancas": [
+     {
+      "o": "XP necessária por nível do Pokémon acima do nível 225",
+      "depois": "mesma XP que o treinador no mesmo nível"
+     }
+    ]
+   },
+   {
+    "cat": "ajuste",
+    "titulo": "Nenhum Pokémon perdeu nível ou XP",
+    "texto": "Ninguém perdeu nada: todo Pokémon ficou no mesmo nível, com a barra de XP no mesmo ponto."
+   },
+   {
+    "cat": "ajuste",
+    "titulo": "XP guardada permanece",
+    "texto": "Quem estava parado no nível do treinador com XP guardada continua com os mesmos níveis guardados."
+   },
+   {
+    "cat": "correcao",
+    "titulo": "Busca na Ranqueada não congela mais o canal",
+    "texto": "O LUTAR AGORA da Ranqueada não congela mais o canal: a busca do adversário ficou instantânea, com as mesmas regras de pareamento."
+   },
+   {
+    "cat": "correcao",
+    "titulo": "Antes a busca parava o canal por segundos",
+    "texto": "Antes, a busca olhava o ELO de toda a fila de uma vez e podia parar o canal por vários segundos."
+   },
+   {
+    "cat": "correcao",
+    "titulo": "Pareamento continua o mesmo",
+    "texto": "Quem você enfrenta continua o mesmo: o ELO mais perto, dentro da faixa, como sempre."
+   },
+   {
+    "cat": "correcao",
+    "titulo": "Outland: paredes visíveis e obstáculos reais",
+    "texto": "Na Outland, não tem mais chão com cara de livre que trava o passo: onde é parede, agora aparece um arbusto ou uma pedra, como ao lado das estradas do Leste e do Sul e nos cantos do Bosque. E as árvores e pedras soltas no meio das caças agora são paredes de verdade.",
+    "regioes": [
+     "Outland"
+    ]
+   }
+  ],
+  "original": "@everyone Saiu atualização nova no pokeAFK! · New pokeAFK update!\n🛠️ **Notas da atualização — 11/12/2026**\n✨ **Novidades**\n• Os balcões da Outland vendem o Antídoto (veneno) e o Antigelo (congelamento), ₽50 cada. Ligue em AUTOMAÇÕES > Itens da Outland e o AUTO usa sozinho, como o Antiparalisante e o Antiqueimadura.\n• A POKÉPÉDIA ganhou a página de cada chefe dos castelos: Butterfree Rosa, Squirtle Squad, Crystal Onix, Sparky, Jigglypuff Pop, Nidoking Pinkan, Sudowoodo Dourado e Growlithe Cop.\n• Cada página mostra o castelo de onde ele vem, o tipo, a força, os status, as fraquezas e resistências, os golpes e os TMs, e como conseguir.\n• Eles também aparecem na página da espécie, como variante rara, na lista de Pokémon e na busca. No guia da Guerra de guildas, cada nome da tabela de chefes abre a página dele.\n• Em Líderes de Clã, abra o seu clã e veja DEFESAS DO LÍDER: cada desafio dos últimos 7 dias, quem desafiou, o poder dos dois times e o resultado. Toque em Assistir para rever a luta com pausa, 2× e 4×.\n• O líder vê como defendeu, o desafiante revê a própria luta e todos do clã podem assistir.\n🔧 **Ajustes**\n• Acima do nível 225, cada nível do Pokémon pede a mesma XP que o mesmo nível do treinador. Como o treinador ganha 10% a mais de XP, ele fica sempre um pouco à frente do time.\n• Ninguém perdeu nada: todo Pokémon ficou no mesmo nível, com a barra de XP no mesmo ponto.\n• Quem estava parado no nível do treinador com XP guardada continua com os mesmos níveis guardados.\n✅ **Correções**\n• O LUTAR AGORA da Ranqueada não congela mais o canal: a busca do adversário ficou instantânea, com as mesmas regras de pareamento.\n• Antes, a busca olhava o ELO de toda a fila de uma vez e podia parar o canal por vários segundos.\n• Quem você enfrenta continua o mesmo: o ELO mais perto, dentro da faixa, como sempre.\n• Na Outland, não tem mais chão com cara de livre que trava o passo: onde é parede, agora aparece um arbusto ou uma pedra, como ao lado das estradas do Leste e do Sul e nos cantos do Bosque. E as árvores e pedras soltas no meio das caças agora são paredes de verdade."
+ },
+ "textoAnuncio": "@everyone Saiu atualização nova no pokeAFK! · New pokeAFK update!\n🛠️ **Notas da atualização — 11/12/2026**\n✨ **Novidades**\n• Os balcões da Outland vendem o Antídoto (veneno) e o Antigelo (congelamento), ₽50 cada. Ligue em AUTOMAÇÕES > Itens da Outland e o AUTO usa sozinho, como o Antiparalisante e o Antiqueimadura.\n• A POKÉPÉDIA ganhou a página de cada chefe dos castelos: Butterfree Rosa, Squirtle Squad, Crystal Onix, Sparky, Jigglypuff Pop, Nidoking Pinkan, Sudowoodo Dourado e Growlithe Cop.\n• Cada página mostra o castelo de onde ele vem, o tipo, a força, os status, as fraquezas e resistências, os golpes e os TMs, e como conseguir.\n• Eles também aparecem na página da espécie, como variante rara, na lista de Pokémon e na busca. No guia da Guerra de guildas, cada nome da tabela de chefes abre a página dele.\n• Em Líderes de Clã, abra o seu clã e veja DEFESAS DO LÍDER: cada desafio dos últimos 7 dias, quem desafiou, o poder dos dois times e o resultado. Toque em Assistir para rever a luta com pausa, 2× e 4×.\n• O líder vê como defendeu, o desafiante revê a própria luta e todos do clã podem assistir.\n🔧 **Ajustes**\n• Acima do nível 225, cada nível do Pokémon pede a mesma XP que o mesmo nível do treinador. Como o treinador ganha 10% a mais de XP, ele fica sempre um pouco à frente do time.\n• Ninguém perdeu nada: todo Pokémon ficou no mesmo nível, com a barra de XP no mesmo ponto.\n• Quem estava parado no nível do treinador com XP guardada continua com os mesmos níveis guardados.\n✅ **Correções**\n• O LUTAR AGORA da Ranqueada não congela mais o canal: a busca do adversário ficou instantânea, com as mesmas regras de pareamento.\n• Antes, a busca olhava o ELO de toda a fila de uma vez e podia parar o canal por vários segundos.\n• Quem você enfrenta continua o mesmo: o ELO mais perto, dentro da faixa, como sempre.\n• Na Outland, não tem mais chão com cara de livre que trava o passo: onde é parede, agora aparece um arbusto ou uma pedra, como ao lado das estradas do Leste e do Sul e nos cantos do Bosque. E as árvores e pedras soltas no meio das caças agora são paredes de verdade."
+}
