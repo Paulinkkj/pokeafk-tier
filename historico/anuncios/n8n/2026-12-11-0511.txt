@@ -1,0 +1,18 @@
+@everyone Saiu atualização nova no pokeAFK! · New pokeAFK update!
+🛠️ **Notas da atualização — 11/12/2026**
+✨ **Novidades**
+• Os balcões da Outland vendem o Antídoto (veneno) e o Antigelo (congelamento), ₽50 cada. Ligue em AUTOMAÇÕES > Itens da Outland e o AUTO usa sozinho, como o Antiparalisante e o Antiqueimadura.
+• A POKÉPÉDIA ganhou a página de cada chefe dos castelos: Butterfree Rosa, Squirtle Squad, Crystal Onix, Sparky, Jigglypuff Pop, Nidoking Pinkan, Sudowoodo Dourado e Growlithe Cop.
+• Cada página mostra o castelo de onde ele vem, o tipo, a força, os status, as fraquezas e resistências, os golpes e os TMs, e como conseguir.
+• Eles também aparecem na página da espécie, como variante rara, na lista de Pokémon e na busca. No guia da Guerra de guildas, cada nome da tabela de chefes abre a página dele.
+• Em Líderes de Clã, abra o seu clã e veja DEFESAS DO LÍDER: cada desafio dos últimos 7 dias, quem desafiou, o poder dos dois times e o resultado. Toque em Assistir para rever a luta com pausa, 2× e 4×.
+• O líder vê como defendeu, o desafiante revê a própria luta e todos do clã podem assistir.
+🔧 **Ajustes**
+• Acima do nível 225, cada nível do Pokémon pede a mesma XP que o mesmo nível do treinador. Como o treinador ganha 10% a mais de XP, ele fica sempre um pouco à frente do time.
+• Ninguém perdeu nada: todo Pokémon ficou no mesmo nível, com a barra de XP no mesmo ponto.
+• Quem estava parado no nível do treinador com XP guardada continua com os mesmos níveis guardados.
+✅ **Correções**
+• O LUTAR AGORA da Ranqueada não congela mais o canal: a busca do adversário ficou instantânea, com as mesmas regras de pareamento.
+• Antes, a busca olhava o ELO de toda a fila de uma vez e podia parar o canal por vários segundos.
+• Quem você enfrenta continua o mesmo: o ELO mais perto, dentro da faixa, como sempre.
+• Na Outland, não tem mais chão com cara de livre que trava o passo: onde é parede, agora aparece um arbusto ou uma pedra, como ao lado das estradas do Leste e do Sul e nos cantos do Bosque. E as árvores e pedras soltas no meio das caças agora são paredes de verdade.
