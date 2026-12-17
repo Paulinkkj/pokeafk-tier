@@ -439,6 +439,222 @@ const lucroCacaCache = new Map();
 const lucroCaca = (c, id) => { const k = c.id + '|' + id; if (!lucroCacaCache.has(k)) lucroCacaCache.set(k, Calc.lucroNaCaca(D, c, id)); return lucroCacaCache.get(k); };
 // XP: só as regiões cuja regra de XP o site copia do jogo.
 const XP_REG = new Set(['kanto', 'johto', 'hoenn']);
+// Shiny nas caças, pela regra do jogo: chance de config.shinyOdds (1 em 2.000) por Pokémon que aparece; o Boost de shiny dobra;
+// cada impulso do servidor no Discord soma 2,5% (até 2); o total não passa de config.shinyBonusCap (2,1×). Kanto, Johto e Hoenn
+// usam a chance geral (só Outland e Nightmare têm regra própria). Evento de shiny no mundo multiplica por cima e não entra aqui.
+const SHINY = { chance: D.shiny?.chance ?? 0.0005, teto: D.shiny?.teto ?? 2.1, impulso: 0.025, impulsosMax: 2 };
+const multShiny = () => Math.min(SHINY.teto, ($('xfboostsh').checked ? 2 : 1) * (1 + SHINY.impulso * Math.min(SHINY.impulsosMax, +$('xfimpulso').value || 0)));
+const chanceShiny = c => (c && c.shinyOdds > 0 ? c.shinyOdds : SHINY.chance) * multShiny();
+// Tempo médio até o 1º shiny (em horas), com um sorteio por Pokémon derrotado.
+const horasShiny = x => x.abates > 0 ? 1 / (chanceShiny(x.c) * x.abates) : Infinity;
+function tempoBR(h) {
+  if (!isFinite(h)) return '—';
+  const min = Math.round(h * 60);
+  if (min < 60) return `${Math.max(1, min)} min`;
+  if (h < 48) { const hh = Math.floor(min / 60), mm = min % 60; return mm ? `${hh} h ${mm} min` : `${hh} h`; }
+  return `${nBR(h / 24, 1)} dias`;
+}
+// Peso de XP, ₽ e abates (shiny) em cada prioridade da aba Caças.
+const PESO = { xp: [1, 0, 0], meio: [0.5, 0.5, 0], din: [0, 1, 0], shiny: [0, 0, 1] };
+function notaCacas(l) {
+  const [px, pd, ps] = PESO[xfPri], mx = Math.max(1, ...l.map(x => x.xp)), md = Math.max(1, ...l.map(x => x.din)), ma = Math.max(1e-9, ...l.map(x => x.abates || 0));
+  return x => px * x.xp / mx + pd * x.din / md + ps * (x.abates || 0) / ma;
+}
+const serveCaca = x => { const [px, pd, ps] = PESO[xfPri]; return (px ? x.xp > 0 : true) && (pd ? x.din > 0 : true) && (ps ? x.abates > 0 : true); };
+// Calculadora de shiny. Cada Pokémon que aparece tem a mesma chance, sem acúmulo (o jogo não guarda "sorte" de shiny):
+// os vistos seguem uma Poisson de média abates × chance; o próximo shiny leva, em média, 1/chance abates, venha de onde vier.
+function poissonAte(k, lam) { // P(X <= k), em log para não zerar com média alta
+  if (k < 0) return 0; if (lam <= 0) return 1;
+  let lt = -lam; const ts = [];
+  for (let i = 0; i <= k; i++) { ts.push(lt); lt += Math.log(lam / (i + 1)); }
+  const mx = Math.max(...ts); return Math.min(1, Math.exp(mx) * ts.reduce((a, t) => a + Math.exp(t - mx), 0));
+}
+const pctBR = q => q >= 0.995 ? 'mais de 99%' : q < 0.001 ? 'menos de 0,1%' : nBR(q * 100, q < 0.1 ? 1 : 0) + '%';
+function renderShCalc() {
+  const el = $('shres'); if (!el) return;
+  const at = conta?.caca?.atividade;
+  $('shjogo').hidden = !(at?.Abates?.total > 0);
+  const N = Math.max(0, Math.round(+$('shabates').value || 0)), S = Math.max(0, Math.round(+$('shvistos').value || 0)), A = Math.max(0, +$('shhora').value || 0);
+  const p = SHINY.chance * multShiny(), um = Math.round(1 / p), tempo = n => A ? ` (≈ ${tempoBR(n / A)})` : '';
+  const abatesPara = q => Math.ceil(Math.log(1 - q) / Math.log(1 - p));
+  let html = '';
+  if (N) {
+    const lam = N * p;
+    let veredito;
+    if (S < lam) { const q = poissonAte(S, lam); veredito = q < 0.25 ? `<b>Azar.</b> Só ${pctBR(q)} dos jogadores com ${nBR(N)} abates ${S ? `veriam ${nBR(S)} ${S === 1 ? 'shiny' : 'shinies'} ou menos` : 'passariam sem ver nenhum'}.` : 'Dentro do normal: um pouco abaixo da média, mas nada fora do comum.'; }
+    else if (S > lam) { const q = 1 - poissonAte(S - 1, lam); veredito = q < 0.25 ? `<b>Sorte.</b> Só ${pctBR(q)} dos jogadores com ${nBR(N)} abates veriam ${nBR(S)} shinies ou mais.` : 'Dentro do normal: um pouco acima da média, mas nada fora do comum.'; }
+    else veredito = 'Bem na média.';
+    html += `<p>Com ${nBR(N)} abates e chance de 1 em ${nBR(um)}, a média é <b>${nBR(lam, 1)} ${lam >= 1.95 ? 'shinies' : 'shiny'}</b>. Você viu <b>${nBR(S)}</b>${S ? ` (1 a cada ${nBR(Math.round(N / S))} abates; o normal é 1 a cada ${nBR(um)})` : ''}. ${veredito}</p>`;
+    if (!S && Math.pow(1 - p, N) >= 0.25) html += `<p class="note">Chance de passar ${nBR(N)} abates sem nenhum shiny: ${pctBR(Math.pow(1 - p, N))}.</p>`;
+  }
+  html += `<p><b>Quanto falta para o próximo:</b> em média ${nBR(um)} abates${tempo(um)}. A chance não acumula: cada Pokémon tem a mesma 1 em ${nBR(um)}, não importa quantos você já derrotou sem shiny. Por isso a conta é a mesma depois de 100 ou de 10.000 abates sem ver nenhum.</p>
+    <div class="scroll"><table class="rank"><thead><tr><th>Chance de ver pelo menos 1 shiny</th><th class="num">Abates</th>${A ? '<th class="num">Tempo</th>' : ''}</tr></thead><tbody>
+    ${[0.5, 0.75, 0.9, 0.99].map(q => { const n = abatesPara(q); return `<tr><td>${nBR(q * 100)}%</td><td class="num">${nBR(n)}</td>${A ? `<td class="num">${tempoBR(n / A)}</td>` : ''}</tr>`; }).join('')}
+    </tbody></table></div>
+    <p class="note">Ver o shiny não é pegar: depois ele precisa ser capturado, com preço próprio. Veja quanto custa na aba <a href="#captura">Captura</a> (escolha "Shiny").${A ? '' : ' Preencha os abates por hora (o Analisador mostra embaixo do total de abates, ou use a coluna "Abates/h" acima) para ver em tempo.'}</p>`;
+  el.innerHTML = html;
+}
+// ---------- Requisitos de cada caça (dados do jogo): insígnia da região, água e pesca ----------
+// Guia do jogo: Surf fora da batalha pede a 5ª insígnia de Kanto (Alma) ou a 4ª de Johto (Névoa) e um Pokémon de Água;
+// caças de águas rasas (rios, lagos e cavernas) pedem a roupa de Mergulhador; o fundo do mar (Hoenn) pede o Mergulho.
+const SURF_INSIGNIA = { kanto: 5, johto: 4 }, VARAS = { old: 'Vara Velha', good: 'Vara Boa', super: 'Super Vara' };
+function reqCaca(c) {
+  const r = [];
+  if (c.badge) r.push(`${c.badge}ª insígnia de ${REG[c.region] || c.region}`);
+  if (c.vara) r.push(VARAS[c.vara] || 'vara de pesca');
+  else if (c.env === 'underwater') r.push('Mergulho');
+  else if (c.env === 'sea') r.push(SURF_INSIGNIA[c.region] ? `Surf (${SURF_INSIGNIA[c.region]}ª insígnia e Pokémon de Água)` : 'Surf (insígnia e Pokémon de Água)');
+  else if (c.agua) r.push('roupa de Mergulhador');
+  return r.join(' · ');
+}
+// Dano recebido na caça (XPCalc.risco): vida que um selvagem tira por segundo, ×1,5 quando nenhum golpe pega em área
+// (o Pokémon mata um por vez e fica cercado por mais tempo). Faixas medidas no jogo em 16/12: Tyrogue com Dragonite
+// (~1%) tranquilo; Blissey com Tyranitar (~3,6%) pouca poção; Magby com Dragonite (~5,9%) morreu; Houndoom com Tyranitar
+// e Houndour com Dragonite (6% a 9%) apanharam muito; Dragonite com Gardevoir (~8%) gastou ~₽ 280 mil/h em poção.
+const nivelRisco = r => { const p = r.pressao * 100 * (r.area ? 1 : 1.5); return p < 2 ? 'baixo' : p < 5 ? 'médio' : 'alto'; };
+const avisoRisco = r => {
+  if (!r) return '';
+  const nv = nivelRisco(r), esp = [...new Set(r.especiais.map(e => e.tipo))];
+  const partes = [`<span class="risco r-${nv === 'médio' ? 'medio' : nv}" title="Estimativa de quanto o seu Pokémon apanha nessa caça: a coluna Abates/h não conta isso">Dano recebido: ${nv}</span>`];
+  if (esp.length) partes.push(`<span class="risco r-esp" title="${esc(r.especiais.map(e => e.nome).join(', '))}">Selvagem pode usar ${esc(esp.join(', '))}</span>`);
+  return `<br>${partes.join(' ')}`;
+};
+const nomeCaca = c => `${esc(c.name)} <small>${esc(REG[c.region] || c.region)} · Nv. ${c.levels[0]}–${c.levels[1]}${reqCaca(c) ? ' · ' + esc(reqCaca(c)) : ''}</small>`;
+
+// Faixa do Sensei (patch de 15/12): acima do nível do treinador, o Pokémon só luta com a faixa, e aí luta no nível do treinador
+// (atributos desse nível, mesmos IVs, natureza e refino). Sem ela, o jogo não deixa ele lutar.
+const lvLuta = (lv, tr) => tr && lv > tr && $('xffaixa').checked ? tr : lv;
+const semLuta = (lv, tr) => tr && lv > tr && !$('xffaixa').checked;
+
+// Golpes de farm que o Pokémon já sabe no nível: tira os que ele aprende depois e completa com os mais fortes que ele já sabe.
+// TM e HM não estão na lista de nível e contam como sabidos.
+function golpesAte(id, lv) {
+  const aprende = new Map();
+  for (const [l, m] of sp(id).learnset) if (!aprende.has(m) || l < aprende.get(m)) aprende.set(m, l);
+  const ok = m => !aprende.has(m) || aprende.get(m) <= lv;
+  const base = (A?.res[id]?.golpesFarm || []).filter(ok);
+  if (base.length >= 4) return base;
+  const extra = [...aprende].filter(([m, l]) => l <= lv && !base.includes(m) && D.golpes[m]?.category !== 'status' && (D.golpes[m]?.power || 0) > 1)
+    .sort((a, b) => D.golpes[b[0]].power - D.golpes[a[0]].power).map(([m]) => m);
+  return [...base, ...extra].slice(0, 4);
+}
+// Fila de simulações em pedaços, para a página não travar; guarda o resultado pela chave.
+function filaSim(cache, chave, tarefas, fazer, aoMudar) {
+  let s = cache.get(chave);
+  if (s) return s;
+  if (cache.size > 20) cache.delete(cache.keys().next().value);
+  s = { feitos: 0, total: tarefas.length, res: null, out: [] };
+  cache.set(chave, s);
+  const passo = i => {
+    for (const t of tarefas.slice(i, i + 6)) s.out.push(fazer(t));
+    s.feitos = Math.min(i + 6, tarefas.length);
+    if (i + 6 < tarefas.length) setTimeout(() => passo(i + 6), 0); else s.res = s.out;
+    aoMudar();
+  };
+  setTimeout(() => passo(0), 0);
+  return s;
+}
+const opCacas = () => ({ tr: +$('xftreinador').value || 0, bonus: Math.max(0, +String($('xfbonus').value).replace(',', '.') || 0) / 100, shiny: $('xfshiny').checked });
+
+// ---------- Plano de upar ----------
+const simPlano = new Map();
+function renderPlano() {
+  const el = $('plres'); if (!el || !$('plano').open) return;
+  const id = +$('xfpk').value, lv0 = Math.round(+$('xfnivel').value || 0), { tr, bonus, shiny } = opCacas(), reg = $('xfreg').value;
+  if (!id || !sp(id) || !lv0) { el.innerHTML = '<p class="note">Escolha lá em cima o Pokémon e o nível dele.</p>'; return; }
+  if (!A) { el.innerHTML = '<p class="note">Calculando os golpes… o plano aparece em seguida.</p>'; return; }
+  if (reg && !XP_REG.has(reg)) { el.innerHTML = '<p class="note">O plano cobre Kanto, Johto e Hoenn. Escolha uma delas (ou todas) na região lá em cima.</p>'; return; }
+  const alvo = Math.min(1000, Math.max(lv0 + 1, Math.round(+$('plalvo').value || 0) || (tr > lv0 ? tr : lv0 + 50)));
+  const faixas = [];
+  for (let L = lv0; L < alvo && faixas.length < 40;) { const L2 = Math.min(alvo, Math.floor(L / 10) * 10 + 10); faixas.push([L, L2]); L = L2; }
+  const tarefas = [];
+  faixas.forEach(([L], i) => {
+    if (semLuta(L, tr)) return;
+    const lvL = lvLuta(L, tr), teto = lvL * (shiny ? 1.5 : 1);
+    for (const c of D.cacas) if (XP_REG.has(c.region) && (!reg || c.region === reg) && c.levels[0] <= teto && c.levels[0] >= lvL - 60) tarefas.push([i, c]);
+  });
+  const chave = [id, lv0, alvo, tr, Math.round(bonus * 1000), shiny ? 1 : 0, reg, $('xffaixa').checked ? 1 : 0, modo].join('|');
+  const S = filaSim(simPlano, chave, tarefas, ([i, c]) => {
+    const L = faixas[i][0], r = XPCalc.caca(c, { dex: id, lv: lvLuta(L, tr), treinador: tr || L, golpes: golpesAte(id, L), bonus, shiny });
+    return { i, c, xpPk: r.xpPokemonH, vet: r.veterano, abates: r.abatesH };
+  }, () => { if (!$('v-xpfarm').hidden) renderPlano(); });
+  if (!S.res) { el.innerHTML = `<p class="st">Montando o plano de ${esc(sp(id).name)}: ${S.feitos} de ${S.total} simulações…</p>`; return; }
+  let total = 0, falta = false;
+  const linhas = faixas.map(([L, L2], i) => {
+    if (semLuta(L, tr)) { falta = true; return `<tr><td>${L}–${L2}</td><td colspan="4">Acima do treinador (Nv. ${tr}): sem a Faixa do Sensei ele não luta.</td></tr>`; }
+    const b = S.res.filter(x => x.i === i).reduce((m, x) => !m || x.xpPk > m.xpPk ? x : m, null);
+    if (!b || !(b.xpPk > 0)) { falta = true; return `<tr><td>${L}–${L2}</td><td colspan="4">Nenhuma caça até esse nível.</td></tr>`; }
+    const h = (XPCalc.xpPokemon(id, L2) - XPCalc.xpPokemon(id, L)) / b.xpPk; total += h;
+    return `<tr><td>${L}–${L2}</td><td>${nomeCaca(b.c)}</td><td class="num">${curto(b.xpPk)}</td><td class="num">+${nBR(Math.round(b.vet * 100))}%</td><td class="num">${tempoBR(h)}</td></tr>`;
+  });
+  el.innerHTML = `<div class="scroll"><table class="rank"><thead><tr><th>Níveis</th><th>Melhor caça</th><th class="num">XP do Pokémon/h</th><th class="num">Veterano</th><th class="num">Tempo</th></tr></thead><tbody>${linhas.join('')}</tbody></table></div>
+    <p>${falta ? 'Tempo das faixas que dá para calcular' : `Do Nv. ${lv0} ao ${alvo}`}: <b>≈ ${tempoBR(total)}</b> de caça.</p>
+    <p class="note">Treinador parado no Nv. ${tr || '(igual ao Pokémon)'}${bonus ? `, bônus de XP +${nBR(bonus * 100, 1)}%` : ', sem bônus de XP'}. Em cada faixa, o Pokémon usa os golpes que já sabe no começo dela e caças que começam até o nível dele. É a XP só do Pokémon que caça (sem Exp. Share). Se o treinador subir no caminho, o bônus de veterano sobe junto e o tempo cai.</p>`;
+}
+
+// ---------- Melhor Pokémon para uma caça ----------
+const simPorCaca = new Map();
+let pcOrd = null; // lido do navegador na primeira vez que a lista aparece
+function renderPorCaca() {
+  const el = $('pcres'); if (!el || !$('porcaca').open) return;
+  pcOrd ??= ['abates', 'xp', 'din'].includes(ler('pkafk-pcord')) ? ler('pkafk-pcord') : 'abates';
+  marcar('pcord', pcOrd);
+  const c = D.cacas.find(x => x.id === $('pccaca').value);
+  if (!c) { el.innerHTML = '<p class="note">Escolha a caça.</p>'; return; }
+  if (!A) { el.innerHTML = '<p class="note">Calculando os golpes… a lista aparece em seguida.</p>'; return; }
+  const { tr, bonus } = opCacas(), quem = $('pcquem').value, lvCaca = Math.min(1000, Math.round(+$('pcnivel').value || 0)) || c.levels[1];
+  const cab = `<p><b>${nomeCaca(c)}</b><br><small>Aparecem: ${c.slots.map(([d, w]) => esc(sp(d)?.name || d) + ' ' + Math.round(w / c.slots.reduce((s, x) => s + x[1], 0) * 100) + '%').join(', ')}</small></p>`;
+  let lista;
+  if (quem === 'meus') {
+    if (!meus.length) { el.innerHTML = cab + '<p class="note">Cadastre os seus Pokémon em Minha conta (ou puxe a equipe do jogo) para comparar só eles.</p>'; return; }
+    lista = meus.map((m, k) => ({ k, dex: m.dex, lv: m.lv, shiny: m.shiny, ivs: m.ivs, nat: m.nat, lab: m.lab }));
+  } else lista = Object.keys(A.res).map(Number).filter(id => (A.res[id].golpesFarm || []).length).map(id => ({ k: id, dex: id, lv: lvCaca }));
+  const chave = [c.id, quem, quem === 'meus' ? JSON.stringify(meus) : lvCaca, tr, Math.round(bonus * 1000), $('xffaixa').checked ? 1 : 0, modo].join('|');
+  const S = filaSim(simPorCaca, chave, lista, p => {
+    if (semLuta(p.lv, tr)) return { p, sem: true };
+    const golpes = golpesAte(p.dex, p.lv);
+    const r = XPCalc.caca(c, { dex: p.dex, lv: lvLuta(p.lv, tr), treinador: tr || p.lv, golpes, bonus, shiny: !!p.shiny, ivs: p.ivs, natureza: p.nat ? NATUREZAS.indexOf(p.nat) : undefined, lab: p.lab || 0 });
+    return { p, golpes, abates: r.abatesH, xp: r.xpPokemonH, din: r.dinheiroH };
+  }, () => { if (!$('v-xpfarm').hidden) renderPorCaca(); });
+  if (!S.res) { el.innerHTML = cab + `<p class="st">Simulando ${quem === 'meus' ? 'os seus Pokémon' : 'todas as espécies'} nessa caça: ${S.feitos} de ${S.total}…</p>`; return; }
+  const ok = S.res.filter(x => !x.sem && x.abates > 0).sort((a, b) => b[pcOrd] - a[pcOrd]);
+  const fora = S.res.filter(x => x.sem);
+  const top = quem === 'meus' ? ok : ok.slice(0, 30);
+  el.innerHTML = cab + `<div class="scroll"><table class="rank"><thead><tr><th>#</th><th>Pokémon</th><th>Golpes</th><th class="num">Abates/h</th><th class="num">XP do Pokémon/h</th><th class="num">₽/h</th></tr></thead><tbody>
+    ${top.map((x, i) => `<tr><td>${i + 1}</td><td>${ico(x.p.dex)}${esc(sp(x.p.dex).name)}${quem === 'meus' ? ` <small>Nv. ${x.p.lv}${x.p.shiny ? ' ✦' : ''}${x.p.nat ? ' · ' + esc(x.p.nat) : ''}</small>` : ''}<br>${sp(x.p.dex).types.map(tyTag).join('')}</td><td><small>${x.golpes.map(g => esc(D.golpes[g].name)).join(', ')}</small></td><td class="num">${nBR(Math.round(x.abates))}</td><td class="num">${curto(x.xp)}</td><td class="num">₽ ${curto(x.din)}</td></tr>`).join('') || '<tr><td colspan="6">Ninguém mata nessa caça com esses golpes.</td></tr>'}
+    </tbody></table></div>
+    ${fora.length ? `<p class="note">Fora da lista por estarem acima do treinador (Nv. ${tr}) sem a Faixa do Sensei: ${fora.map(x => esc(sp(x.p.dex).name) + ' Nv. ' + x.p.lv).join(', ')}.</p>` : ''}
+    <p class="note">${quem === 'meus' ? 'Cada um no próprio nível, com os IVs e a natureza cadastrados' : `Todas as espécies no Nv. ${lvCaca}, com IVs médios`} e os golpes de farm que já sabem nesse nível (${NOME_MODO[modo]}). Treinador Nv. ${tr || '(igual ao Pokémon)'}${bonus ? `, bônus de XP +${nBR(bonus * 100, 1)}%` : ''}. A simulação mede a velocidade de matar: não conta o dano que o Pokémon toma, poções nem desmaios.</p>`;
+}
+
+// ---------- Comparar dois Pokémon da mesma espécie ----------
+const NOME_AT = { hp: 'PS', atk: 'Ataque', def: 'Defesa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidade' };
+const descNatureza = i => { const o = D.regras.atributos.ordemNatureza, s = o[Math.floor(i / 5)], d = o[i % 5]; return s === d ? 'neutra' : `+${NOME_AT[s]} −${NOME_AT[d]}`; };
+const lerIvs = v => { const n = String(v || '').match(/\d+/g) || []; return n.length === 6 && n.every(x => +x <= 31) ? n.map(Number) : null; };
+function renderComparar() {
+  const el = $('cmres'); if (!el || !$('comparar').open) return;
+  const id = +$('cmpk').value, lv = Math.max(1, Math.min(1000, Math.round(+$('cmnivel').value || 0)));
+  if (!id || !sp(id)) { el.innerHTML = '<p class="note">Escolha o Pokémon.</p>'; return; }
+  const ivA = lerIvs($('cmivA').value), ivB = lerIvs($('cmivB').value);
+  if (!ivA || !ivB) { el.innerHTML = '<p class="note">Escreva os 6 IVs de cada um (0 a 31), separados por espaço: PS, Ataque, Defesa, At. Esp., Def. Esp., Velocidade.</p>'; return; }
+  const nA = +$('cmnatA').value || 0, nB = +$('cmnatB').value || 0, base = sp(id).base;
+  const a = XPCalc.atributos(base, lv, ivA, nA), b = XPCalc.atributos(base, lv, ivB, nB);
+  const soma = v => v.reduce((s, x) => s + x, 0), cA = XPCalc.classeIv(ivA), cB = XPCalc.classeIv(ivB);
+  const pct = (x, y) => y ? (x / y - 1) * 100 : 0, sinal = v => (v > 0 ? '+' : '') + nBR(v, Math.abs(v) < 10 ? 1 : 0);
+  // Dano contra o mesmo alvo (a própria espécie no nível, IVs médios), pela fórmula do jogo, golpe de poder 90.
+  const alvo = XPCalc.atributos(base, lv), dano = (A_, Df) => Math.floor(Math.floor(Math.floor(2 * lv / 5 + 2) * 90 * A_ / Df) / 50) + 2;
+  const dF = pct(dano(b.atk, alvo.def), dano(a.atk, alvo.def)), dE = pct(dano(b.spa, alvo.spd), dano(a.spa, alvo.spd));
+  el.innerHTML = `<div class="scroll"><table class="rank"><thead><tr><th>Atributo</th><th class="num">A</th><th class="num">B</th><th class="num">B em relação ao A</th></tr></thead><tbody>
+    ${Object.keys(NOME_AT).map(k => `<tr><td>${NOME_AT[k]}</td><td class="num">${nBR(a[k])}</td><td class="num">${nBR(b[k])}</td><td class="num">${b[k] === a[k] ? 'igual' : `${sinal(b[k] - a[k])} (${sinal(pct(b[k], a[k]))}%)`}</td></tr>`).join('')}
+    <tr><td>IV total</td><td class="num">${soma(ivA)}/186</td><td class="num">${soma(ivB)}/186</td><td class="num">${sinal(soma(ivB) - soma(ivA))}</td></tr>
+    <tr><td>Classe de IV</td><td class="num">×${nBR(cA, 4)}</td><td class="num">×${nBR(cB, 4)}</td><td class="num">${cA === cB ? 'igual' : sinal(pct(cB, cA)) + '% em tudo'}</td></tr>
+    </tbody></table></div>
+    <p>Natureza: A ${esc(NATUREZAS[nA])} (${descNatureza(nA)}), B ${esc(NATUREZAS[nB])} (${descNatureza(nB)}).</p>
+    <p>No dano, com o mesmo golpe e o mesmo alvo, o B faz <b>${Math.abs(dF) < 0.05 ? 'o mesmo' : sinal(dF) + '%'}</b> nos golpes físicos e <b>${Math.abs(dE) < 0.05 ? 'o mesmo' : sinal(dE) + '%'}</b> nos especiais.</p>
+    <p class="note">Fórmula de atributos do jogo, com a Classe de IV (soma dos IVs a partir de 163 multiplica todos os atributos, até ×1,05 com 186). Não conta shiny, Boost do Laboratório nem Star Sign. Na Ranqueada cada Pokémon luta no próprio nível, então essa diferença vale lá também.</p>`;
+}
+
+const valorCaca = x => xfPri === 'din' ? `₽ ${curto(x.din)}/h` : xfPri === 'xp' ? `${curto(x.xp)} XP/h` : xfPri === 'shiny' ? `${nBR(Math.round(x.abates))} abates/h<br>shiny ≈ ${tempoBR(horasShiny(x))}` : `${curto(x.xp)} XP/h<br>₽ ${curto(x.din)}/h`;
 const ondeCaca = {};
 for (const c of D.cacas) for (const [d] of c.slots) (ondeCaca[d] ||= []).push(c);
 
