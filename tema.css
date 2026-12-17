@@ -99,3 +99,10 @@ body,h1,h2,h3,.tl,.data,.hist a b,.cont b{font-variant-numeric:lining-nums}
   .logo{width:1.9em;height:1.9em;margin-right:10px}
   .inicio-hero img{display:none}
 }
+/* aviso de dano recebido nas caças (XPCalc.risco) */
+.risco{display:inline-block;margin-top:3px;padding:1px 7px;border-radius:9px;font:600 11.5px var(--fb);line-height:1.5;border:1px solid;white-space:nowrap}
+.risco.r-baixo{color:#9fd59a;border-color:#3f6b3b;background:rgba(80,140,70,.12)}
+.risco.r-medio{color:#f2cf73;border-color:#7d5f27;background:rgba(201,162,75,.12)}
+.risco.r-alto{color:#f0a08f;border-color:#7a3a2e;background:rgba(190,80,60,.14)}
+.risco.r-esp{color:#bcc8e6;border-color:#4b5b7d;background:rgba(91,114,153,.14);white-space:normal}
+.risco-nota{border-left:3px solid #7d5f27;padding-left:8px}
