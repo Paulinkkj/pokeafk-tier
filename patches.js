@@ -2,6 +2,156 @@
 // 'dados' muda o cálculo (ver aplicar-patches.js); 'itens' alimenta a tela patches.html; 'impacto' é calculado por ferramentas/impacto.js.
 self.PATCHES = [
  {
+  "id": "2026-12-15-1",
+  "data": "2026-12-15",
+  "titulo": "Rota a pé grátis, evento Survival às sextas e envio em massa entre contas",
+  "fonte": "Discord oficial do pokeAFK, 15/12 (notas da atualização)",
+  "resumo": "A rota automática a pé ficou grátis e chegou a Rota em lista (VIP), que roda até com o jogo fechado. Toda sexta, a partir de 18/12, tem ranking do Survival com Boxes e AFK Balls. Ajudar no lendário da Invasão sobe o nível do treinador, e a caça offline perdida entre 11/12 e 14/12 foi devolvida.",
+  "dados": [],
+  "itens": [
+   {
+    "cat": "novo",
+    "titulo": "Rota a pé grátis e Rota em lista (VIP)",
+    "texto": "A rota automática a pé agora é grátis, sem cobrança nem na virada do dia. E chegou a Rota em lista (VIP): o servidor enfrenta os treinadores dos trechos pagos no dia, mais rápido que a pé, mesmo com o jogo fechado. Mesmo XP da rota a pé. Uma derrota pula o treinador; a lista para na 5ª.",
+    "mudancas": [
+     {
+      "o": "Rota em lista: para na derrota",
+      "depois": "5ª"
+     }
+    ]
+   },
+   {
+    "cat": "novo",
+    "titulo": "Evento do Survival toda sexta, a partir de 18/12",
+    "texto": "Toda sexta, a partir de 18/12, das 00:00 às 23:59 (Brasília): jogue o Survival no Game Boy com o Pokémon e a ficha que quiser. Os 30 maiores tempos do dia ficam no ranking, um lugar por conta. Vale a partida começada até 23:59, mesmo que termine depois. Todo o top 30 ganha caixa e AFK Ball."
+   },
+   {
+    "cat": "novo",
+    "titulo": "Modo Evento: botão Jogar o evento no Game Boy",
+    "texto": "Entre pelo botão Jogar o evento, no topo do Game Boy. A partida do evento é o modo Evento: o Difícil até os 35:00 e, daí em diante, a horda fica mais forte a cada minuto, sem limite de tempo.",
+    "mudancas": [
+     {
+      "o": "Difícil até",
+      "depois": "35:00"
+     }
+    ]
+   },
+   {
+    "cat": "novo",
+    "titulo": "Posição na hora e desempate do ranking do Survival",
+    "texto": "Ao terminar, você vê na hora a sua posição; o jogo confere a partida antes de ela aparecer no ranking. No empate, vence quem derrotou mais chefes, depois quem causou mais dano."
+   },
+   {
+    "cat": "novo",
+    "titulo": "Prêmios do Survival: Boxes e 5 a 30 AFK Balls",
+    "texto": "Prêmios como na raid lendária: do 1º ao 8º Diamond Box, do 9º ao 20º Platinum Box, do 21º ao 30º Gold Box, e de 5 a 30 AFK Balls (o 1º leva 30; os outros, pelo tempo comparado ao do 1º). Chegam sozinhos na bolsa no sábado às 05:00, depois de conferidas as partidas da virada."
+   },
+   {
+    "cat": "novo",
+    "titulo": "Treinador sobe de nível ao ajudar no lendário da Invasão",
+    "texto": "Ajudou a derrotar o lendário da Invasão? Seu treinador sobe de nível na hora. Nível 60 ganha +5 níveis, nível 100 ganha +2, e do nível 220 para cima sempre +½ nível. Basta dar dano no chefe. O XP aparece em letras grandes no fim da Raid.",
+    "mudancas": [
+     {
+      "o": "Nível 60",
+      "depois": "+5 níveis"
+     },
+     {
+      "o": "Nível 100",
+      "depois": "+2 níveis"
+     },
+     {
+      "o": "Nível 220 para cima",
+      "depois": "+½ nível"
+     }
+    ]
+   },
+   {
+    "cat": "novo",
+    "titulo": "Contas vinculadas: enviar até 100 Pokémon de uma vez",
+    "texto": "Em Contas vinculadas, toque em Selecionar vários, marque os Pokémon (ou use Marcar todos) e toque na conta de destino: vão até 100 num envio só. Os filtros agora ficam na coluna da esquerda: Shiny, Favoritos, IV, Tier, Nível, Tipo e Natureza.",
+    "mudancas": [
+     {
+      "o": "Pokémon por envio",
+      "depois": "até 100"
+     }
+    ]
+   },
+   {
+    "cat": "novo",
+    "titulo": "Limpar filtros e contagem na aba PC",
+    "texto": "Com um filtro ligado, Limpar filtros aparece ao lado da busca, e a aba PC mostra quantos aparecem, como 12/60."
+   },
+   {
+    "cat": "novo",
+    "titulo": "Filtro por Natureza no PC e em Contas vinculadas",
+    "texto": "Os filtros do PC ganharam a Natureza: escolha uma e veja só os Pokémon com ela. O filtro também está em Contas vinculadas, e Limpar filtros agora volta a ordem para Mais recentes."
+   },
+   {
+    "cat": "novo",
+    "titulo": "ENVIAR leva diamantes restritos e itens vinculados",
+    "texto": "Em Contas vinculadas, o ENVIAR agora leva também os diamantes restritos e os itens vinculados para outra conta sua. Eles chegam do mesmo jeito que saíram: restritos valem só na LOJA DE DIAMANTES da outra conta, e itens vinculados continuam vinculados lá."
+   },
+   {
+    "cat": "novo",
+    "titulo": "Aba Restritos na aba Dinheiro",
+    "texto": "Na aba Dinheiro, a nova aba Restritos envia diamantes restritos inteiros; a fração fica com você."
+   },
+   {
+    "cat": "novo",
+    "titulo": "Bolsa: card com cadeado para enviar só as vinculadas",
+    "texto": "Na Bolsa, um item com unidades vinculadas ganha um segundo card, com o cadeado: ele envia só as vinculadas."
+   },
+   {
+    "cat": "ajuste",
+    "titulo": "Ovos, passes, Chave do Lar e Relógio não saem da conta",
+    "texto": "Ovos, passes de região, a Chave do Lar e o Relógio da Ancoragem continuam sem sair da conta."
+   },
+   {
+    "cat": "novo",
+    "titulo": "Natureza mostra o que sobe e desce ao passar o mouse",
+    "texto": "Passe o mouse (ou toque, no celular) no nome da natureza de um Pokémon e veja na hora o que ela sobe e desce, como \"Modest: +AT.E / −ATQ\". Vale no Mercado, PC, equipe, troca, ficha e nas outras telas. No card do Mercado, o status que sobe fica verde e o que desce, vermelho."
+   },
+   {
+    "cat": "novo",
+    "titulo": "Card Shiny da sessão lista os shinies da caça",
+    "texto": "O card Shiny da Atividade da sessão ganhou um +. Ele abre a lista dos shinies que apareceram na caça, com quantos de cada e quantos você capturou. O resumo da caça offline mostra a mesma lista. Ideal na Outland, onde o shiny vem de qualquer espécie."
+   },
+   {
+    "cat": "correcao",
+    "titulo": "Totem das Almas mostra o número atual de derrotas",
+    "texto": "A tarefa Derrote do Totem das Almas podia ficar parada no número da primeira vez que você escolheu a espécie, até recarregar a página. As derrotas sempre foram contadas pela Pokédex. Agora o totem mostra o número atual toda vez que você abre a janela ou escolhe uma espécie."
+   },
+   {
+    "cat": "correcao",
+    "titulo": "Caça offline parada de 11/12 a 14/12: tempo devolvido",
+    "texto": "Entre 11/12 e 14/12, um erro nosso fez a caça offline de muita gente parar antes da hora. Quem perdeu caça recebe todo o tempo de volta, no ritmo da própria caça e com os boosts que estavam ativos: EXP e dinheiro. Os Pokémon do time também recebem a EXP."
+   },
+   {
+    "cat": "correcao",
+    "titulo": "Ditto transformado usa os 4 golpes no modo manual",
+    "texto": "No modo manual, o Ditto transformado só usava o primeiro golpe que copiou, e as teclas 2, 3 e 4 diziam \"sem golpe\". Agora as quatro teclas usam os golpes copiados."
+   },
+   {
+    "cat": "correcao",
+    "titulo": "Boost de XP do Clã segue na Troca de Clã",
+    "texto": "Ao usar a Troca de Clã, o Boost de XP do Clã que estiver ativo vai com você para o novo clã, com o tempo que falta. A 1 hora grátis ainda não pega também vai junto. As compras e a entrega do pedido do dia continuam contando no novo clã. Sair do clã do jeito normal ainda encerra o boost."
+   },
+   {
+    "cat": "correcao",
+    "titulo": "Caça offline não para mais com o servidor cheio",
+    "texto": "Com o servidor cheio, a caça offline de muita gente parava sozinha antes da hora, sem o time ter caído. Agora ela segue até você voltar, com o servidor cheio ou não. Ainda para se o time cair de verdade ou no limite de 24 horas.",
+    "mudancas": [
+     {
+      "o": "Limite da caça offline",
+      "depois": "24 horas"
+     }
+    ]
+   }
+  ],
+  "original": "🛠️ Notas da atualização — 15/12/2026\n✨ Novidades\n• A rota automática a pé agora é grátis, sem cobrança nem na virada do dia. E chegou a Rota em lista (VIP): o servidor enfrenta os treinadores dos trechos pagos no dia, mais rápido que a pé, mesmo com o jogo fechado. Mesmo XP da rota a pé. Uma derrota pula o treinador; a lista para na 5ª.\n• Toda sexta, a partir de 18/12, das 00:00 às 23:59 (Brasília): jogue o Survival no Game Boy com o Pokémon e a ficha que quiser. Os 30 maiores tempos do dia ficam no ranking, um lugar por conta. Vale a partida começada até 23:59, mesmo que termine depois. Todo o top 30 ganha caixa e AFK Ball.\n• Entre pelo botão Jogar o evento, no topo do Game Boy. A partida do evento é o modo Evento: o Difícil até os 35:00 e, daí em diante, a horda fica mais forte a cada minuto, sem limite de tempo.\n• Ao terminar, você vê na hora a sua posição; o jogo confere a partida antes de ela aparecer no ranking. No empate, vence quem derrotou mais chefes, depois quem causou mais dano.\n• Prêmios como na raid lendária: do 1º ao 8º Diamond Box, do 9º ao 20º Platinum Box, do 21º ao 30º Gold Box, e de 5 a 30 AFK Balls (o 1º leva 30; os outros, pelo tempo comparado ao do 1º). Chegam sozinhos na bolsa no sábado às 05:00, depois de conferidas as partidas da virada.\n• Ajudou a derrotar o lendário da Invasão? Seu treinador sobe de nível na hora. Nível 60 ganha +5 níveis, nível 100 ganha +2, e do nível 220 para cima sempre +½ nível. Basta dar dano no chefe. O XP aparece em letras grandes no fim da Raid.\n• Em Contas vinculadas, toque em Selecionar vários, marque os Pokémon (ou use Marcar todos) e toque na conta de destino: vão até 100 num envio só. Os filtros agora ficam na coluna da esquerda: Shiny, Favoritos, IV, Tier, Nível, Tipo e Natureza.\n• Com um filtro ligado, Limpar filtros aparece ao lado da busca, e a aba PC mostra quantos aparecem, como 12/60.\n• Os filtros do PC ganharam a Natureza: escolha uma e veja só os Pokémon com ela. O filtro também está em Contas vinculadas, e Limpar filtros agora volta a ordem para Mais recentes.\n• Em Contas vinculadas, o ENVIAR agora leva também os diamantes restritos e os itens vinculados para outra conta sua. Eles chegam do mesmo jeito que saíram: restritos valem só na LOJA DE DIAMANTES da outra conta, e itens vinculados continuam vinculados lá.\n• Na aba Dinheiro, a nova aba Restritos envia diamantes restritos inteiros; a fração fica com você.\n• Na Bolsa, um item com unidades vinculadas ganha um segundo card, com o cadeado: ele envia só as vinculadas.\n• Ovos, passes de região, a Chave do Lar e o Relógio da Ancoragem continuam sem sair da conta.\n• Passe o mouse (ou toque, no celular) no nome da natureza de um Pokémon e veja na hora o que ela sobe e desce, como \"Modest: +AT.E / −ATQ\". Vale no Mercado, PC, equipe, troca, ficha e nas outras telas. No card do Mercado, o status que sobe fica verde e o que desce, vermelho.\n• O card Shiny da Atividade da sessão ganhou um +. Ele abre a lista dos shinies que apareceram na caça, com quantos de cada e quantos você capturou. O resumo da caça offline mostra a mesma lista. Ideal na Outland, onde o shiny vem de qualquer espécie.\n✅ Correções\n• A tarefa Derrote do Totem das Almas podia ficar parada no número da primeira vez que você escolheu a espécie, até recarregar a página. As derrotas sempre foram contadas pela Pokédex. Agora o totem mostra o número atual toda vez que você abre a janela ou escolhe uma espécie.\n• Entre 11/12 e 14/12, um erro nosso fez a caça offline de muita gente parar antes da hora. Quem perdeu caça recebe todo o tempo de volta, no ritmo da própria caça e com os boosts que estavam ativos: EXP e dinheiro. Os Pokémon do time também recebem a EXP.\n• No modo manual, o Ditto transformado só usava o primeiro golpe que copiou, e as teclas 2, 3 e 4 diziam \"sem golpe\". Agora as quatro teclas usam os golpes copiados.\n• Ao usar a Troca de Clã, o Boost de XP do Clã que estiver ativo vai com você para o novo clã, com o tempo que falta. A 1 hora grátis ainda não pega também vai junto. As compras e a entrega do pedido do dia continuam contando no novo clã. Sair do clã do jeito normal ainda encerra o boost.\n• Com o servidor cheio, a caça offline de muita gente parava sozinha antes da hora, sem o time ter caído. Agora ela segue até você voltar, com o servidor cheio ou não. Ainda para se o time cair de verdade ou no limite de 24 horas.",
+  "impacto": null
+ },
+ {
   "id": "2026-12-11-0511",
   "data": "2026-12-11",
   "titulo": "Outland: Antídoto e Antigelo, PokéPédia de chefes, ajuste de XP e correções",

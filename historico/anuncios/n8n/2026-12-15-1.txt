@@ -1,0 +1,23 @@
+🛠️ Notas da atualização — 15/12/2026
+✨ Novidades
+• A rota automática a pé agora é grátis, sem cobrança nem na virada do dia. E chegou a Rota em lista (VIP): o servidor enfrenta os treinadores dos trechos pagos no dia, mais rápido que a pé, mesmo com o jogo fechado. Mesmo XP da rota a pé. Uma derrota pula o treinador; a lista para na 5ª.
+• Toda sexta, a partir de 18/12, das 00:00 às 23:59 (Brasília): jogue o Survival no Game Boy com o Pokémon e a ficha que quiser. Os 30 maiores tempos do dia ficam no ranking, um lugar por conta. Vale a partida começada até 23:59, mesmo que termine depois. Todo o top 30 ganha caixa e AFK Ball.
+• Entre pelo botão Jogar o evento, no topo do Game Boy. A partida do evento é o modo Evento: o Difícil até os 35:00 e, daí em diante, a horda fica mais forte a cada minuto, sem limite de tempo.
+• Ao terminar, você vê na hora a sua posição; o jogo confere a partida antes de ela aparecer no ranking. No empate, vence quem derrotou mais chefes, depois quem causou mais dano.
+• Prêmios como na raid lendária: do 1º ao 8º Diamond Box, do 9º ao 20º Platinum Box, do 21º ao 30º Gold Box, e de 5 a 30 AFK Balls (o 1º leva 30; os outros, pelo tempo comparado ao do 1º). Chegam sozinhos na bolsa no sábado às 05:00, depois de conferidas as partidas da virada.
+• Ajudou a derrotar o lendário da Invasão? Seu treinador sobe de nível na hora. Nível 60 ganha +5 níveis, nível 100 ganha +2, e do nível 220 para cima sempre +½ nível. Basta dar dano no chefe. O XP aparece em letras grandes no fim da Raid.
+• Em Contas vinculadas, toque em Selecionar vários, marque os Pokémon (ou use Marcar todos) e toque na conta de destino: vão até 100 num envio só. Os filtros agora ficam na coluna da esquerda: Shiny, Favoritos, IV, Tier, Nível, Tipo e Natureza.
+• Com um filtro ligado, Limpar filtros aparece ao lado da busca, e a aba PC mostra quantos aparecem, como 12/60.
+• Os filtros do PC ganharam a Natureza: escolha uma e veja só os Pokémon com ela. O filtro também está em Contas vinculadas, e Limpar filtros agora volta a ordem para Mais recentes.
+• Em Contas vinculadas, o ENVIAR agora leva também os diamantes restritos e os itens vinculados para outra conta sua. Eles chegam do mesmo jeito que saíram: restritos valem só na LOJA DE DIAMANTES da outra conta, e itens vinculados continuam vinculados lá.
+• Na aba Dinheiro, a nova aba Restritos envia diamantes restritos inteiros; a fração fica com você.
+• Na Bolsa, um item com unidades vinculadas ganha um segundo card, com o cadeado: ele envia só as vinculadas.
+• Ovos, passes de região, a Chave do Lar e o Relógio da Ancoragem continuam sem sair da conta.
+• Passe o mouse (ou toque, no celular) no nome da natureza de um Pokémon e veja na hora o que ela sobe e desce, como "Modest: +AT.E / −ATQ". Vale no Mercado, PC, equipe, troca, ficha e nas outras telas. No card do Mercado, o status que sobe fica verde e o que desce, vermelho.
+• O card Shiny da Atividade da sessão ganhou um +. Ele abre a lista dos shinies que apareceram na caça, com quantos de cada e quantos você capturou. O resumo da caça offline mostra a mesma lista. Ideal na Outland, onde o shiny vem de qualquer espécie.
+✅ Correções
+• A tarefa Derrote do Totem das Almas podia ficar parada no número da primeira vez que você escolheu a espécie, até recarregar a página. As derrotas sempre foram contadas pela Pokédex. Agora o totem mostra o número atual toda vez que você abre a janela ou escolhe uma espécie.
+• Entre 11/12 e 14/12, um erro nosso fez a caça offline de muita gente parar antes da hora. Quem perdeu caça recebe todo o tempo de volta, no ritmo da própria caça e com os boosts que estavam ativos: EXP e dinheiro. Os Pokémon do time também recebem a EXP.
+• No modo manual, o Ditto transformado só usava o primeiro golpe que copiou, e as teclas 2, 3 e 4 diziam "sem golpe". Agora as quatro teclas usam os golpes copiados.
+• Ao usar a Troca de Clã, o Boost de XP do Clã que estiver ativo vai com você para o novo clã, com o tempo que falta. A 1 hora grátis ainda não pega também vai junto. As compras e a entrega do pedido do dia continuam contando no novo clã. Sair do clã do jeito normal ainda encerra o boost.
+• Com o servidor cheio, a caça offline de muita gente parava sozinha antes da hora, sem o time ter caído. Agora ela segue até você voltar, com o servidor cheio ou não. Ainda para se o time cair de verdade ou no limite de 24 horas.
