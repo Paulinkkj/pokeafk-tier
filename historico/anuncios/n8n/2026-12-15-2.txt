@@ -1,0 +1,43 @@
+📢 ATUALIZAÇÃO DE HOJE (15/12)
+
+Bom dia, treinadores!
+
+ Obrigado pela paciência com o lag
+Sabemos que os últimos dias foram difíceis. Nesta atualização entra mais uma mudança importante para diminuir o lag, enquanto seguimos trabalhando para rodar o jogo em várias máquinas.
+Também entra o modo sobrecarga: quando o servidor estiver muito cheio, as contas secundárias da mesma casa ficam online só 5 minutos e depois seguem caçando offline. A conta mais forte da sua casa continua normal. Ele liga e desliga sozinho.
+
+Caça offline: bug corrigido e reembolso
+Nos ultimos 3 dias de instabilidades, alguns jogadores relataram que a caça offline às vezes parava antes da hora. Consertamos esse problema, atingiu um grupo grande de jogadores e já foi corrigido.
+Todo mundo que foi atingido será reembolsado. Temos o registro de cada caça. Se foi o seu caso, vai chegar um relatório de caça offline com a devolução da experiência e do dinheiro do tempo perdido.
+
+Banimentos
+Hoje foram banidas cerca de 703 contas por multi-accounting, bot e uso indevido das regras do jogo.
+Também colocamos medidas para identificar e banir esse tipo de conta de forma automática. Não vamos dar detalhes, para não ajudar ninguém a tentar se esquivar.
+
+Novo item: Faixa do Sensei
+Um item pedido pela comunidade! O Pokémon que estiver com a Faixa do Sensei e tiver nível acima do seu treinador luta no nível do treinador, com os status desse nível (mantendo IVs, natureza e refino), sem star sign.
+Vale nas caças online e offline, pesca, NPCs, ginásios, ligas e raids. Não vale na ranqueada, nos duelos e na guerra de guildas. O Pokémon continua ganhando XP normalmente.
+Como conseguir:
+• Missão "Treinando na Victory Road" (Nv. 196, depois da Liga de Johto, com o Mestre Haruo no Indigo Plateau de Johto). Ela dá 1 Faixa (vinculada) e um nível inteiro de XP para a faixa de level da quest.
+• Drops: cai nos mesmos lugares do Exp. Share, como bosses lendários, campeões, raids, Diamond/Gigantamax/Platinum Box, raid de guilda, Baú do Castelo e Altar da Estrela.
+• Loja de diamantes: por 50 diamantes.
+
+Rota automática grátis e Offline
+A rota automática a pé agora é grátis, sem cobrança nem na virada do dia. Qualquer um pode fazer a caça de NPC sem pagar nada.
+E chegou a Rota em lista (VIP): o servidor enfrenta os treinadores dos trechos pagos no dia, mais rápido e mesmo com o jogo fechado, com o mesmo XP da rota a pé.
+Assim o jogo fica mais dinâmico e ninguém precisa de script nem de vendedor de script para isso.
+
+Evento do Survival: toda sexta-feira
+A partir desta sexta, 18/12, toda sexta das 00:00 às 23:59 (Brasília). Jogue o Survival no Game Boy pelo botão Jogar o evento, com o Pokémon e a ficha que quiser.
+Os 30 maiores tempos do dia entram no ranking, um lugar por conta. Vale a partida começada até 23:59, mesmo que termine depois.
+Prêmios: do 1º ao 8º Diamond Box, do 9º ao 20º Platinum Box e do 21º ao 30º Gold Box, além de 5 a 30 AFK Balls. Tudo chega sozinho na bolsa no sábado às 05:00.
+
+Passe mais fácil
+• Todas as missões do passe agora podem ser feitas offline.
+• As semanais de líderes pedem 10 e 12 vitórias, e o mesmo líder conta de novo.
+• As metas de captura de Johto e Hoenn foram ajustadas ao ritmo real de cada região.
+
+Boost Iniciante saiu da loja
+Como combinado, o Boost Iniciante saiu de venda. Ele ia ficar até o fim da Ascensão e ainda ficou um pouco mais. Quem já comprou continua com o boost até o fim normalmente.
+
+• Contas vinculadas: o ENVIAR agora leva também diamantes restritos e itens vinculados para outra conta sua. Eles continuam restritos e vinculados lá.

@@ -2,6 +2,223 @@
 // 'dados' muda o cálculo (ver aplicar-patches.js); 'itens' alimenta a tela patches.html; 'impacto' é calculado por ferramentas/impacto.js.
 self.PATCHES = [
  {
+  "id": "2026-12-17-1",
+  "data": "2026-12-17",
+  "titulo": "Evento de Natal: Operação Snorlax, Copas de sábado e a volta do Boost Iniciante",
+  "fonte": "Discord oficial do pokeAFK, 17/12 (anúncio do Evento de Natal)",
+  "resumo": "Começa o Evento de Natal (17/12 a 26/12) com bônus de XP, raid do Snorlax de Natal, presentes escondidos, trilha, ovo do Snorlax de gorro, Árvore da Guilda e 30% de desconto na Loja de Diamantes. Todo sábado há seis Copas com R$ 200 para cada campeão, e o Boost Iniciante volta com a linha no Top 5% do servidor.",
+  "nota": "O anúncio também conta que a troca do jogo para 2 máquinas, de madrugada, não deu certo: o jogo ficou online por 13 minutos e voltou para o servidor de antes. A troca será tentada de novo numa outra madrugada. O valor do bônus de XP do evento não foi informado.",
+  "dados": [],
+  "itens": [
+   {
+    "cat": "novo",
+    "titulo": "Evento de Natal com bônus de XP",
+    "texto": "Pessoal, o Natal chegou ao pokeAFK! E, igual fizemos na Ascensão, vamos dar bônus de XP durante o evento. Tem muita novidade e muita coisa para fazer."
+   },
+   {
+    "cat": "novo",
+    "titulo": "Raid do Snorlax de Natal (17/12 a 26/12)",
+    "texto": "Raid do Snorlax de Natal: entre na fila e lute em grupo de 4, uma vitória por dia. O grupo junta gente de todos os canais, e a vida do Snorlax se ajusta à força do grupo.",
+    "mudancas": [
+     {
+      "o": "Vitórias por dia na raid do Snorlax de Natal",
+      "depois": "1, em grupo de 4"
+     }
+    ]
+   },
+   {
+    "cat": "novo",
+    "titulo": "2 contratos por dia",
+    "texto": "2 contratos por dia: captura, caça e raid, um diferente a cada dia."
+   },
+   {
+    "cat": "novo",
+    "titulo": "24 presentes escondidos",
+    "texto": "24 presentes escondidos em Kanto, Johto e Hoenn, com dica de cada um. Cada dia libera 1 por região, com 10 AFK Balls. Achou os 8 de uma região? Ganha uma caixa e um boost."
+   },
+   {
+    "cat": "novo",
+    "titulo": "Trilha do Snorlax",
+    "texto": "Trilha do Snorlax: cada dia completo avança a trilha, com prêmios."
+   },
+   {
+    "cat": "novo",
+    "titulo": "Ovo do Snorlax de Natal",
+    "texto": "Ovo do Snorlax de Natal: quem completar 5 dias e achar todos os presentes leva o ovo. Ele choca um Snorlax de gorro, do nível 10 ao 50, com 1% de chance de shiny, e pode ser trocado e vendido.",
+    "mudancas": [
+     {
+      "o": "Chance de shiny do Snorlax de gorro",
+      "depois": "1%"
+     }
+    ]
+   },
+   {
+    "cat": "novo",
+    "titulo": "Missão da Nina (Viridian)",
+    "texto": "Missão da Nina: ao lado do Centro Pokémon de Viridian, ajude a achar o saco do Delibird (a partir do nível 10)."
+   },
+   {
+    "cat": "novo",
+    "titulo": "Árvore da Guilda",
+    "texto": "Árvore da Guilda: cada dia completo e cada presente achado viram enfeites na árvore da sua guilda. São 10 níveis, com prêmio para todo mundo que pendurou 5 enfeites ou mais."
+   },
+   {
+    "cat": "novo",
+    "titulo": "Loja de Pontos de Natal",
+    "texto": "Loja de Pontos de Natal: Mini Papai Noel ao lado do nome, título, fundo e foto de perfil, aura de luzinhas e Ultra Balls."
+   },
+   {
+    "cat": "ajuste",
+    "titulo": "30% de desconto na Loja de Diamantes",
+    "texto": "30% de desconto na Loja de Diamantes: boosts, AFK Balls, skins e mais, com 1 compra com desconto por tipo de produto.",
+    "mudancas": [
+     {
+      "o": "Desconto na Loja de Diamantes",
+      "depois": "30%, 1 compra por tipo de produto"
+     }
+    ]
+   },
+   {
+    "cat": "novo",
+    "titulo": "Skins de Natal: Grinch e Mamãe Noel",
+    "texto": "Skins de Natal: Grinch e Mamãe Noel, a 20 💎 cada ou 35 💎 as duas, só durante o evento e suas para sempre.",
+    "mudancas": [
+     {
+      "o": "Skin de Natal",
+      "depois": "20 💎 cada ou 35 💎 as duas"
+     }
+    ]
+   },
+   {
+    "cat": "novo",
+    "titulo": "Seis Copas todo sábado, das 10h às 20h",
+    "texto": "São Copas divertidas, competitivas, e algumas em que todo mundo pode jogar de igual para igual, mesmo quem começou hoje. Das 10h às 20h, uma de cada vez:\n10h, Copa Auto: seu time luta sozinho, todos no nível 100, e você nem precisa estar online.\n12h, Copa Aleatória: um time novo sorteado a cada luta, de Kanto, Johto e Hoenn, no nível 100 e com golpes sorteados.\n14h, Copa Draft: monte o time com cartas, escolhendo 1 Pokémon entre 3, seis vezes.\n16h, Copa sem limite: seu time, do jeito que ele é.\n18h, Copa Roleta: a cada rodada a roleta sorteia uma regra maluca para todos, como todo mundo explode, só Metrônomo ou chuva de meteoros.\n20h, Copa nível 100: seu time, com todos no nível 100.\nCampeão de cada Copa: R$ 200 no Pix (ou $40 em USDT fora do Brasil). Do 2º ao 20º lugar, de 100 a 5 diamantes. Inscrição: ₽500.000 por Copa.",
+    "mudancas": [
+     {
+      "o": "Prêmio do campeão de cada Copa",
+      "depois": "R$ 200 no Pix (ou $40 em USDT)"
+     },
+     {
+      "o": "Inscrição por Copa",
+      "depois": "₽500.000"
+     }
+    ]
+   },
+   {
+    "cat": "ajuste",
+    "titulo": "Boost Iniciante volta, agora pelo Top 5%",
+    "texto": "+500% de XP de treinador e de Pokémon até alcançar o nível do Top 5% do servidor. Antes a linha era o ranking 500, que num jogo que não para de crescer ficava injusto. Agora é porcentagem: a linha sobe todo dia junto com o servidor e trava na hora da compra. O preço depende do nível: quanto mais perto da linha, mais barato. Uma compra por conta, a partir do nível 10.",
+    "mudancas": [
+     {
+      "o": "Linha do Boost Iniciante",
+      "antes": "ranking 500",
+      "depois": "Top 5% do servidor"
+     },
+     {
+      "o": "Bônus do Boost Iniciante",
+      "depois": "+500% de XP de treinador e de Pokémon"
+     }
+    ]
+   }
+  ],
+  "impacto": null
+ },
+ {
+  "id": "2026-12-15-2",
+  "data": "2026-12-15",
+  "titulo": "Faixa do Sensei, modo sobrecarga contra o lag e passe mais fácil",
+  "fonte": "Discord oficial do pokeAFK, 15/12 (comunicado da atualização)",
+  "resumo": "Novo item Faixa do Sensei: o Pokémon acima do nível do treinador luta no nível dele nas caças, NPCs, ginásios, ligas e raids. Entra o modo sobrecarga contra o lag, cerca de 703 contas foram banidas, o passe ficou mais fácil e o Boost Iniciante saiu da loja.",
+  "nota": "O comunicado também repete a rota automática grátis, a Rota em lista (VIP), o evento do Survival e o envio de diamantes restritos e itens vinculados entre Contas vinculadas, que estão nas notas da atualização do mesmo dia.",
+  "dados": [],
+  "itens": [
+   {
+    "cat": "ajuste",
+    "titulo": "Mudança contra o lag",
+    "texto": "Sabemos que os últimos dias foram difíceis. Nesta atualização entra mais uma mudança importante para diminuir o lag, enquanto seguimos trabalhando para rodar o jogo em várias máquinas."
+   },
+   {
+    "cat": "novo",
+    "titulo": "Modo sobrecarga: contas secundárias online só 5 min",
+    "texto": "Também entra o modo sobrecarga: quando o servidor estiver muito cheio, as contas secundárias da mesma casa ficam online só 5 minutos e depois seguem caçando offline. A conta mais forte da sua casa continua normal. Ele liga e desliga sozinho.",
+    "mudancas": [
+     {
+      "o": "Contas secundárias online com o servidor cheio",
+      "depois": "5 minutos"
+     }
+    ]
+   },
+   {
+    "cat": "correcao",
+    "titulo": "Caça offline: relatório com a devolução de XP e ₽",
+    "texto": "Nos ultimos 3 dias de instabilidades, alguns jogadores relataram que a caça offline às vezes parava antes da hora. Consertamos esse problema, atingiu um grupo grande de jogadores e já foi corrigido. Todo mundo que foi atingido será reembolsado. Temos o registro de cada caça. Se foi o seu caso, vai chegar um relatório de caça offline com a devolução da experiência e do dinheiro do tempo perdido."
+   },
+   {
+    "cat": "ajuste",
+    "titulo": "Cerca de 703 contas banidas e banimento automático",
+    "texto": "Hoje foram banidas cerca de 703 contas por multi-accounting, bot e uso indevido das regras do jogo. Também colocamos medidas para identificar e banir esse tipo de conta de forma automática. Não vamos dar detalhes, para não ajudar ninguém a tentar se esquivar.",
+    "mudancas": [
+     {
+      "o": "Contas banidas hoje",
+      "depois": "cerca de 703"
+     }
+    ]
+   },
+   {
+    "cat": "novo",
+    "titulo": "Faixa do Sensei: Pokémon luta no nível do treinador",
+    "texto": "Um item pedido pela comunidade! O Pokémon que estiver com a Faixa do Sensei e tiver nível acima do seu treinador luta no nível do treinador, com os status desse nível (mantendo IVs, natureza e refino), sem star sign. Vale nas caças online e offline, pesca, NPCs, ginásios, ligas e raids. Não vale na ranqueada, nos duelos e na guerra de guildas. O Pokémon continua ganhando XP normalmente."
+   },
+   {
+    "cat": "novo",
+    "titulo": "Faixa do Sensei: missão, drops e loja de diamantes",
+    "texto": "Como conseguir: • Missão \"Treinando na Victory Road\" (Nv. 196, depois da Liga de Johto, com o Mestre Haruo no Indigo Plateau de Johto). Ela dá 1 Faixa (vinculada) e um nível inteiro de XP para a faixa de level da quest. • Drops: cai nos mesmos lugares do Exp. Share, como bosses lendários, campeões, raids, Diamond/Gigantamax/Platinum Box, raid de guilda, Baú do Castelo e Altar da Estrela. • Loja de diamantes: por 50 diamantes.",
+    "mudancas": [
+     {
+      "o": "Missão \"Treinando na Victory Road\"",
+      "depois": "Nv. 196"
+     },
+     {
+      "o": "Preço na loja de diamantes",
+      "depois": "50 diamantes"
+     }
+    ]
+   },
+   {
+    "cat": "buff",
+    "titulo": "Todas as missões do passe podem ser feitas offline",
+    "texto": "Todas as missões do passe agora podem ser feitas offline."
+   },
+   {
+    "cat": "buff",
+    "titulo": "Semanais de líderes: 10 e 12 vitórias, mesmo líder conta",
+    "texto": "As semanais de líderes pedem 10 e 12 vitórias, e o mesmo líder conta de novo.",
+    "mudancas": [
+     {
+      "o": "Vitórias nas semanais de líderes",
+      "depois": "10 e 12"
+     }
+    ]
+   },
+   {
+    "cat": "ajuste",
+    "titulo": "Metas de captura de Johto e Hoenn ajustadas",
+    "texto": "As metas de captura de Johto e Hoenn foram ajustadas ao ritmo real de cada região.",
+    "regioes": [
+     "Johto",
+     "Hoenn"
+    ]
+   },
+   {
+    "cat": "ajuste",
+    "titulo": "Boost Iniciante saiu da loja",
+    "texto": "Como combinado, o Boost Iniciante saiu de venda. Ele ia ficar até o fim da Ascensão e ainda ficou um pouco mais. Quem já comprou continua com o boost até o fim normalmente."
+   }
+  ],
+  "original": "📢 ATUALIZAÇÃO DE HOJE (15/12)\n\nBom dia, treinadores!\n\n Obrigado pela paciência com o lag\nSabemos que os últimos dias foram difíceis. Nesta atualização entra mais uma mudança importante para diminuir o lag, enquanto seguimos trabalhando para rodar o jogo em várias máquinas.\nTambém entra o modo sobrecarga: quando o servidor estiver muito cheio, as contas secundárias da mesma casa ficam online só 5 minutos e depois seguem caçando offline. A conta mais forte da sua casa continua normal. Ele liga e desliga sozinho.\n\nCaça offline: bug corrigido e reembolso\nNos ultimos 3 dias de instabilidades, alguns jogadores relataram que a caça offline às vezes parava antes da hora. Consertamos esse problema, atingiu um grupo grande de jogadores e já foi corrigido.\nTodo mundo que foi atingido será reembolsado. Temos o registro de cada caça. Se foi o seu caso, vai chegar um relatório de caça offline com a devolução da experiência e do dinheiro do tempo perdido.\n\nBanimentos\nHoje foram banidas cerca de 703 contas por multi-accounting, bot e uso indevido das regras do jogo.\nTambém colocamos medidas para identificar e banir esse tipo de conta de forma automática. Não vamos dar detalhes, para não ajudar ninguém a tentar se esquivar.\n\nNovo item: Faixa do Sensei\nUm item pedido pela comunidade! O Pokémon que estiver com a Faixa do Sensei e tiver nível acima do seu treinador luta no nível do treinador, com os status desse nível (mantendo IVs, natureza e refino), sem star sign.\nVale nas caças online e offline, pesca, NPCs, ginásios, ligas e raids. Não vale na ranqueada, nos duelos e na guerra de guildas. O Pokémon continua ganhando XP normalmente.\nComo conseguir:\n• Missão \"Treinando na Victory Road\" (Nv. 196, depois da Liga de Johto, com o Mestre Haruo no Indigo Plateau de Johto). Ela dá 1 Faixa (vinculada) e um nível inteiro de XP para a faixa de level da quest.\n• Drops: cai nos mesmos lugares do Exp. Share, como bosses lendários, campeões, raids, Diamond/Gigantamax/Platinum Box, raid de guilda, Baú do Castelo e Altar da Estrela.\n• Loja de diamantes: por 50 diamantes.\n\nRota automática grátis e Offline\nA rota automática a pé agora é grátis, sem cobrança nem na virada do dia. Qualquer um pode fazer a caça de NPC sem pagar nada.\nE chegou a Rota em lista (VIP): o servidor enfrenta os treinadores dos trechos pagos no dia, mais rápido e mesmo com o jogo fechado, com o mesmo XP da rota a pé.\nAssim o jogo fica mais dinâmico e ninguém precisa de script nem de vendedor de script para isso.\n\nEvento do Survival: toda sexta-feira\nA partir desta sexta, 18/12, toda sexta das 00:00 às 23:59 (Brasília). Jogue o Survival no Game Boy pelo botão Jogar o evento, com o Pokémon e a ficha que quiser.\nOs 30 maiores tempos do dia entram no ranking, um lugar por conta. Vale a partida começada até 23:59, mesmo que termine depois.\nPrêmios: do 1º ao 8º Diamond Box, do 9º ao 20º Platinum Box e do 21º ao 30º Gold Box, além de 5 a 30 AFK Balls. Tudo chega sozinho na bolsa no sábado às 05:00.\n\nPasse mais fácil\n• Todas as missões do passe agora podem ser feitas offline.\n• As semanais de líderes pedem 10 e 12 vitórias, e o mesmo líder conta de novo.\n• As metas de captura de Johto e Hoenn foram ajustadas ao ritmo real de cada região.\n\nBoost Iniciante saiu da loja\nComo combinado, o Boost Iniciante saiu de venda. Ele ia ficar até o fim da Ascensão e ainda ficou um pouco mais. Quem já comprou continua com o boost até o fim normalmente.\n\n• Contas vinculadas: o ENVIAR agora leva também diamantes restritos e itens vinculados para outra conta sua. Eles continuam restritos e vinculados lá.",
+  "impacto": null
+ },
+ {
   "id": "2026-12-15-1",
   "data": "2026-12-15",
   "titulo": "Rota a pé grátis, evento Survival às sextas e envio em massa entre contas",
