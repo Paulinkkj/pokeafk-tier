@@ -120,7 +120,7 @@
     EFFECT_FALSE_SWIPE: { fora: 'deixa o alvo com 1 de vida: nunca derruba' },
     EFFECT_EXPLOSION: { fora: 'o seu Pokémon desmaia ao usar' },
     EFFECT_DREAM_EATER: { fora: 'só acerta alvo dormindo' }, EFFECT_SNORE: { fora: 'só funciona com o seu Pokémon dormindo' },
-    EFFECT_SPIT_UP: { fora: 'precisa de Stockpile antes' }, EFFECT_FUTURE_SIGHT: { fora: 'o dano chega depois (não verificado)' },
+    EFFECT_SPIT_UP: { fora: 'precisa de Stockpile antes' }, EFFECT_FUTURE_SIGHT: { aviso: 'acerta o local marcado pouco depois de usar: o alvo pode sair antes' },
     EFFECT_PAIN_SPLIT: { fora: 'não é dano comum' }, EFFECT_PERISH_SONG: { fora: 'não é dano comum' }, EFFECT_ROAR: { fora: 'não derruba' },
     EFFECT_OVERHEAT: { aviso: 'baixa o seu Ataque Esp. depois de usar (não considerado)' },
     EFFECT_SUPERPOWER: { aviso: 'baixa o seu Ataque e Defesa depois de usar (não considerado)' },
@@ -195,7 +195,10 @@
     const eu = { lv, types: sp.types, st: atributos(sp.base, lv, opcoes.ivs, opcoes.natureza || 0, opcoes.shiny ? R.shinyAtributos : 1, opcoes.lab || 0) };
     const todos = golpes.map(id => ({ id, g: D.golpes[id] })).filter(x => x.g);
     const gs = todos.filter(x => x.g.category !== 'status' && situacao(x.g).tipo !== 'fora');
-    const buffs = todos.filter(x => (x.g.fx || []).some(e => e.kind === 'stage' && e.on === 'self'));
+    // Buff em si mesmo (Swords Dance, Calm Mind…): só os que sobem atributo. Golpe de dano que BAIXA o próprio atributo
+    // (Overheat, Leaf Storm, Psycho Boost: −2 At. Esp. por 10 s; Superpower: −1 Ataque) aplica o efeito depois de bater.
+    const sobe = e => e.kind === 'stage' && e.on === 'self' && Object.values(e.stages).every(n => n > 0);
+    const buffs = todos.filter(x => (x.g.fx || []).some(sobe));
     if (!gs.length) return { abatesH: 0, xpBaseH: 0, dinheiroH: 0 };
     const est = { atk: 0, spa: 0, spe: 0 }, fim = { atk: 0, spa: 0, spe: 0 }, prontoBuff = buffs.map(() => 0);
     const atual = t => { const o = {}; for (const k in est) o[k] = fim[k] > t ? est[k] : 0; return o; };
@@ -226,9 +229,9 @@
       if (!vivos.length) { t = prox + deslocamento; continue; }
       const gcd = gcdEm(t), e0 = atual(t);
       // buff em si mesmo quando o efeito acabou (até +2 estágios; repetir só renova o tempo)
-      const ib = buffs.findIndex((b, i) => prontoBuff[i] <= t && b.g.fx.some(e => e.kind === 'stage' && e.on === 'self' && Object.keys(e.stages).some(k => k in est && fim[k] <= t)));
+      const ib = buffs.findIndex((b, i) => prontoBuff[i] <= t && b.g.fx.some(e => sobe(e) && Object.keys(e.stages).some(k => k in est && fim[k] <= t)));
       if (ib >= 0) {
-        for (const e of buffs[ib].g.fx) if (e.kind === 'stage' && e.on === 'self') for (const [k, n] of Object.entries(e.stages)) if (k in est) { est[k] = Math.min(C.estagio.maxCima, (fim[k] > t ? est[k] : 0) + n); fim[k] = t + (e.ms || C.stageMs) / 1000; }
+        for (const e of buffs[ib].g.fx) if (sobe(e)) for (const [k, n] of Object.entries(e.stages)) if (k in est) { est[k] = Math.min(C.estagio.maxCima, (fim[k] > t ? est[k] : 0) + n); fim[k] = t + (e.ms || C.stageMs) / 1000; }
         prontoBuff[ib] = t + Math.max(buffs[ib].g.cd || 0, gcd);
         t += Math.max(gcd, buffs[ib].g.cast || 0);
         continue;
@@ -274,6 +277,8 @@
           vivos = vivos.filter(v => v.hp > 0);
           if (g.effect === 'EFFECT_RECHARGE') dur += C.rechargeMs / 1000;
         }
+        for (const e of g.fx || []) if (e.kind === 'stage' && e.on === 'self' && !sobe(e) && r() * 100 < (e.chance ?? 100))
+          for (const [k, n] of Object.entries(e.stages)) if (k in est && n < 0) { est[k] = Math.max(-C.estagio.maxBaixo, (fim[k] > t ? est[k] : 0) + n); fim[k] = t + (e.ms || C.stageMs) / 1000; }
       }
       t += dur;
     }
@@ -302,11 +307,55 @@
     };
   }
 
+  // Avisos de uma caça que a simulação de abates não mede (ela não conta o dano que o Pokémon toma nem o que o selvagem faz):
+  //  - area: quantos dos golpes de farm pegam mais de um selvagem (cone, círculo, área, raio). Com 0, em bando o Pokémon
+  //    mata um por vez e o Abates/h real sai bem abaixo do simulado.
+  //  - pressao: fração da vida do Pokémon que UM selvagem tira por segundo, na média da caça (peso de cada espécie).
+  //    Estimativa: golpes do selvagem pela escolha de golpesSelvagem (abaixo), com IVs médios.
+  //    Medido no jogo (16/12): até ~4% foi tranquilo; perto de 8% gastou poção ou morreu; acima de 10% apanhou muito.
+  //  - especiais: golpes do selvagem que atrasam a caça (cura, sono, esquiva).
+  const ehArea = g => !!g && g.category !== 'status' && (AREA[g.shape] || 0) > 0; // as mesmas formas que a simulação trata como área
+  const ESPECIAL = { EFFECT_RESTORE_HP: 'cura', EFFECT_SOFTBOILED: 'cura', EFFECT_REST: 'cura', EFFECT_MORNING_SUN: 'cura', EFFECT_SYNTHESIS: 'cura', EFFECT_MOONLIGHT: 'cura', EFFECT_WISH: 'cura', EFFECT_SLEEP: 'sono', EFFECT_YAWN: 'sono', EFFECT_EVASION_UP: 'esquiva', EFFECT_MINIMIZE: 'esquiva' };
+  // Golpes do selvagem: a regra exata fica no servidor. O site usa a mesma escolha que o código do jogo usa para montar um
+  // time a partir do learnset (o melhor golpe de dano de cada tipo do Pokémon, depois os mais fortes de outros tipos,
+  // depois o resto), com os golpes aprendidos até o nível dele.
+  function golpesSelvagem(dex, lv) {
+    const e = D.especies[dex], s = [...new Set(e.learnset.filter(([l]) => l <= lv).map(([, g]) => g))].filter(g => D.golpes[g]);
+    const i = s.filter(g => D.golpes[g].power > 0), n = g => D.golpes[g].power * (D.golpes[g].accuracy || 100) / 100 * (e.types.includes(D.golpes[g].type) ? 1.5 : 1), o = [];
+    for (const t of e.types) { const l = i.filter(g => D.golpes[g].type === t).sort((a, b) => n(b) - n(a))[0]; if (l && !o.includes(l)) o.push(l); }
+    for (const g of [...i].sort((a, b) => n(b) - n(a))) { if (o.length >= 4) break; if (!o.includes(g) && !o.some(x => D.golpes[x].type === D.golpes[g].type)) o.push(g); }
+    for (const g of [...s].sort((a, b) => n(b) - n(a))) if (o.length < 4 && !o.includes(g)) o.push(g);
+    return o.length ? o : s.slice(-4);
+  }
+  function risco(caca, op) {
+    const sp = D.especies[op.dex];
+    const eu = { lv: op.lv, types: sp.types, st: atributos(sp.base, op.lv, op.ivs, op.natureza || 0, op.shiny ? R.shinyAtributos : 1, op.lab || 0) };
+    const area = (op.golpes || []).filter(id => ehArea(D.golpes[id]) && situacao(D.golpes[id]).tipo !== 'fora').length;
+    const peso = caca.slots.reduce((s, [, w]) => s + w, 0) || 1, lv = Math.round((caca.levels[0] + caca.levels[1]) / 2);
+    let pressao = 0;
+    const especiais = new Map();
+    for (const [d, w] of caca.slots) {
+      const e = D.especies[d], lr = nivelReal(caca.region, lv);
+      const sel = { lv: lr, types: e.types, st: atributos(e.base, lr) };
+      const gs = golpesSelvagem(d, lv).map(id => D.golpes[id]);
+      // golpes que atrasam a caça: os que a espécie já aprendeu até esse nível (pode ter, não é certeza que usa)
+      for (const [l, id] of e.learnset) if (l <= lv && ESPECIAL[D.golpes[id]?.effect]) especiais.set(D.golpes[id].name, ESPECIAL[D.golpes[id].effect]);
+      // um golpe por intervalo; cada golpe no máximo uma vez por recarga; os mais fortes primeiro
+      const gcd = intervalo(sel.st.spe, lr);
+      let sobra = 1 / gcd, dps = 0;
+      for (const [dmg, cd] of gs.map(g => [dano(g, sel, eu) * ((g.accuracy || 100) / 100), Math.max(g.cd || 0, gcd)]).filter(([x]) => x > 0).sort((a, b) => b[0] - a[0])) {
+        const taxa = Math.min(1 / cd, sobra); dps += taxa * dmg; sobra -= taxa; if (sobra <= 1e-9) break;
+      }
+      pressao += (w / peso) * dps / Math.max(1, eu.st.hp);
+    }
+    return { area, pressao, especiais: [...especiais].map(([nome, tipo]) => ({ nome, tipo })) };
+  }
+
   // Quanto falta para o próximo nível e em quanto tempo, a partir do % atual no nível.
   function proximoNivel(totalDe, lv, pct, xpH) {
     const span = totalDe(lv + 1) - totalDe(lv), falta = span * (1 - (pct || 0) / 100);
     return { span, falta, horas: xpH > 0 ? falta / xpH : Infinity };
   }
 
-  self.XPCalc = { EFEITOS, ESPECIAIS, atributos, classeIv, ajustes, xpNaCacaAbate, nivelReal, xpTreinadorAbate, xpPokemon, xpTreinador, xpAbate, veterano, simular, caca, proximoNivel, dano, status, intervalo, estagio, faixa, situacao };
+  self.XPCalc = { EFEITOS, ESPECIAIS, risco, ehArea, atributos, classeIv, ajustes, xpNaCacaAbate, nivelReal, xpTreinadorAbate, xpPokemon, xpTreinador, xpAbate, veterano, simular, caca, proximoNivel, dano, status, intervalo, estagio, faixa, situacao };
 })();
