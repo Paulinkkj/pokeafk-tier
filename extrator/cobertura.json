@@ -527,8 +527,8 @@
    "o poder cresce com usos seguidos: usei o poder base"
   ],
   "EFFECT_FUTURE_SIGHT": [
-   "fora",
-   "o dano chega depois (não verificado)"
+   "aviso",
+   "golpe de área que acerta o local marcado pouco depois (moveshapes: impactDelayMs; patch de 08/11/2026); conta como esquivável"
   ],
   "EFFECT_GUST": [
    "usado",
