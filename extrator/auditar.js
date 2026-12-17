@@ -28,6 +28,10 @@ const semConst = constantes.filter(k => L.constantes?.[k] === undefined);
   checar(cap.certainAt > 1 && cap.shiny > 0 && cap.shinyCatch && cap.ivCatch?.iv1 > 0 && cap.ivCatch?.iv100 && typeof ps.start === 'string' && ps.from > 0 && ps.to > 0 && typeof ps.stepPerDay === 'number',
     `Regras da captura completas (bola certa com ${cap.certainAt}× o preço, shiny, IV, margem ${ps.from} → ${ps.to})`);
 }
+{ // Chance de shiny das caças (aba Caças: tempo médio até o shiny).
+  const c = L.config || {};
+  checar(c.shinyOdds > 0 && c.shinyOdds < 1 && c.shinyBonusCap >= 1, `Chance de shiny nas caças (1 em ${c.shinyOdds ? Math.round(1 / c.shinyOdds) : '?'}, teto dos boosts ${c.shinyBonusCap}×)`);
+}
 checar(!semConst.length, 'Todas as constantes do código foram encontradas' + (semConst.length ? ': faltam ' + semConst.join(', ') : ''));
 const bonusEsperados = ['vip', 'boostXp', 'discord', 'live', 'castelo', 'cla', 'guildaMax'];
 const semBonus = bonusEsperados.filter(k => L.constantes?.bonusXp?.[k] === undefined);
