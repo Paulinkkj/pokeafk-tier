@@ -1383,23 +1383,61 @@ function renderXF() {
   const reg = $('xfreg').value;
   if (reg && !XP_REG.has(reg)) { el.innerHTML = cab + golpes + `<p class="note">A simulação do seu Pokémon ainda não cobre ${esc(REG[reg] || reg)}: lá a regra de XP é própria e o site ainda não copia. O "O que caçar" abaixo mostra o ₽ por abate dessa região.</p>`; return; }
   // Shiny aguenta caças até 1,5× o nível (atributos ×1,5), como na aba XP.
-  const teto = lv * ($('xfshiny').checked ? 1.5 : 1);
+  const teto = lvF * ($('xfshiny').checked ? 1.5 : 1);
   const todas = S.res.filter(x => (!reg || x.c.region === reg) && ($('xfacima').checked || x.c.levels[0] <= teto));
-  const maxXp = Math.max(1, ...todas.map(x => x.xp)), maxDin = Math.max(1, ...todas.map(x => x.din));
-  const [px, pd] = { xp: [1, 0], meio: [0.5, 0.5], din: [0, 1] }[xfPri];
-  const nota = x => px * x.xp / maxXp + pd * x.din / maxDin;
+  const nota = notaCacas(todas);
   const lista = todas.filter(x => x.xp > 0 || x.din > 0).sort((a, b) => nota(b) - nota(a)).slice(0, 25);
-  el.innerHTML = cab + golpes + `<p class="note">Treinador Nv. ${nBR(+$('xftreinador').value || lv)}${bonus ? `, bônus de XP +${nBR(bonus * 100, 1)}%` : ', sem bônus de XP'}${$('xfshiny').checked ? ', shiny' : ''}. ${$('xfacima').checked ? 'Caças acima do nível dele aparecem marcadas: lá o seu time apanha mais, e a simulação não conta poções nem desmaios.' : 'Só caças que começam até o nível dele.'}</p>
-    <div class="scroll"><table class="rank"><thead><tr><th>Caça</th><th>Região</th><th class="num">Nível</th><th class="num">XP/h</th><th class="num">₽/h (loot)</th><th class="num">Nota</th></tr></thead><tbody>
-    ${lista.map(x => `<tr class="${x.c.levels[0] > teto ? 'acimaN' : ''}"><td>${esc(x.c.name)}${x.c.levels[0] > teto ? ' <small>(acima do nível dele)</small>' : ''}</td><td>${esc(REG[x.c.region] || x.c.region)}</td><td class="num">${x.c.levels[0]}–${x.c.levels[1]}</td><td class="num">${curto(x.xp)}</td><td class="num">₽ ${curto(x.din)}</td><td class="num">${nBR(nota(x) * 100)}</td></tr>`).join('') || '<tr><td colspan="6">Nenhuma caça com esse filtro.</td></tr>'}
-    </tbody></table></div>`;
+  const mult = multShiny(), shTxt = `chance de shiny 1 em ${nBR(Math.round(1 / (SHINY.chance * mult)))}${mult > 1 ? ` (${[$('xfboostsh').checked ? 'Boost de shiny' : '', +$('xfimpulso').value ? $('xfimpulso').value + (+$('xfimpulso').value > 1 ? ' impulsos' : ' impulso') + ' no Discord' : ''].filter(Boolean).join(' e ')})` : ''}`;
+  el.innerHTML = cab + golpes + `<p class="note">Treinador Nv. ${nBR(+$('xftreinador').value || lv)}${bonus ? `, bônus de XP +${nBR(bonus * 100, 1)}%` : ', sem bônus de XP'}${$('xfshiny').checked ? ', Pokémon shiny' : ''}${lvF < lv ? `, com a Faixa do Sensei (luta no Nv. ${lvF})` : ''}, ${shTxt}. ${$('xfacima').checked ? 'Caças acima do nível dele aparecem marcadas: lá o seu time apanha mais, e a simulação não conta poções nem desmaios.' : 'Só caças que começam até o nível dele.'}</p>
+    <div class="scroll"><table class="rank"><thead><tr><th>Caça</th><th>Região</th><th class="num">Nível</th><th class="num">XP/h</th><th class="num">₽/h (loot)</th><th class="num">Abates/h</th><th class="num" title="Tempo médio até aparecer o 1º shiny">Shiny em média</th><th class="num">Nota</th></tr></thead><tbody>
+    ${lista.map(x => `<tr class="${x.c.levels[0] > teto ? 'acimaN' : ''}"><td>${esc(x.c.name)}${x.c.levels[0] > teto ? ' <small>(acima do nível dele)</small>' : ''}${reqCaca(x.c) ? `<br><small>${esc(reqCaca(x.c))}</small>` : ''}${avisoRisco(x.risco)}</td><td>${esc(REG[x.c.region] || x.c.region)}</td><td class="num">${x.c.levels[0]}–${x.c.levels[1]}</td><td class="num">${curto(x.xp)}</td><td class="num">₽ ${curto(x.din)}</td><td class="num">${nBR(Math.round(x.abates))}</td><td class="num">${tempoBR(horasShiny(x))}</td><td class="num">${nBR(nota(x) * 100)}</td></tr>`).join('') || '<tr><td colspan="8">Nenhuma caça com esse filtro.</td></tr>'}
+    </tbody></table></div>
+    <p class="note">Shiny em média: tempo médio até o 1º shiny, contando um sorteio por Pokémon derrotado (a chance do jogo vale para cada Pokémon que aparece). É média: pode vir bem antes ou bem depois. Evento de shiny no mundo multiplica por cima e não entra na conta. Abates/h é da mesma simulação do XP/h (não conta poções nem desmaios). Dano recebido é uma estimativa feita com os golpes que o selvagem tende a ter no nível dele: com médio ou alto, teste uns 15 minutos antes de fixar a caça.</p>`;
 }
 $('xfpk').insertAdjacentHTML('beforeend', Object.keys(D.especies).sort((a, b) => sp(a).name.localeCompare(sp(b).name)).map(id => `<option value="${id}">${esc(sp(id).name)} · ${sp(id).types.map(t => TIPOS[t]?.[0] || t).join('/')}</option>`).join(''));
+// Listas dos blocos novos: caças (Melhor Pokémon para uma caça), espécies e naturezas (Comparar)
+{
+  const ordemReg = ['kanto', 'johto', 'hoenn'];
+  $('pccaca').innerHTML = D.cacas.filter(c => XP_REG.has(c.region)).sort((a, b) => ordemReg.indexOf(a.region) - ordemReg.indexOf(b.region) || a.levels[0] - b.levels[0] || a.name.localeCompare(b.name))
+    .map(c => `<option value="${esc(c.id)}">${esc(c.name)} (${esc(REG[c.region])}, Nv. ${c.levels[0]}–${c.levels[1]})</option>`).join('');
+  $('cmpk').insertAdjacentHTML('beforeend', Object.keys(D.especies).sort((a, b) => sp(a).name.localeCompare(sp(b).name)).map(id => `<option value="${id}">${esc(sp(id).name)} · ${sp(id).types.map(t => TIPOS[t]?.[0] || t).join('/')}</option>`).join(''));
+  const nats = NATUREZAS.map((n, i) => `<option value="${i}">${esc(n)} (${descNatureza(i)})</option>`).join('');
+  $('cmnatA').innerHTML = nats; $('cmnatB').innerHTML = nats;
+}
 for (const k of ['xfpk', 'xfnivel', 'xfbonus', 'xftreinador', 'xfreg']) {
   $(k).value = ler('pkafk-' + k) || '';
   $(k).addEventListener(k === 'xfpk' || k === 'xfreg' ? 'change' : 'input', () => { guardar('pkafk-' + k, $(k).value); renderXF(); if (['xfpk', 'xfnivel', 'xfreg'].includes(k)) renderOQue(); });
 }
 $('xfshiny').checked = ler('pkafk-xfshiny') === '1';
+$('xfboostsh').checked = ler('pkafk-xfboostsh') === '1';
+$('xfimpulso').value = ['0', '1', '2'].includes(ler('pkafk-xfimpulso')) ? ler('pkafk-xfimpulso') : '0';
+$('xfboostsh').addEventListener('change', () => { guardar('pkafk-xfboostsh', $('xfboostsh').checked ? '1' : ''); renderXF(); renderMeus('xf'); renderShCalc(); });
+$('xfimpulso').addEventListener('change', () => { guardar('pkafk-xfimpulso', $('xfimpulso').value); renderXF(); renderMeus('xf'); renderShCalc(); });
+for (const k of ['shabates', 'shvistos', 'shhora']) { $(k).value = ler('pkafk-' + k) || ''; $(k).addEventListener('input', () => { guardar('pkafk-' + k, $(k).value); renderShCalc(); }); }
+if (ler('pkafk-shcalc') === '1') $('shcalc').open = true;
+$('shcalc').addEventListener('toggle', () => { guardar('pkafk-shcalc', $('shcalc').open ? '1' : ''); if ($('shcalc').open) renderShCalc(); });
+$('shjogo').addEventListener('click', () => {
+  const at = conta?.caca?.atividade || {};
+  $('shabates').value = at.Abates?.total ?? ''; $('shvistos').value = at.Shiny?.total ?? 0; $('shhora').value = at.Abates?.porHora ?? '';
+  for (const k of ['shabates', 'shvistos', 'shhora']) guardar('pkafk-' + k, $(k).value);
+  renderShCalc();
+});
+renderShCalc();
+// Faixa do Sensei, Plano de upar, Melhor Pokémon para uma caça e Comparar: valores lembrados neste navegador
+$('xffaixa').checked = ler('pkafk-xffaixa') === '1';
+$('xffaixa').addEventListener('change', () => { guardar('pkafk-xffaixa', $('xffaixa').checked ? '1' : ''); renderXF(); });
+for (const [k, ev, f] of [['plalvo', 'input', () => renderPlano()], ['pccaca', 'change', () => { $('pcnivel').value = ''; guardar('pkafk-pcnivel', ''); renderPorCaca(); }], ['pcnivel', 'input', () => renderPorCaca()], ['pcquem', 'change', () => renderPorCaca()],
+  ['cmpk', 'change', () => renderComparar()], ['cmnivel', 'input', () => renderComparar()], ['cmivA', 'input', () => renderComparar()], ['cmivB', 'input', () => renderComparar()], ['cmnatA', 'change', () => renderComparar()], ['cmnatB', 'change', () => renderComparar()]]) {
+  const v = ler('pkafk-' + k); if (v !== null && v !== '' && (k !== 'pccaca' || [...$(k).options].some(o => o.value === v))) $(k).value = v;
+  $(k).addEventListener(ev, () => { guardar('pkafk-' + k, $(k).value); f(); });
+}
+if (!ler('pkafk-cmnatA')) { const m = NATUREZAS.indexOf('Modest'); if (m >= 0) { $('cmnatA').value = m; $('cmnatB').value = m; } }
+$('pcord').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pcOrd = b.dataset.v; guardar('pkafk-pcord', pcOrd); renderPorCaca(); });
+for (const [d, f] of [['plano', renderPlano], ['porcaca', renderPorCaca], ['comparar', renderComparar]]) {
+  if (ler('pkafk-aberto-' + d) === '1') $(d).open = true;
+  $(d).addEventListener('toggle', () => { guardar('pkafk-aberto-' + d, $(d).open ? '1' : ''); if ($(d).open) f(); });
+}
+renderComparar();
 $('xfacima').checked = ler('pkafk-xfacima') === '1';
 $('xfacima').addEventListener('change', () => { guardar('pkafk-xfacima', $('xfacima').checked ? '1' : ''); renderXF(); renderOQue(); });
 $('xfshiny').addEventListener('change', () => { guardar('pkafk-xfshiny', $('xfshiny').checked ? '1' : ''); renderXF(); renderOQue(); });
@@ -1556,7 +1594,7 @@ function calcular(m) {
   // Aberto como arquivo local, o navegador pode bloquear o worker; aí calcula aqui mesmo.
   try {
     if (!worker) {
-      worker = new Worker('worker.js?v=14');
+      worker = new Worker('worker.js?v=17');
       worker.onmessage = e => { if (e.data.res) recebido(e.data.modo, e.data.res); else if (e.data.modo === modo) mostrarProgresso(e.data.progresso); };
       worker.onerror = e => { e.preventDefault(); worker = { postMessage: d => calcularAqui(d.modo) }; for (const p of pedidos) calcularAqui(p); };
     }
