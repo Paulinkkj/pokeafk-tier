@@ -6,7 +6,9 @@
 const Calc = (() => {
   const NIVEL_PADRAO = 100;
   const MULTI = { EFFECT_MULTI_HIT: 3, EFFECT_DOUBLE_HIT: 2, EFFECT_TWINEEDLE: 2, EFFECT_TRIPLE_KICK: 6, EFFECT_RAMPAGE: 3 };
-  const IGNORAR = new Set(['EFFECT_EXPLOSION', 'EFFECT_COUNTER', 'EFFECT_MIRROR_COAT', 'EFFECT_BIDE', 'EFFECT_ENDEAVOR', 'EFFECT_PAIN_SPLIT', 'EFFECT_PERISH_SONG', 'EFFECT_FUTURE_SIGHT', 'EFFECT_DREAM_EATER', 'EFFECT_SNORE', 'EFFECT_SPIT_UP']);
+  // Future Sight (e Doom Desire, que tem o mesmo efeito) não fica de fora: no pokeAFK é golpe de área que acerta o local
+  // marcado pouco depois (moveshapes do jogo: impactDelayMs; patch de 08/11/2026) e dá para desviar, como os outros esquiváveis.
+  const IGNORAR = new Set(['EFFECT_EXPLOSION', 'EFFECT_COUNTER', 'EFFECT_MIRROR_COAT', 'EFFECT_BIDE', 'EFFECT_ENDEAVOR', 'EFFECT_PAIN_SPLIT', 'EFFECT_PERISH_SONG', 'EFFECT_DREAM_EATER', 'EFFECT_SNORE', 'EFFECT_SPIT_UP']);
 
   let D = null;
 
@@ -83,6 +85,7 @@ const Calc = (() => {
   function ritmo(danos, golpes, gcd) {
     const ordem = danos.map((d, i) => i).sort((x, y) => danos[y] - danos[x]);
     let sobra = 1 / gcd, total = 0, acoes = 0, confuso = 0;
+    const taxas = [];
     for (const i of ordem) {
       if (sobra <= 0 || danos[i] <= 0) break;
       const g = D.golpes[golpes[i]];
@@ -90,9 +93,26 @@ const Calc = (() => {
       const custo = ocupa / gcd;
       const taxa = Math.min(1 / Math.max(g.cd || 1, gcd, ocupa), sobra / custo);
       total += taxa * danos[i];
-      acoes += taxa;
+      acoes += taxa; taxas[i] = taxa;
       for (const e of g.fx || []) if (e.kind === 'conf' && e.on === 'self') confuso += taxa * (e.chance / 100) * (e.ms / 1000);
       sobra -= taxa * custo;
+    }
+    // Golpe que baixa o próprio atributo (Overheat, Leaf Storm, Psycho Boost: −2 At. Esp. por 10 s; Superpower: −1 Ataque):
+    // enquanto o efeito dura, os golpes do mesmo lado (especial ou físico) batem × 2/(2 + n). Ele mesmo só sai fraco
+    // se for usado de novo antes do efeito acabar (com recarga de 12 s e efeito de 10 s, não sai).
+    for (const j of ordem) {
+      if (!taxas[j]) continue;
+      for (const e of D.golpes[golpes[j]].fx || []) {
+        if (e.kind !== 'stage' || e.on !== 'self' || (e.chance ?? 100) < 100) continue;
+        for (const [k, n] of Object.entries(e.stages)) {
+          if (n >= 0 || (k !== 'atk' && k !== 'spa')) continue;
+          const corte = 1 - 2 / (2 - n), dura = (e.ms || D.regras.combate.stageMs) / 1000, cobre = Math.min(1, taxas[j] * dura);
+          for (const i of ordem) {
+            if (!taxas[i] || (D.golpes[golpes[i]].category === 'physical' ? 'atk' : 'spa') !== k) continue;
+            total -= taxas[i] * danos[i] * corte * (i === j ? (1 / taxas[j] < dura ? 1 : 0) : cobre);
+          }
+        }
+      }
     }
     const falha = (D.regras.combate.confusaoFalha ?? 0) * Math.min(1, confuso);
     return { dps: total * (1 - falha), autoGolpes: acoes * falha };
@@ -303,7 +323,15 @@ const Calc = (() => {
     const ord = [...lista].sort((a, b) => nota(b) - nota(a));
     const cortes = [['S', 0.05], ['A', 0.20], ['B', 0.50], ['C', 0.80], ['D', 1]];
     const out = Object.fromEntries(cortes.map(([t]) => [t, []]));
-    ord.forEach((x, i) => out[cortes.find(([, c]) => (i + 1) / ord.length <= c + 1e-9)[0]].push(x));
+    // Lista grande: corte pela posição de cada um. Lista pequena (menos de 20, quando nem um cabe nos 5% do S): conta só
+    // quem está à frente, para o melhor ficar no S, e nota empatada fica na mesma tier (antes 1 Pokémon sozinho caía no D).
+    const pequena = ord.length < 20;
+    let ant = null;
+    ord.forEach((x, i) => {
+      const t = pequena && i > 0 && nota(x) === nota(ord[i - 1]) ? ant
+        : cortes.find(([, c]) => (pequena ? i / ord.length < c - 1e-9 : (i + 1) / ord.length <= c + 1e-9))[0];
+      out[t].push(x); ant = t;
+    });
     return out;
   }
 
@@ -492,7 +520,7 @@ const Calc = (() => {
   }
 
   // Mude VERSAO sempre que o cálculo mudar: invalida o resultado guardado no navegador.
-  return { VERSAO: 10, MODOS, analisar, farmPorCaca, tiers, lucroPorAbate, lucroNaCaca, lucroPorCaca, faixaDaCaca, vendaBalconista, nivelCapturado, efetividade: (d, t, ts) => { D = d; return efetividade(t, ts); }, _interno: { confronto, lutador, golpesNaturais, golpesDisponiveis, escolher4, usarModo: m => { modo = m; } } };
+  return { VERSAO: 12, MODOS, analisar, farmPorCaca, tiers, lucroPorAbate, lucroNaCaca, lucroPorCaca, faixaDaCaca, vendaBalconista, nivelCapturado, efetividade: (d, t, ts) => { D = d; return efetividade(t, ts); }, _interno: { confronto, lutador, golpesNaturais, golpesDisponiveis, escolher4, usarModo: m => { modo = m; } } };
 })();
 
 if (typeof module !== 'undefined') module.exports = Calc;
