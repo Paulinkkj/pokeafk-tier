@@ -55,6 +55,9 @@ const captura = {
   profitSchedule: cap.profitSchedule, bolas: L.constantes.precoBolas,
 };
 
+// Chance de shiny nas caças: por Pokémon que aparece (config.shinyOdds), e o teto do multiplicador de boosts (shinyBonusCap).
+const shiny = { chance: C.shinyOdds, teto: C.shinyBonusCap };
+
 // slot = [espécie, peso, forma, [nível mín, nível máx] do slot]. main/hand/mode decidem a caça "de referência"
 // de cada espécie no loot; brake é um freio de loot por caça (quando existe).
 const cacas = L.cacas.map(c => {
@@ -62,6 +65,13 @@ const cacas = L.cacas.map(c => {
   if (c.hand) o.hand = true;
   if (c.mode) o.mode = c.mode;
   if (c.brake !== undefined) o.brake = c.brake;
+  // Requisitos da caça no site: ambiente (sea = mar aberto, pede Surf; underwater = fundo do mar, pede Mergulho),
+  // água rasa (slot na água fora do mar: pede a roupa de Mergulhador) e vara, se for pesca.
+  if (c.env) o.env = c.env;
+  if (c.slots.some(s => s.on === 'surf' || s.on === 'water')) o.agua = 1;
+  if (c.mode === 'fish' && c.rod) o.vara = c.rod;
+  if (c.shinyOdds !== undefined) o.shinyOdds = c.shinyOdds; // caça com chance de shiny própria (0 = só pela chance geral da região)
+  if (c.anyShiny !== undefined) o.anyShiny = c.anyShiny;
   return o;
 });
 
@@ -105,7 +115,7 @@ if (faltando.length) { console.error('ERRO: constantes não encontradas no códi
 const D = {
   geradoEm: new Date().toISOString(), fonte: 'https://pokeafk.io/pokepedia/',
   especies, golpes, tipos: L.tipos, itens, drops: L.drops, liga, tms,
-  xp: { mult: C.koExpMult, cut: C.koExpCut, floor: C.koExpFloor }, captura, cacas, regras,
+  xp: { mult: C.koExpMult, cut: C.koExpCut, floor: C.koExpFloor }, captura, shiny, cacas, regras,
 };
 fs.writeFileSync(saida, '// Gerado por extrator/gerar-dados.js a partir da Poképédia do pokeafk.io. Não edite à mão.\nself.DADOS = ' + JSON.stringify(D) + ';\n');
 console.log('dados.js gerado:', Object.keys(especies).length, 'espécies,', Object.keys(golpes).length, 'golpes,', cacas.length, 'caças,', Object.keys(liga).length, 'treinadores de liga');
