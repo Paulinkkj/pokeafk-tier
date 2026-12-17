@@ -163,7 +163,7 @@ nav{gap:2px}nav a{padding:10px 7px;font-size:15px}
 }
 @media(prefers-reduced-motion:no-preference){.chip{transition:border-color .12s}#det{transition:transform .2s,visibility .2s}}
 </style>
-<link rel="stylesheet" href="tema.css?v=15">
+<link rel="stylesheet" href="tema.css?v=17">
 </head>
 <body>
 <header class="top band">
@@ -173,7 +173,7 @@ nav{gap:2px}nav a{padding:10px 7px;font-size:15px}
   </div>
   <nav id="menu" aria-label="Seções"></nav>
 </header>
-<script src="menu.js?v=15"></script>
+<script src="menu.js?v=17"></script>
 <main>
   <div class="ctl golpes" id="golpes"><div class="grupo"><span id="r-modo">Golpes</span><div class="regs" id="modo" role="group" aria-labelledby="r-modo">
     <button data-v="natural">Naturais</button><button data-v="loja">+ HMs</button><button data-v="tm">+ HMs e TMs</button>
@@ -229,6 +229,21 @@ nav{gap:2px}nav a{padding:10px 7px;font-size:15px}
     </div>
     <p class="note">Toque num Pokémon para ver status, fraquezas, golpes, drops e onde caçar.</p>
     <div id="dlista" class="chips"></div>
+    <details id="comparar" class="carga">
+      <summary><h2 style="display:inline">Comparar dois Pokémon da mesma espécie</h2></summary>
+      <p class="note">IVs e natureza de cada um, no mesmo nível: atributos com a fórmula do jogo (com a Classe de IV) e quanto muda o dano. Os IVs ficam na ordem PS, Ataque, Defesa, At. Esp., Def. Esp. e Velocidade.</p>
+      <div class="ctl">
+        <div class="grupo pkbusca" data-sel="cmpk" data-vazio="Escolha"><label for="cmpk-b">Pokémon</label><select id="cmpk" hidden><option value="">Escolha</option></select></div>
+        <label for="cmnivel">Nível<input id="cmnivel" type="number" min="1" max="1000" inputmode="numeric" value="100" style="width:6em"></label>
+      </div>
+      <div class="ctl">
+        <label for="cmivA">IVs do A<input id="cmivA" type="text" inputmode="numeric" value="31 31 31 31 31 31" style="width:13em"></label>
+        <label for="cmnatA">Natureza do A<select id="cmnatA"></select></label>
+        <label for="cmivB">IVs do B<input id="cmivB" type="text" inputmode="numeric" value="31 31 31 19 31 31" style="width:13em"></label>
+        <label for="cmnatB">Natureza do B<select id="cmnatB"></select></label>
+      </div>
+      <div id="cmres"></div>
+    </details>
   </section>
 
   <section id="v-tm" aria-labelledby="n-tm" hidden>
@@ -248,16 +263,47 @@ nav{gap:2px}nav a{padding:10px 7px;font-size:15px}
       <label for="xfbonus">Bônus de XP (%)<input id="xfbonus" type="number" min="0" max="500" step="0.1" inputmode="decimal" placeholder="0" style="width:7em"></label>
       <label for="xftreinador">Nível do treinador<input id="xftreinador" type="number" min="1" max="1000" inputmode="numeric" placeholder="igual" style="width:7em"></label>
       <label for="xfreg">Região<select id="xfreg"><option value="">Todas as regiões</option></select></label>
-      <label class="chk" for="xfshiny"><input id="xfshiny" type="checkbox"> Shiny (atributos ×1,5)</label>
+      <label class="chk" for="xfshiny"><input id="xfshiny" type="checkbox"> Meu Pokémon é shiny (atributos ×1,5)</label>
+      <label class="chk" for="xffaixa"><input id="xffaixa" type="checkbox"> Faixa do Sensei</label>
+      <label class="chk" for="xfboostsh"><input id="xfboostsh" type="checkbox"> Boost de shiny (2×)</label>
+      <label for="xfimpulso">Impulsos no Discord<select id="xfimpulso"><option value="0">Nenhum</option><option value="1">1 (+2,5% shiny)</option><option value="2">2 (+5% shiny)</option></select></label>
       <label class="chk" for="xfacima"><input id="xfacima" type="checkbox"> Incluir caças acima do nível dele</label>
       <div class="grupo"><span id="r-xfpri">Prioridade</span><div class="regs" id="xfpri" role="group" aria-labelledby="r-xfpri">
-        <button data-v="xp">XP</button><button data-v="meio">Equilíbrio</button><button data-v="din">Dinheiro</button>
+        <button data-v="xp">XP</button><button data-v="meio">Equilíbrio</button><button data-v="din">Dinheiro</button><button data-v="shiny">Shiny</button>
       </div></div>
       <button type="button" id="xfconta" class="chip" hidden>Usar o meu Pokémon (Minha conta)</button>
     </div>
     <p class="note">A prioridade vale para a aba inteira: os seus Pokémon cadastrados, o ranking de caças do Pokémon escolhido e o que caçar.</p>
     <div id="xfmeus" class="meus"></div>
     <div id="xf"></div>
+    <details id="shcalc" class="carga">
+      <summary><h2 style="display:inline">Calculadora de shiny: quanto falta?</h2></summary>
+      <p class="note">Coloque quantos Pokémon você derrotou e quantos shinies viu (o Analisador da Caça mostra os dois, nos quadros "Abates" e "Shiny"). O Boost de shiny e os impulsos são os marcados lá em cima.</p>
+      <div class="ctl">
+        <label for="shabates">Pokémon derrotados<input id="shabates" type="number" min="0" inputmode="numeric" placeholder="ex.: 12000" style="width:9em"></label>
+        <label for="shvistos">Shinies vistos<input id="shvistos" type="number" min="0" inputmode="numeric" placeholder="0" style="width:6em"></label>
+        <label for="shhora">Abates por hora<input id="shhora" type="number" min="0" inputmode="numeric" placeholder="ex.: 2400" style="width:7em"></label>
+        <button type="button" id="shjogo" class="chip" hidden>Usar a sessão do Analisador</button>
+      </div>
+      <div id="shres"></div>
+    </details>
+    <details id="plano" class="carga">
+      <summary><h2 style="display:inline">Plano de upar: qual caça em cada nível</h2></summary>
+      <p class="note">Usa o Pokémon, o nível, o treinador e o bônus escolhidos lá em cima. Em cada faixa de 10 níveis, a caça que dá mais XP para o Pokémon (com o bônus de veterano, que cai conforme ele chega perto do nível do treinador) e quanto tempo leva.</p>
+      <div class="ctl"><label for="plalvo">Até o nível<input id="plalvo" type="number" min="1" max="1000" inputmode="numeric" placeholder="nível do treinador" style="width:8em"></label></div>
+      <div id="plres"></div>
+    </details>
+    <details id="porcaca" class="carga">
+      <summary><h2 style="display:inline">Melhor Pokémon para uma caça</h2></summary>
+      <p class="note">Escolha a caça: o site simula todas as espécies nela (ou só os seus Pokémon cadastrados) e mostra quem mata mais rápido. Treinador e bônus são os de cima.</p>
+      <div class="ctl">
+        <label for="pccaca">Caça<select id="pccaca"></select></label>
+        <label for="pcnivel">Nível do Pokémon<input id="pcnivel" type="number" min="1" max="1000" inputmode="numeric" placeholder="topo da caça" style="width:8em"></label>
+        <label for="pcquem">Quem<select id="pcquem"><option value="todos">Todas as espécies</option><option value="meus">Só os meus Pokémon</option></select></label>
+        <div class="grupo"><span id="r-pcord">Ordenar por</span><div class="regs" id="pcord" role="group" aria-labelledby="r-pcord"><button data-v="abates">Abates/h</button><button data-v="xp">XP/h</button><button data-v="din">₽/h</button></div></div>
+      </div>
+      <div id="pcres"></div>
+    </details>
     <details class="como"><summary>Como o ranking do seu Pokémon é calculado</summary><p class="note">Para o seu Pokémon no nível informado, simula 30 min em cada caça de Kanto, Johto e Hoenn (golpes de farm dele, atributos, recarga, esquiva, bando) e junta a XP/h e o ₽/h do loot. A nota mistura os dois conforme a prioridade: XP só a XP, Dinheiro só o ₽, Equilíbrio metade de cada (cada um comparado com a melhor caça da lista). Outland, Fronteira, Orre e Nightmare têm regra de XP própria que o site ainda não copia. O ₽/h é o loot, sem descontar poções.</p></details>
     <h2>O que caçar</h2>
     <div class="ctl">
@@ -267,6 +313,7 @@ nav{gap:2px}nav a{padding:10px 7px;font-size:15px}
     <div id="cnota-din" class="cnota"><p class="note">₽ por abate = soma de (chance de cada drop × preço de venda ao balconista), pela regra de loot do jogo em cada caça: taxa de loot, nível do selvagem, teto de ₽ por abate, corte da caça e bônus de venda da região. Cada Pokémon vale o que dá na melhor caça dele (região e nível escolhidos). P.Market = quanto o balconista paga pelo Pokémon capturado nessa caça. Com o nível do seu Pokémon preenchido, só entram os que aparecem em caças até ele; marcando "Incluir caças acima do nível dele", entram todos e os de caças acima ficam apagados. Toque num Pokémon para ver os drops e o ₽ em cada caça.</p></div>
     <div id="cnota-xp" class="cnota"><p class="note">XP por abate = a regra do jogo: XP base da espécie × nível ÷ 7 × 0,25 (Chansey e Blissey dão menos; piso por região), com o ajuste de XP de cada caça (Hoenn, Johto e algumas de Kanto), na média dos níveis da caça. Com o seu Pokémon escolhido, o número vira o XP/h estimado numa simulação de 30 min de caça (atributos, golpes, recarga, esquiva, bando); ela não conta o tempo andando entre os bandos, então tende a dar um pouco acima do Analisador. Só Kanto, Johto e Hoenn: Outland, Fronteira, Orre e Nightmare têm regra de XP própria que o site ainda não copia. Bônus (VIP, live, Exp. Share, treinador experiente) ficam de fora. Com o nível preenchido, só entram os que aparecem em caças até ele (ou todos, apagados, com "Incluir caças acima do nível dele"). Toque num Pokémon para ver a XP em cada caça.</p></div>
     <div id="cnota-meio" class="cnota"><p class="note">Equilíbrio: cada espécie vale metade pelo ₽ por abate e metade pela XP (por abate, ou XP/h com o seu Pokémon escolhido), cada um comparado com o melhor da lista; só Kanto, Johto e Hoenn. Embaixo da nota, o ₽ por abate e a XP. Com o nível preenchido, só entram os que aparecem em caças até ele. Toque num Pokémon para ver a XP e o ₽ em cada caça.</p></div>
+    <p class="note" id="xshnota" hidden>A chance de shiny é a mesma para toda espécie (1 em 2.000 por Pokémon que aparece), então o "O que caçar" não tem ranking de shiny: aqui ele mostra o equilíbrio entre XP e ₽. O ranking de shiny fica acima, no seu Pokémon e nos seus Pokémon cadastrados.</p>
     <p class="st" id="xst" role="status"></p>
     <div id="ftiers"></div><div id="xtiers"></div><div id="mtiers"></div>
   </section>
@@ -335,12 +382,12 @@ nav{gap:2px}nav a{padding:10px 7px;font-size:15px}
   </details>
 </main>
 <!-- Mude o ?v= (aqui e no worker.js abaixo) a cada atualização de dados.js ou calc.js: o GitHub Pages deixa cada arquivo 10 min no cache do navegador e, sem isso, a página nova pode rodar com o arquivo antigo. -->
-<script src="dados.js?v=15"></script>
-<script src="patches.js?v=15"></script>
-<script src="aplicar-patches.js?v=15"></script>
-<script src="calc.js?v=15"></script>
-<script src="xpcalc.js?v=15"></script>
-<script src="captura.js?v=15"></script>
+<script src="dados.js?v=17"></script>
+<script src="patches.js?v=17"></script>
+<script src="aplicar-patches.js?v=17"></script>
+<script src="calc.js?v=17"></script>
+<script src="xpcalc.js?v=17"></script>
+<script src="captura.js?v=17"></script>
 <script src="sprites.js"></script>
 <script src="treinadores.js"></script>
 <script>
@@ -360,7 +407,7 @@ const NOME_MODO = { natural: 'naturais', loja: 'naturais + HMs', tm: 'naturais +
 const NOTA_MODO = {
   natural: 'Só golpes que o Pokémon aprende subindo de nível.',
   loja: 'Soma as 7 HMs de dano do 2º andar da Loja de Celadon: Cut, Rock Smash, Strength, Surf, Waterfall, Fly e Dive. Cada HM é de uso único, mas se compra com ₽ sempre que precisar. Sem os TMs, que saem de sorteio (TM Box), da Mini TM Box ou do Dojo.',
-  tm: 'Soma as 7 HMs de dano da Loja de Celadon (compradas com ₽) e todos os TMs: TM Box (sorteio, 5% cada), Mini TM Box e Dojo de Saffron. Todos de uso único: é o teto do Pokémon, não o que você já tem.',
+  tm: 'Soma as 7 HMs de dano da Loja de Celadon (compradas com ₽) e todos os TMs: TM Box (sorteio, 5% cada), Mini TM Box e Dojo de Saffron. Todos de uso único: é o teto do Pokémon, não o que você já tem. Os TMs da TM Box (Earthquake, Flamethrower, Thunderbolt, Ice Beam...) só saem de uma caixa rara, e no Mercado costumam custar muito mais que as HMs: para o dia a dia, compare antes com "+ HMs".',
 };
 const chave = () => !treg || crit === 'farm' ? crit : ({ geral: 'geral-', ginasios: 'gin-', liga: 'liga-' })[crit] + treg;
 const marcar = (id, v) => { for (const b of $(id).querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.v === v); };
@@ -377,7 +424,7 @@ const TRE = self.TREINADORES || {};
 const foto = (t, cls) => TRE[t.region + ':' + t.name] ? `<img class="${cls}" src="${TRE[t.region + ':' + t.name]}" alt="" width="80" height="80">` : '';
 const dots = id => `${ico(id)}<span class="dots" aria-hidden="true">${sp(id).types.map(t => `<i style="background:${TIPOS[t]?.[1] || '#777'}"></i>`).join('')}</span>`;
 // De onde vem um golpe que a espécie não aprende por nível.
-const FONTE = { loja: t => 'HM, ' + real(t.preco) + ' na Loja de Celadon', box: () => 'TM Box', mini: () => 'Mini TM Box', dojo: () => 'Dojo de Saffron', tm: () => 'TM' };
+const FONTE = { loja: t => 'HM, ' + real(t.preco) + ' na Loja de Celadon', box: () => 'TM Box: sorteio, raro e caro no Mercado', mini: () => 'Mini TM Box: sorteio', dojo: () => 'Dojo de Saffron', tm: () => 'TM' };
 const origem = (g, id) => {
   if (id == null || sp(id).learnset.some(([, x]) => x === g)) return '';
   const t = Object.values(D.tms || {}).find(t => t.move === g && t.dex.includes(+id));
