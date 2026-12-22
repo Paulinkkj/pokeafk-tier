@@ -59,6 +59,17 @@ const itemFalta = [...new Set(Object.values(D.drops).flat().map(d => d[0]))].fil
   checar(ok2, 'Naturezas batem com os jogos (Adamant, Timid, Modest, Jolly)');
 }
 
+// Conferido na Poképédia em 22/12/2026: tabela de tipos (Aço não resiste mais a Fantasma e Sombrio) e níveis dos times de Sinnoh.
+{
+  const ef = (a, d) => D.tipos[a]?.[d] ?? 1;
+  checar(ef('ghost', 'steel') === 1 && ef('dark', 'steel') === 1 && ef('fire', 'steel') === 2 && ef('poison', 'steel') === 0, 'Tabela de tipos com a regra do Aço de 22/12/2026');
+  const S = Object.entries(D.liga).filter(([, t]) => t.region === 'boreal'), ruim = S.filter(([, t]) => !t.party || t.party.length !== 6 || t.party.some(p => !D.especies[p.dex] || !p.lv || p.moves?.length !== 4 || p.moves.some(g => !D.golpes[g]))).map(([k]) => k);
+  checar(S.length === 13 && !ruim.length, `Sinnoh: 8 ginásios e 5 da Liga com time completo (${S.length})` + (ruim.length ? ': INCOMPLETOS ' + ruim.join(', ') : ''));
+  const faixas = { ROARK: 425, GARDENIA: 439, FANTINA: 450, MAYLENE: 459, 'CRASHER WAKE': 470, BYRON: 481, CANDICE: 488, VOLKNER: 492, AARON: 487, BERTHA: 490, FLINT: 493, LUCIAN: 496, CYNTHIA: 500 };
+  const fora = S.filter(([, t]) => faixas[t.name] !== Math.max(...(t.party || []).map(p => p.lv))).map(([, t]) => t.name);
+  (fora.length ? avisos : ok).push('Nível máximo de cada líder de Sinnoh' + (fora.length ? ' mudou: ' + fora.join(', ') : ' igual ao do guia oficial'));
+}
+
 // regras de loot completas (o site copia a conta de loot do jogo; sem uma delas o ₽ por abate sai errado)
 {
   const Lt = D.regras.loot || {}, falta = [];
@@ -123,14 +134,14 @@ for (const t of TES) {
   const orfaos = [...Object.keys(D.regras.ajustesCaca || {}), ...Object.keys(D.regras.ajustesHoenn || {})].filter(id => !ids.has(id));
   checar(!orfaos.length, `Ajustes por caça apontam para caças que existem (${n(D.regras.ajustesCaca)} fixos, ${n(D.regras.ajustesHoenn)} de Hoenn)` + (orfaos.length ? ': SEM CAÇA ' + orfaos.join(', ') : ''));
   const longe = [];
-  for (const [id, h] of Object.entries(D.regras.ajustesHoenn || {})) {
+  for (const [id, h] of Object.entries({ ...D.regras.ajustesHoenn, ...D.regras.ajustesSinnoh })) {
     const c = D.cacas.find(x => x.id === id); if (!c) continue;
     const aj = X.ajustes(c), m = aj.xp[h.dex];
     let soma = 0, peso = 0;
     for (const [dex, w] of c.slots) { let s2 = 0; for (let v = c.levels[0]; v <= c.levels[1]; v++) { const t = X.xpAbate(dex, v, c.region); s2 += X.xpTreinadorAbate(dex === h.dex && t > 0 ? Math.max(1, Math.round(t * m)) : t); } soma += w * s2 / (c.levels[1] - c.levels[0] + 1); peso += w; }
     const media = soma / peso; if (Math.abs(media - h.ko) / h.ko > 0.02) longe.push(`${id} (${Math.round(media)} × alvo ${h.ko})`);
   }
-  checar(!longe.length, 'Regra de XP de Hoenn chega ao alvo do jogo em todas as caças' + (longe.length ? ': LONGE ' + longe.slice(0, 5).join(', ') : ''));
+  checar(!longe.length, 'Regra de XP de Hoenn e Sinnoh chega ao alvo do jogo em todas as caças' + (longe.length ? ': LONGE ' + longe.slice(0, 5).join(', ') : ''));
 }
 
 // 5) o que mudou
@@ -146,7 +157,7 @@ if (A) {
   if (A.liga) dif('Treinadores de liga', A.liga, D.liga);
   if (A.regras && !eq(A.regras, D.regras)) mudancas.push('Regras mudaram (' + Object.keys(D.regras).filter(k => !eq(A.regras[k], D.regras[k])).join(', ') + ')');
   // Todo o resto dos dados também conta: nada pode mudar sem aparecer aqui.
-  for (const k of Object.keys(D)) if (!['geradoEm', 'fonte', 'especies', 'golpes', 'drops', 'cacas', 'liga', 'regras'].includes(k) && !eq(A[k], D[k])) mudancas.push(`${k}: mudou`);
+  for (const k of Object.keys(D)) if (!['geradoEm', 'fonte', 'icones', 'retratos', 'especies', 'golpes', 'drops', 'cacas', 'liga', 'regras'].includes(k) && !eq(A[k], D[k])) mudancas.push(`${k}: mudou`);
 }
 
 const rel = { em: new Date().toISOString(), aprovado: !falhas.length, falhas, avisos, ok, mudancas };
