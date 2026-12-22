@@ -1,0 +1,130 @@
+{
+ "id": "2026-12-22-1",
+ "data": "2026-12-22",
+ "titulo": "Sinnoh chegando: 93 Pokémon, Cynthia e mudança no tipo Aço",
+ "fonte": "Discord oficial do pokeAFK, 22/12 (anúncio da atualização para Sinnoh)",
+ "resumo": "A atualização para Sinnoh está sendo liberada: 93 Pokémon novos, 8 ginásios e a Liga com a Campeã Cynthia, 36 missões, 22 evoluções novas para Pokémon antigos, mais de 85 golpes e 40 TMs. Para chegar lá: treinador Nv. 340, os 7 Símbolos da Fronteira, a missão 169 e os 4 ginásios da Outland. Também muda o tipo Aço: golpes Fantasma e Sombrio passam a causar dano normal nele.",
+ "nota": "O jogo voltou na tarde de 22/12, ainda lento por causa do recálculo das caças offline. O ADM avisa que entraram muitos golpes novos e que podem vir ajustes de equilíbrio nos próximos dias: vale esperar antes de investir pesado nos Pokémon e golpes novos de Sinnoh. A tabela de tipos e os dados novos entram no site quando a Poképédia do jogo trouxer os números.",
+ "dados": [],
+ "itens": [
+  {
+   "cat": "novo",
+   "titulo": "Como chegar a Sinnoh",
+   "texto": "Fale com o Noland, dono do Articuno, na porta da Fábrica de Batalha, e faça a missão 175, O recado de Arceus. Depois, siga as missões 180, 181, 182 e 183. No fim da 183, Sinnoh abre.",
+   "mudancas": [
+    {
+     "o": "Nível do treinador",
+     "depois": "Nv. 340"
+    },
+    {
+     "o": "Fronteira",
+     "depois": "os 7 Símbolos da Batalha da Fronteira"
+    },
+    {
+     "o": "Missão pedida",
+     "depois": "169, Gelo no cais"
+    },
+    {
+     "o": "Outland",
+     "depois": "os 4 ginásios (a Liga não é pedida)"
+    }
+   ],
+   "regioes": [
+    "sinnoh"
+   ]
+  },
+  {
+   "cat": "novo",
+   "titulo": "Região de Sinnoh",
+   "texto": "93 Pokémon novos, 8 ginásios e a Liga de Sinnoh com a Campeã Cynthia, e 36 missões com a história da região.",
+   "regioes": [
+    "sinnoh"
+   ]
+  },
+  {
+   "cat": "novo",
+   "titulo": "22 evoluções novas para Pokémon antigos",
+   "tierList": true,
+   "texto": "22 evoluções novas para Pokémon antigos, como Rhydon, Electabuzz, Magmar e Eevee.",
+   "pokemon": [
+    112,
+    125,
+    126,
+    133
+   ]
+  },
+  {
+   "cat": "novo",
+   "titulo": "Mais de 85 golpes novos e a Sinnoh TM Box",
+   "tierList": true,
+   "texto": "Mais de 85 golpes novos e a Sinnoh TM Box, com 40 TMs."
+  },
+  {
+   "cat": "novo",
+   "titulo": "Reator de Sinnoh, Loja de Veilstone e Evolution Box",
+   "texto": "Reator de Sinnoh: Boost até o +20. Também chegam a Loja de Veilstone e a Evolution Box.",
+   "mudancas": [
+    {
+     "o": "Boost máximo no Reator de Sinnoh",
+     "depois": "+20"
+    }
+   ]
+  },
+  {
+   "cat": "buff",
+   "titulo": "Bosses dão XP e lutas seguidas no automático",
+   "texto": "Bosses: a vitória dá XP, e dá para fazer até 100 lutas seguidas no automático.",
+   "mudancas": [
+    {
+     "o": "XP ao vencer um Boss",
+     "antes": "não dava",
+     "depois": "dá"
+    },
+    {
+     "o": "Lutas seguidas no automático",
+     "depois": "até 100"
+    }
+   ]
+  },
+  {
+   "cat": "ajuste",
+   "titulo": "Rota automática em várias regiões (VIP)",
+   "texto": "Rota automática: escolha várias regiões de uma vez e pague uma vez só (VIP)."
+  },
+  {
+   "cat": "nerf",
+   "titulo": "Tipo Aço deixa de resistir a Fantasma e Sombrio",
+   "tierList": true,
+   "texto": "Tipo Aço: golpes Fantasma e Sombrio agora causam dano normal.",
+   "mudancas": [
+    {
+     "o": "Golpe Fantasma em Pokémon de Aço",
+     "antes": "0,5×",
+     "depois": "1×"
+    },
+    {
+     "o": "Golpe Sombrio em Pokémon de Aço",
+     "antes": "0,5×",
+     "depois": "1×"
+    }
+   ],
+   "obs": "Quem tem Aço com Psíquico (Beldum, Metang, Metagross e Jirachi) passa a levar 2× de Fantasma e Sombrio. Os outros Aço passam de 0,5× para 1×."
+  },
+  {
+   "cat": "ajuste",
+   "titulo": "Evoluir com item pede confirmação",
+   "texto": "Evoluir com item pede confirmação antes."
+  },
+  {
+   "cat": "novo",
+   "titulo": "Guia de Sinnoh na Poképédia",
+   "texto": "Guia completo de Sinnoh na Poképédia."
+  }
+ ],
+ "original": "🚨 Atualização para Sinnoh em andamento!\nComo chegar a Sinnoh\nFale com o Noland, dono do Articuno, na porta da Fábrica de Batalha, e faça a missão 175, O recado de Arceus. Para começar, você precisa de:\n\n* Treinador Nv. 340\n* Os 7 Símbolos da Batalha da Fronteira\n* A missão 169, Gelo no cais\n* Os 4 ginásios da Outland (a Liga não é pedida)\n\nDepois, siga as missões 180, 181, 182 e 183. No fim da 183, Sinnoh abre.\n\nSinnoh\n\n* 93 Pokémon novos\n* 8 ginásios e a Liga de Sinnoh, com a Campeã Cynthia\n* 36 missões com a história da região\n* 22 evoluções novas para Pokémon antigos, como Rhydon, Electabuzz, Magmar e Eevee\n* Mais de 85 golpes novos\n* Reator de Sinnoh: Boost até o +20\n* Loja de Veilstone e a Evolution Box\n* Sinnoh TM Box, com 40 TMs\n\nTambém nesta atualização\n\n* Bosses: a vitória dá XP, e dá para fazer até 100 lutas seguidas no automático\n* Rota automática: escolha várias regiões de uma vez e pague uma vez só (VIP)\n* Tipo Aço: golpes Fantasma e Sombrio agora causam dano normal\n* Evoluir com item pede confirmação antes\n* Guia completo de Sinnoh na Poképédia\n\n\n--- Segunda mensagem do ADM, 22/12 à tarde ---\nJá estamos de volta. 👍\n\nLentidão nesse inicio por conta do recalculo das caças offline.\n\n🚨 ATENÇÃO: Entraram muitos golpes novos, e ajustes de equilíbrio podem acontecer nos próximos dias. Leve isso em conta antes de investir pesado nos Pokémon e golpes novos de Sinnoh.\n\nPedimos desculpa pelo atraso!\n",
+ "impacto": {
+  "calculado": false,
+  "pendente": true,
+  "motivo": "Os números novos ainda não apareceram na Poképédia. O site confere de novo a cada 30 minutos."
+ }
+}

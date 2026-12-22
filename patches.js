@@ -4,10 +4,10 @@ self.PATCHES = [
  {
   "id": "2026-12-22-1",
   "data": "2026-12-22",
-  "titulo": "Sinnoh chegando: 93 Pokémon, Cynthia e mudança no tipo Aço",
+  "titulo": "Sinnoh: 107 Pokémon na Pokédex, 93 caças, golpes novos e mudança no tipo Aço",
   "fonte": "Discord oficial do pokeAFK, 22/12 (anúncio da atualização para Sinnoh)",
-  "resumo": "A atualização para Sinnoh está sendo liberada: 93 Pokémon novos, 8 ginásios e a Liga com a Campeã Cynthia, 36 missões, 22 evoluções novas para Pokémon antigos, mais de 85 golpes e 40 TMs. Para chegar lá: treinador Nv. 340, os 7 Símbolos da Fronteira, a missão 169 e os 4 ginásios da Outland. Também muda o tipo Aço: golpes Fantasma e Sombrio passam a causar dano normal nele.",
-  "nota": "O jogo voltou na tarde de 22/12, ainda lento por causa do recálculo das caças offline. O ADM avisa que entraram muitos golpes novos e que podem vir ajustes de equilíbrio nos próximos dias: vale esperar antes de investir pesado nos Pokémon e golpes novos de Sinnoh. A tabela de tipos e os dados novos entram no site quando a Poképédia do jogo trouxer os números.",
+  "resumo": "Sinnoh está no ar: 93 caças do Nv. 400 ao 500, 8 ginásios e a Liga com a Campeã Cynthia, 37 missões, 22 evoluções novas para Pokémon antigos, golpes e TMs novos. 321 Pokémon de Kanto, Johto e Hoenn também ganharam golpes por nível, seis golpes antigos mudaram, e golpes Fantasma e Sombrio passam a causar dano normal no tipo Aço.",
+  "nota": "Números conferidos na Poképédia em 22/12. O ADM avisa que podem vir ajustes de equilíbrio nos próximos dias: vale esperar antes de investir pesado nos Pokémon e golpes novos. A tier list também mudou porque o site passou a contar os golpes que saem sem gastar a vez (Bullet Punch, Aqua Jet, Quick Attack) e parou de tratar chance de subir atributo como certeza (Metal Claw, Meteor Mash).",
   "dados": [],
   "itens": [
    {
@@ -39,7 +39,17 @@ self.PATCHES = [
    {
     "cat": "novo",
     "titulo": "Região de Sinnoh",
-    "texto": "93 Pokémon novos, 8 ginásios e a Liga de Sinnoh com a Campeã Cynthia, e 36 missões com a história da região.",
+    "texto": "93 caças, do Nv. 400 ao 500, uma para cada Pokémon; 8 ginásios e a Liga de Sinnoh com a Campeã Cynthia; missões com a história da região. Lendários e míticos de Sinnoh não aparecem nas caças. A Semente de Arceus não corta a XP em Sinnoh, e as caças de lá não dão Boss Token. Dez caças ficam na água e pedem a roupa de Mergulhador.",
+    "mudancas": [
+     {
+      "o": "Ginásios",
+      "depois": "do Roark (Nv. 425) ao Volkner (Nv. 492)"
+     },
+     {
+      "o": "Liga",
+      "depois": "do Aaron (Nv. 484) à Cynthia (Nv. 500)"
+     }
+    ],
     "regioes": [
      "sinnoh"
     ]
@@ -48,19 +58,170 @@ self.PATCHES = [
     "cat": "novo",
     "titulo": "22 evoluções novas para Pokémon antigos",
     "tierList": true,
-    "texto": "22 evoluções novas para Pokémon antigos, como Rhydon, Electabuzz, Magmar e Eevee.",
+    "texto": "Magneton → Magnezone (Pedra do Trovão), Lickitung → Lickilicky (sabendo Rollout), Rhydon → Rhyperior (Protetor), Tangela → Tangrowth (sabendo AncientPower), Electabuzz → Electivire (Eletrizador), Magmar → Magmortar (Magmatizador), Eevee → Leafeon (Pedra da Folha) ou Glaceon (Pedra do Gelo), Togetic → Togekiss (Pedra Brilhante), Aipom → Ambipom (sabendo Double Hit), Yanma → Yanmega (sabendo AncientPower), Murkrow → Honchkrow e Misdreavus → Mismagius (Pedra do Crepúsculo), Gligar → Gliscor (Presa Afiada), Sneasel → Weavile (Garra Afiada), Piloswine → Mamoswine (sabendo AncientPower), Porygon2 → Porygon-Z (Disco Duvidoso), Kirlia macho → Gallade e Snorunt fêmea → Froslass (Pedra da Alvorada), Nosepass → Probopass (Pedra do Trovão), Roselia → Roserade (Pedra Brilhante), Dusclops → Dusknoir (Pano Ceifador).",
     "pokemon": [
+     82,
+     108,
      112,
+     114,
      125,
      126,
-     133
+     133,
+     176,
+     190,
+     193,
+     198,
+     200,
+     207,
+     215,
+     221,
+     233,
+     281,
+     299,
+     315,
+     356,
+     361
     ]
    },
    {
     "cat": "novo",
-    "titulo": "Mais de 85 golpes novos e a Sinnoh TM Box",
+    "titulo": "Golpes novos e a Sinnoh TM Box",
     "tierList": true,
-    "texto": "Mais de 85 golpes novos e a Sinnoh TM Box, com 40 TMs."
+    "texto": "Golpes novos para Pokémon de todas as regiões. A Sinnoh TM Box dá 1 entre 40 TMs, com 2,5% de chance cada. Outros 52 TMs de Sinnoh já existem no jogo, mas a Poképédia diz que hoje nenhuma loja, caça, chefe ou missão dá esses.",
+    "mudancas": [
+     {
+      "o": "Sinnoh TM Box nos chefes",
+      "depois": "a partir do Nv. 300, de 3% a 4,5% por vitória"
+     },
+     {
+      "o": "Sinnoh TM Box nas Ligas da Outland e de Sinnoh",
+      "depois": "1% por vitória"
+     }
+    ]
+   },
+   {
+    "cat": "buff",
+    "titulo": "321 Pokémon antigos ganharam golpes por nível",
+    "tierList": true,
+    "texto": "321 Pokémon de Kanto, Johto e Hoenn aprendem golpes novos subindo de nível, e nenhum perdeu golpe. Exemplos: Metagross aprende Bullet Punch (Nv. 32), Hammer Arm (45) e Zen Headbutt (62); Tyranitar, Payback (34), Stone Edge (54) e Fire, Ice e Thunder Fang (56); Dragonite, Aqua Tail (33), Dragon Rush (39) e Roost (56); Charizard, Fire Fang (28), Shadow Claw e Air Slash (37) e Flare Blitz (66). Quem já passou do nível relembra com a Escama Coração.",
+    "pokemon": [
+     376,
+     248,
+     149,
+     6
+    ]
+   },
+   {
+    "cat": "ajuste",
+    "titulo": "Whirlwind: alcance menor",
+    "texto": "Alcança 3 passos, e não 6, e empurra o alvo 5 passos.",
+    "mudancas": [
+     {
+      "o": "Alcance",
+      "antes": "6 passos",
+      "depois": "3 passos"
+     },
+     {
+      "o": "Recarga",
+      "antes": "6 s",
+      "depois": "8 s"
+     }
+    ],
+    "golpe": 18
+   },
+   {
+    "cat": "ajuste",
+    "titulo": "Endure: dura mais e recarrega antes",
+    "texto": "Acaba depois de salvar o Pokémon uma vez. Contra treinadores e chefes e no PvP, só uma vez por batalha.",
+    "mudancas": [
+     {
+      "o": "Duração",
+      "antes": "1,5 s",
+      "depois": "3 s"
+     },
+     {
+      "o": "Recarga",
+      "antes": "12 s",
+      "depois": "6 s"
+     }
+    ],
+    "golpe": 203
+   },
+   {
+    "cat": "ajuste",
+    "titulo": "Seed Bomb: área maior, recarga maior",
+    "tierList": true,
+    "texto": "Espalha sementes até 2 passos em volta do ponto mirado.",
+    "mudancas": [
+     {
+      "o": "Área",
+      "antes": "1 passo",
+      "depois": "2 passos"
+     },
+     {
+      "o": "Recarga",
+      "antes": "4 s",
+      "depois": "6 s"
+     }
+    ],
+    "golpe": 402
+   },
+   {
+    "cat": "ajuste",
+    "titulo": "Discharge: área maior, recarga maior",
+    "tierList": true,
+    "texto": "Solta 8 raios de 3 passos em volta do Pokémon.",
+    "mudancas": [
+     {
+      "o": "Área",
+      "antes": "2 passos",
+      "depois": "3 passos"
+     },
+     {
+      "o": "Recarga",
+      "antes": "5 s",
+      "depois": "6 s"
+     }
+    ],
+    "golpe": 435
+   },
+   {
+    "cat": "buff",
+    "titulo": "Leaf Storm: alcance maior",
+    "tierList": true,
+    "texto": "Alcança mais longe e vai alargando.",
+    "mudancas": [
+     {
+      "o": "Alcance",
+      "antes": "4 passos",
+      "depois": "6 passos"
+     }
+    ],
+    "golpe": 437
+   },
+   {
+    "cat": "ajuste",
+    "titulo": "Power Whip: agora acerta de longe",
+    "tierList": true,
+    "texto": "Acerta um alvo a até 3 passos, e não só de perto.",
+    "mudancas": [
+     {
+      "o": "Alcance",
+      "antes": "corpo a corpo",
+      "depois": "3 passos"
+     },
+     {
+      "o": "Recarga",
+      "antes": "4 s",
+      "depois": "5 s"
+     },
+     {
+      "o": "Preparo",
+      "antes": "0 s",
+      "depois": "0,2 s"
+     }
+    ],
+    "golpe": 438
    },
    {
     "cat": "novo",
@@ -125,10 +286,2466 @@ self.PATCHES = [
    }
   ],
   "original": "🚨 Atualização para Sinnoh em andamento!\nComo chegar a Sinnoh\nFale com o Noland, dono do Articuno, na porta da Fábrica de Batalha, e faça a missão 175, O recado de Arceus. Para começar, você precisa de:\n\n* Treinador Nv. 340\n* Os 7 Símbolos da Batalha da Fronteira\n* A missão 169, Gelo no cais\n* Os 4 ginásios da Outland (a Liga não é pedida)\n\nDepois, siga as missões 180, 181, 182 e 183. No fim da 183, Sinnoh abre.\n\nSinnoh\n\n* 93 Pokémon novos\n* 8 ginásios e a Liga de Sinnoh, com a Campeã Cynthia\n* 36 missões com a história da região\n* 22 evoluções novas para Pokémon antigos, como Rhydon, Electabuzz, Magmar e Eevee\n* Mais de 85 golpes novos\n* Reator de Sinnoh: Boost até o +20\n* Loja de Veilstone e a Evolution Box\n* Sinnoh TM Box, com 40 TMs\n\nTambém nesta atualização\n\n* Bosses: a vitória dá XP, e dá para fazer até 100 lutas seguidas no automático\n* Rota automática: escolha várias regiões de uma vez e pague uma vez só (VIP)\n* Tipo Aço: golpes Fantasma e Sombrio agora causam dano normal\n* Evoluir com item pede confirmação antes\n* Guia completo de Sinnoh na Poképédia\n\n\n--- Segunda mensagem do ADM, 22/12 à tarde ---\nJá estamos de volta. 👍\n\nLentidão nesse inicio por conta do recalculo das caças offline.\n\n🚨 ATENÇÃO: Entraram muitos golpes novos, e ajustes de equilíbrio podem acontecer nos próximos dias. Leve isso em conta antes de investir pesado nos Pokémon e golpes novos de Sinnoh.\n\nPedimos desculpa pelo atraso!\n",
+  "impactoMetodo": "Comparação dos dados da Poképédia de antes do anúncio com os de depois. Se outra mudança do jogo saiu junto, o efeito aparece somado.",
   "impacto": {
-   "calculado": false,
-   "pendente": true,
-   "motivo": "Os números novos ainda não apareceram na Poképédia. O site confere de novo a cada 30 minutos."
+   "estimado": false,
+   "modo": "natural",
+   "mudancas": [
+    {
+     "dex": 212,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "S",
+     "sobe": true
+    },
+    {
+     "dex": 123,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "A",
+     "sobe": true
+    },
+    {
+     "dex": 136,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "A",
+     "sobe": true
+    },
+    {
+     "dex": 141,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "A",
+     "sobe": true
+    },
+    {
+     "dex": 205,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "A",
+     "sobe": true
+    },
+    {
+     "dex": 232,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "A",
+     "sobe": true
+    },
+    {
+     "dex": 319,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "A",
+     "sobe": true
+    },
+    {
+     "dex": 335,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "A",
+     "sobe": true
+    },
+    {
+     "dex": 354,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "A",
+     "sobe": true
+    },
+    {
+     "dex": 359,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "A",
+     "sobe": true
+    },
+    {
+     "dex": 377,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "A",
+     "sobe": true
+    },
+    {
+     "dex": 141,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "A",
+     "sobe": true
+    },
+    {
+     "dex": 205,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "A",
+     "sobe": true
+    },
+    {
+     "dex": 262,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "A",
+     "sobe": true
+    },
+    {
+     "dex": 302,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "A",
+     "sobe": true
+    },
+    {
+     "dex": 319,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "A",
+     "sobe": true
+    },
+    {
+     "dex": 354,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "A",
+     "sobe": true
+    },
+    {
+     "dex": 20,
+     "crit": "geral",
+     "antes": "C",
+     "depois": "B",
+     "sobe": true
+    },
+    {
+     "dex": 38,
+     "crit": "geral",
+     "antes": "C",
+     "depois": "B",
+     "sobe": true
+    },
+    {
+     "dex": 110,
+     "crit": "geral",
+     "antes": "C",
+     "depois": "B",
+     "sobe": true
+    },
+    {
+     "dex": 162,
+     "crit": "geral",
+     "antes": "C",
+     "depois": "B",
+     "sobe": true
+    },
+    {
+     "dex": 168,
+     "crit": "geral",
+     "antes": "C",
+     "depois": "B",
+     "sobe": true
+    },
+    {
+     "dex": 313,
+     "crit": "geral",
+     "antes": "C",
+     "depois": "B",
+     "sobe": true
+    },
+    {
+     "dex": 24,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "B",
+     "sobe": true
+    },
+    {
+     "dex": 110,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "B",
+     "sobe": true
+    },
+    {
+     "dex": 162,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "B",
+     "sobe": true
+    },
+    {
+     "dex": 168,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "B",
+     "sobe": true
+    },
+    {
+     "dex": 200,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "B",
+     "sobe": true
+    },
+    {
+     "dex": 211,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "B",
+     "sobe": true
+    },
+    {
+     "dex": 277,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "B",
+     "sobe": true
+    },
+    {
+     "dex": 279,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "B",
+     "sobe": true
+    },
+    {
+     "dex": 88,
+     "crit": "geral",
+     "antes": "D",
+     "depois": "C",
+     "sobe": true
+    },
+    {
+     "dex": 167,
+     "crit": "geral",
+     "antes": "D",
+     "depois": "C",
+     "sobe": true
+    },
+    {
+     "dex": 276,
+     "crit": "geral",
+     "antes": "D",
+     "depois": "C",
+     "sobe": true
+    },
+    {
+     "dex": 314,
+     "crit": "geral",
+     "antes": "D",
+     "depois": "C",
+     "sobe": true
+    },
+    {
+     "dex": 37,
+     "crit": "farm",
+     "antes": "D",
+     "depois": "C",
+     "sobe": true
+    },
+    {
+     "dex": 109,
+     "crit": "farm",
+     "antes": "D",
+     "depois": "C",
+     "sobe": true
+    },
+    {
+     "dex": 140,
+     "crit": "farm",
+     "antes": "D",
+     "depois": "C",
+     "sobe": true
+    },
+    {
+     "dex": 167,
+     "crit": "farm",
+     "antes": "D",
+     "depois": "C",
+     "sobe": true
+    },
+    {
+     "dex": 193,
+     "crit": "farm",
+     "antes": "D",
+     "depois": "C",
+     "sobe": true
+    },
+    {
+     "dex": 204,
+     "crit": "farm",
+     "antes": "D",
+     "depois": "C",
+     "sobe": true
+    },
+    {
+     "dex": 261,
+     "crit": "farm",
+     "antes": "D",
+     "depois": "C",
+     "sobe": true
+    },
+    {
+     "dex": 395,
+     "crit": "geral",
+     "depois": "S",
+     "sobe": false
+    },
+    {
+     "dex": 398,
+     "crit": "geral",
+     "depois": "S",
+     "sobe": false
+    },
+    {
+     "dex": 442,
+     "crit": "geral",
+     "depois": "S",
+     "sobe": false
+    },
+    {
+     "dex": 445,
+     "crit": "geral",
+     "depois": "S",
+     "sobe": false
+    },
+    {
+     "dex": 477,
+     "crit": "geral",
+     "depois": "S",
+     "sobe": false
+    },
+    {
+     "dex": 483,
+     "crit": "geral",
+     "depois": "S",
+     "sobe": false
+    },
+    {
+     "dex": 484,
+     "crit": "geral",
+     "depois": "S",
+     "sobe": false
+    },
+    {
+     "dex": 486,
+     "crit": "geral",
+     "depois": "S",
+     "sobe": false
+    },
+    {
+     "dex": 487,
+     "crit": "geral",
+     "depois": "S",
+     "sobe": false
+    },
+    {
+     "dex": 488,
+     "crit": "geral",
+     "depois": "S",
+     "sobe": false
+    },
+    {
+     "dex": 493,
+     "crit": "geral",
+     "depois": "S",
+     "sobe": false
+    },
+    {
+     "dex": 395,
+     "crit": "farm",
+     "depois": "S",
+     "sobe": false
+    },
+    {
+     "dex": 442,
+     "crit": "farm",
+     "depois": "S",
+     "sobe": false
+    },
+    {
+     "dex": 445,
+     "crit": "farm",
+     "depois": "S",
+     "sobe": false
+    },
+    {
+     "dex": 477,
+     "crit": "farm",
+     "depois": "S",
+     "sobe": false
+    },
+    {
+     "dex": 483,
+     "crit": "farm",
+     "depois": "S",
+     "sobe": false
+    },
+    {
+     "dex": 484,
+     "crit": "farm",
+     "depois": "S",
+     "sobe": false
+    },
+    {
+     "dex": 485,
+     "crit": "farm",
+     "depois": "S",
+     "sobe": false
+    },
+    {
+     "dex": 486,
+     "crit": "farm",
+     "depois": "S",
+     "sobe": false
+    },
+    {
+     "dex": 487,
+     "crit": "farm",
+     "depois": "S",
+     "sobe": false
+    },
+    {
+     "dex": 493,
+     "crit": "farm",
+     "depois": "S",
+     "sobe": false
+    },
+    {
+     "dex": 9,
+     "crit": "geral",
+     "antes": "S",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 146,
+     "crit": "geral",
+     "antes": "S",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 217,
+     "crit": "geral",
+     "antes": "S",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 243,
+     "crit": "geral",
+     "antes": "S",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 249,
+     "crit": "geral",
+     "antes": "S",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 380,
+     "crit": "geral",
+     "antes": "S",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 381,
+     "crit": "geral",
+     "antes": "S",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 389,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 392,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 405,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 409,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 419,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 448,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 450,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 452,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 460,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 461,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 462,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 464,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 466,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 470,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 472,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 473,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 475,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 480,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 481,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 482,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 485,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 490,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 491,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 492,
+     "crit": "geral",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 217,
+     "crit": "farm",
+     "antes": "S",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 243,
+     "crit": "farm",
+     "antes": "S",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 245,
+     "crit": "farm",
+     "antes": "S",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 249,
+     "crit": "farm",
+     "antes": "S",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 385,
+     "crit": "farm",
+     "antes": "S",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 389,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 392,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 398,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 405,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 409,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 426,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 437,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 448,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 450,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 452,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 454,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 461,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 462,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 463,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 464,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 467,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 470,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 472,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 473,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 475,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 480,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 481,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 482,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 488,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 490,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 491,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 492,
+     "crit": "farm",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 3,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 36,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 68,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 76,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 82,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 103,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 112,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 125,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 127,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 154,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 169,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 171,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 181,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 196,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 208,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 229,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 297,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 306,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 348,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 350,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 368,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 372,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 375,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 378,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 391,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 397,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 400,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 408,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 411,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 423,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 424,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 426,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 428,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 429,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 430,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 432,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 435,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 437,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 444,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 446,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 454,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 455,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 463,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 465,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 467,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 468,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 469,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 471,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 474,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 476,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 478,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 479,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 489,
+     "crit": "geral",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 45,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 68,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 76,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 85,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 99,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 103,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 127,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 134,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 135,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 169,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 181,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 214,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 254,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 286,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 297,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 330,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 335,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 348,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 350,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 357,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 365,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 367,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 388,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 391,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 394,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 400,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 411,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 416,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 419,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 421,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 423,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 424,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 428,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 429,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 430,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 432,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 435,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 444,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 446,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 455,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 457,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 460,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 465,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 466,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 468,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 469,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 471,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 474,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 476,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 478,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 479,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 489,
+     "crit": "farm",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 2,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 5,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 44,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 64,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 67,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 81,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 91,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 101,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 121,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 180,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 222,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 264,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 272,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 275,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 288,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 304,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 358,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 387,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 388,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 390,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 393,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 394,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 396,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 402,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 404,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 407,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 410,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 413,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 414,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 416,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 417,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 418,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 421,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 422,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 425,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 427,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 434,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 436,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 438,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 441,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 443,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 449,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 451,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 457,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 458,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 459,
+     "crit": "geral",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 2,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 5,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 26,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 40,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 47,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 51,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 70,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 153,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 156,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 180,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 189,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 216,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 247,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 253,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 272,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 275,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 308,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 315,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 327,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 337,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 338,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 358,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 364,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 387,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 390,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 393,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 397,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 402,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 404,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 407,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 408,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 410,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 413,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 414,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 417,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 418,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 422,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 425,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 427,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 431,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 434,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 436,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 438,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 441,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 443,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 449,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 451,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 453,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 456,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 458,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 459,
+     "crit": "farm",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 25,
+     "crit": "geral",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 39,
+     "crit": "geral",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 69,
+     "crit": "geral",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 100,
+     "crit": "geral",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 118,
+     "crit": "geral",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 179,
+     "crit": "geral",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 238,
+     "crit": "geral",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 258,
+     "crit": "geral",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 281,
+     "crit": "geral",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 285,
+     "crit": "geral",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 363,
+     "crit": "geral",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 399,
+     "crit": "geral",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 401,
+     "crit": "geral",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 403,
+     "crit": "geral",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 406,
+     "crit": "geral",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 412,
+     "crit": "geral",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 415,
+     "crit": "geral",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 420,
+     "crit": "geral",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 431,
+     "crit": "geral",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 433,
+     "crit": "geral",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 439,
+     "crit": "geral",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 440,
+     "crit": "geral",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 447,
+     "crit": "geral",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 453,
+     "crit": "geral",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 456,
+     "crit": "geral",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 25,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 27,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 29,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 39,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 52,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 72,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 100,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 102,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 177,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 218,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 281,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 285,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 287,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 296,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 339,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 363,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 396,
+     "crit": "farm",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 399,
+     "crit": "farm",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 401,
+     "crit": "farm",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 403,
+     "crit": "farm",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 406,
+     "crit": "farm",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 412,
+     "crit": "farm",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 415,
+     "crit": "farm",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 420,
+     "crit": "farm",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 433,
+     "crit": "farm",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 439,
+     "crit": "farm",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 440,
+     "crit": "farm",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 447,
+     "crit": "farm",
+     "depois": "D",
+     "sobe": false
+    }
+   ],
+   "metodo": "Comparação dos dados da Poképédia de antes do anúncio com os de depois. Se outra mudança do jogo saiu junto, o efeito aparece somado."
   }
  },
  {
