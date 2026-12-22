@@ -61,9 +61,11 @@
   }
   // [estágio na linha, tamanho da linha] (o estágio conta as pré-evoluções; o tamanho é a maior linha a partir da base).
   function estagio(dex) {
+    // Regra do jogo: numa espécie até o nº 386, as evoluções novas de Sinnoh não contam no tamanho da linha.
+    const vale = n => dex > 386 || n <= 386;
     let a = dex, st = 1; const vistos = new Set();
     while (veioDe.has(a) && !vistos.has(a)) { vistos.add(a); a = veioDe.get(a); st++; }
-    const prof = (n, d) => d > 0 ? 1 + Math.max(0, ...(vaiPara.get(n) || []).map(x => prof(x, d - 1))) : 1;
+    const prof = (n, d) => d > 0 ? 1 + Math.max(0, ...(vaiPara.get(n) || []).filter(vale).map(x => prof(x, d - 1))) : 1;
     return [st, prof(a, 5)];
   }
   // Kanto: 70% a 80% do nível do selvagem (de 5 a 50); a calculadora do jogo usa o meio (75%).
