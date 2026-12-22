@@ -1,0 +1,20 @@
+Novidades e ajustes importantes
+Rota automática VIP
+Agora você caça enquanto faz a rota. Você ganha XP das duas formas ao mesmo tempo: pela rota e pela caça.
+
+Boss Token muito melhor
+
+* Cada boss derrotado agora dá XP, de acordo com o nível do boss.
+* Cada boss pode dar vários itens, não só um. Dependendo da sua sorte, dá para ganhar mais de 10 itens por boss.
+
+Ataques novos que faltaram
+Alguns Pokémon que deviam ter recebido ataques novos ficaram sem eles. Vamos corrigir isso agora.
+
+Ataques em revisão
+Muitos ataques mudaram, e alguns ficaram estranhos ou fortes demais. Estamos acompanhando o feedback de vocês e vamos ajustar nos próximos dias.
+
+XP e loot de Sinnoh
+Já achamos algumas caças de Sinnoh com XP e loot errados para a posição delas, e vamos ajustar.
+
+Sem desligar o jogo
+Tudo isso entra sem fechar o jogo. Cada canal pode cair por 2 a 3 minutos durante a troca, mas não vai ter manutenção com o jogo desligado.
