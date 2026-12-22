@@ -1,6 +1,6 @@
 {
  "_leia_me": "Cada regra do jogo que a calculadora conhece. usado = entra no cálculo; fora = revisado e fica de fora (com o motivo); aviso = entra com ressalva. Regra nova que não está aqui reprova a auditoria até alguém revisar.",
- "revisado_em": "2026-12-10",
+ "revisado_em": "2026-12-22",
  "config": {
   "tournament": [
    "fora",
@@ -337,6 +337,210 @@
   "fish": [
    "fora",
    "pesca"
+  ],
+  "betaVip": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "tournamentDuo": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "tournamentRandom": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "tournamentDraft": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "tournamentRoulette": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "betaPlayerTeleport": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "squad": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "wildsPerHunt": [
+   "fora",
+   "selvagens por caça no servidor; a simulação usa a faixa e é calibrada com sessões reais"
+  ],
+  "followDist": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "earlyHealCooldown": [
+   "fora",
+   "cura de iniciante"
+  ],
+  "npcVisualShinyStats": [
+   "fora",
+   "shiny de treinador: status × 1,1 (guardado em regras.shinyNpc)"
+  ],
+  "evoDrops": [
+   "fora",
+   "itens de evolução que caem em Sinnoh, 1 em 100.000: não entram no ₽ (não se vendem)"
+  ],
+  "launch": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "experience": [
+   "fora",
+   "pontos da curva extra de XP, já lida em xpExtraNivel"
+  ],
+  "expPast100": [
+   "fora",
+   "mesma taxa de xpAlem100Taxa"
+  ],
+  "pvpLevel": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "pvpQuickEnabled": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "questKillPushMs": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "questItemSafetyMs": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "questItemGapMs": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "raid": [
+   "fora",
+   "raid"
+  ],
+  "aoiCell": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "onlineEveryMs": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "dayCountChineseRamp": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "gate": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "rankEveryMs": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "accountCreates": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "queue": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "vpnCheck": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "travelLimit": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "battleLimit": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "copiesLimit": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "marketLimit": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "itemLimit": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "itemViewLimit": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "analyzerLimit": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "guildLevelLimit": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "martUndoJoinMs": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "martUndoMax": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "nameChecksPerMin": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "instanceTilesPerPlayer": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "instanceMinCap": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "arenaStepsEveryMs": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "teleportCost": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "orre": [
+   "fora",
+   "faixas de nível de Orre"
+  ],
+  "nightmare": [
+   "fora",
+   "faixas de nível do Nightmare"
+  ],
+  "finalArenas": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "wildLevels": [
+   "fora",
+   "níveis de encontro de uma rota"
+  ],
+  "huntMinTiles": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "huntRooms": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
+  ],
+  "huntIndoorArenas": [
+   "fora",
+   "servidor, torneio, limite ou tela: não muda XP, dano nem loot"
   ]
  },
  "combat": {
@@ -391,6 +595,78 @@
   "rechargeMs": [
    "usado",
    "Hyper Beam e afins"
+  ],
+  "areaCdMult": [
+   "fora",
+   "não aparece na conta de recarga do cliente: a recarga de cada golpe já vem pronta na tabela"
+  ],
+  "huntPoisonTicks": [
+   "fora",
+   "veneno na caça: não simulado"
+  ],
+  "leash": [
+   "fora",
+   "movimento, ritmo do servidor ou troca de alvo: não simulado"
+  ],
+  "assist": [
+   "fora",
+   "movimento, ritmo do servidor ou troca de alvo: não simulado"
+  ],
+  "sight": [
+   "fora",
+   "movimento, ritmo do servidor ou troca de alvo: não simulado"
+  ],
+  "resetMs": [
+   "fora",
+   "movimento, ritmo do servidor ou troca de alvo: não simulado"
+  ],
+  "backMs": [
+   "fora",
+   "movimento, ritmo do servidor ou troca de alvo: não simulado"
+  ],
+  "giveUpMs": [
+   "fora",
+   "movimento, ritmo do servidor ou troca de alvo: não simulado"
+  ],
+  "shunMs": [
+   "fora",
+   "movimento, ritmo do servidor ou troca de alvo: não simulado"
+  ],
+  "homeRegen": [
+   "fora",
+   "movimento, ritmo do servidor ou troca de alvo: não simulado"
+  ],
+  "offlineEveryMs": [
+   "fora",
+   "movimento, ritmo do servidor ou troca de alvo: não simulado"
+  ],
+  "idleAiMs": [
+   "fora",
+   "movimento, ritmo do servidor ou troca de alvo: não simulado"
+  ],
+  "packDamage": [
+   "fora",
+   "dano de cada selvagem do bando ÷ tamanho do bando; entra só na estimativa de risco"
+  ],
+  "spawnAway": [
+   "fora",
+   "movimento, ritmo do servidor ou troca de alvo: não simulado"
+  ],
+  "spreadSpawn": [
+   "fora",
+   "aparição espalhada na caça do Heracross; coberta pela calibração"
+  ],
+  "dodgeReactMs": [
+   "fora",
+   "movimento, ritmo do servidor ou troca de alvo: não simulado"
+  ],
+  "ai": [
+   "fora",
+   "escolhas do modo automático: o servidor decide; a simulação escolhe o melhor golpe"
+  ],
+  "meEveryMs": [
+   "fora",
+   "movimento, ritmo do servidor ou troca de alvo: não simulado"
   ]
  },
  "efeitos": {
@@ -769,6 +1045,10 @@
   "EFFECT_WEATHER_BALL": [
    "aviso",
    "o poder muda com o clima: usei sem clima"
+  ],
+  "EFFECT_SPECIAL_ATTACK_UP_HIT": [
+   "usado",
+   "chance de subir o próprio At. Esp. a cada acerto (Charge Beam)"
   ]
  },
  "formas": {
