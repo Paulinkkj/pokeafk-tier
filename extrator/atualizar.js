@@ -9,6 +9,7 @@ const rodar = (...a) => execFileSync('node', a, { cwd: __dirname, stdio: 'inheri
 fs.mkdirSync(cache, { recursive: true });
 rodar('ler-pokeafk.js', cache, leitura, ...process.argv.slice(2).filter(a => a === '--local'));
 rodar('gerar-dados.js', leitura, novo);
+try { rodar('icones.js', novo, atual); } catch { console.warn('Ícones novos ficaram de fora desta vez.'); }
 try {
   rodar('auditar.js', leitura, novo, atual, '--json', relatorio);
 } catch {
