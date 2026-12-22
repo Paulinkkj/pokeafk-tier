@@ -95,12 +95,13 @@
   // Acertos por uso: "2 a 5 vezes" (distribuição da 3ª geração: 3/8, 3/8, 1/8, 1/8), 2, 3, ou os do golpe (Thrash etc.).
   function acertos(g, r) {
     if (g.hits) return g.hits;
+    if (g.rajada) return g.rajada + 1; // o último tiro vale por dois
     if (g.effect === 'EFFECT_MULTI_HIT') { const x = r(); return x < 0.375 ? 2 : x < 0.75 ? 3 : x < 0.875 ? 4 : 5; }
     if (g.effect === 'EFFECT_DOUBLE_HIT' || g.effect === 'EFFECT_TWINEEDLE') return 2;
     if (g.effect === 'EFFECT_TRIPLE_KICK') return 3;
     return 1;
   }
-  const acertosMedios = g => g.hits || ({ EFFECT_MULTI_HIT: 3, EFFECT_DOUBLE_HIT: 2, EFFECT_TWINEEDLE: 2, EFFECT_TRIPLE_KICK: 3 })[g.effect] || 1;
+  const acertosMedios = g => g.hits || (g.rajada ? g.rajada + 1 : 0) || ({ EFFECT_MULTI_HIT: 3, EFFECT_DOUBLE_HIT: 2, EFFECT_TWINEEDLE: 2, EFFECT_TRIPLE_KICK: 3 })[g.effect] || 1;
   // Golpes sem poder fixo: regras do código do jogo (funções de dano fixo e de poder variável).
   // aviso = o resultado depende de algo que a calculadora não sabe; fora = o golpe não entra no cálculo.
   const ESPECIAIS = {
@@ -113,6 +114,15 @@
     HIDDEN_POWER: { aviso: 'depende dos IVs: usei o poder 60' },
     FLAIL: { poderFixo: 20, aviso: 'depende da vida: usei vida cheia (poder 20)' }, REVERSAL: { poderFixo: 20, aviso: 'depende da vida: usei vida cheia (poder 20)' },
     COUNTER: { fora: 'depende do dano que o seu Pokémon recebe' }, MIRROR_COAT: { fora: 'depende do dano que o seu Pokémon recebe' },
+    // Golpes de Sinnoh (22/12/2026): poderes do código do jogo e da página de cada golpe na Poképédia.
+    WRING_OUT: { poderVida: hp => Math.max(60, Math.floor(120 * hp)) }, CRUSH_GRIP: { poderVida: hp => Math.max(60, Math.floor(120 * hp)) },
+    TRUMP_CARD: { poder: r => [40, 50, 60, 80, 200][Math.floor(r() * 5)], medio: 86 }, FLING: { poder: r => [40, 60, 80][Math.floor(r() * 3)], medio: 60 },
+    PAYBACK: { poderFixo: 100, aviso: 'dobra se o alvo bateu no seu Pokémon nos últimos 3 s: contei dobrado' },
+    METAL_BURST: { poderFixo: 90, aviso: '1,5× mais forte se o seu Pokémon apanhou nos últimos 3 s: contei assim' },
+    ASSURANCE: { poderVida: (hp, g) => poderDe(g) * (hp < 1 ? 2 : 1) },
+    LAST_RESORT: { aviso: '1,5× mais forte com os outros golpes recarregando: usei o poder base' },
+    WAKE_UP_SLAP: { aviso: 'dobra em alvo dormindo: usei o poder base' }, PUNISHMENT: { aviso: 'mais forte se o alvo subiu atributos: usei o poder base' },
+    CLOSE_COMBAT: { aviso: 'baixa a sua Defesa e Defesa Esp. depois de usar (não considerado)' },
     BIDE: { fora: 'depende do dano que o seu Pokémon recebe' }, ENDEAVOR: { fora: 'depende da vida do seu Pokémon' },
   };
   // Efeitos que mudam a conta numa caça (revisados um a um em 10/12/2026; a lista completa está em extrator/cobertura.json).
@@ -152,7 +162,7 @@
     if (e.ohko) return eu.lv >= alvo.lv ? hpAlvo : 0;
     if (e.metade) return Math.max(1, Math.floor(hpAlvo / 2));
     if (e.fixo) return efetiv(g.type, alvo.types) === 0 ? 0 : Math.max(1, Math.round(e.fixo(eu) * escala));
-    const poder = e.poder ? (r ? e.poder(r) : e.medio) : e.poderFixo || poderDe(g);
+    const poder = e.poder ? (r ? e.poder(r) : e.medio) : e.poderVida ? e.poderVida(Math.min(1, hpAlvo / alvo.st.hp), g) : e.poderFixo || poderDe(g);
     if (poder <= 1) return 0;
     const f = g.category === 'physical', A = estagio(f ? eu.st.atk : eu.st.spa, f ? est.atk : est.spa), Df = Math.max(1, f ? alvo.st.def : alvo.st.spd);
     let d = Math.floor(Math.floor(Math.floor(2 * eu.lv / 5 + 2) * poder * A / Df) / 50) + 2;
@@ -166,15 +176,16 @@
   const TPA = R.treinadorPorAbate, xpTreinadorAbate = xp => xp > 0 ? Math.max(xp + 1, Math.round(xp * TPA.mult)) : 0;
   // Nível real do selvagem nos atributos (Hoenn: nominal convertido); o XP usa o nível nominal, como no jogo.
   const NR = R.nivelRegiao, nivelReal = (regiao, lv) => regiao !== NR.regiao ? lv : Math.round(NR.para[0] + (lv - NR.de[0]) * (NR.para[1] - NR.para[0]) / (NR.de[1] - NR.de[0]));
-  // Hoenn: o jogo ajusta o XP da espécie principal para o XP de treinador por abate ficar no alvo (ko).
+  // Hoenn e Sinnoh: o jogo ajusta o XP da espécie principal para o XP de treinador por abate ficar no alvo (ko).
+  // Hoenn ajusta de milésimo em milésimo; Sinnoh, de 0,00001 em 0,00001.
   const cacheHoenn = new Map();
   function multHoenn(c) {
     if (cacheHoenn.has(c.id)) return cacheHoenn.get(c.id);
-    const h = R.ajustesHoenn[c.id]; let res = null;
+    const sin = R.ajustesSinnoh?.[c.id], h = R.ajustesHoenn[c.id] || sin, q = sin ? 1e5 : 1e3; let res = null;
     if (h) {
       const A = s => { let d = 0, i = 0; for (const [dex, w] of c.slots) { let soma = 0; for (let v = c.levels[0]; v <= c.levels[1]; v++) { const m = xpAbate(dex, v, c.region); soma += xpTreinadorAbate(dex === h.dex && m > 0 ? Math.max(1, Math.round(m * s)) : m); } d += w * soma / (c.levels[1] - c.levels[0] + 1); i += w; } return i ? d / i : 0; };
       const r1 = A(1); let s = 1;
-      if (r1 > 0) { s = Math.floor(h.ko / r1 * 1e3) / 1e3; while (s > 0.001 && A(s) > h.ko) s = Math.round((s - 0.001) * 1e3) / 1e3; }
+      if (r1 > 0) { let k = Math.floor(h.ko / r1 * q) + (sin ? 100 : 0); while (k > 1 && A(k / q) > h.ko) k--; s = k / q; }
       res = { dex: h.dex, mult: s, bulk: h.bulk };
     }
     cacheHoenn.set(c.id, res); return res;
@@ -197,8 +208,9 @@
     const gs = todos.filter(x => x.g.category !== 'status' && situacao(x.g).tipo !== 'fora');
     // Buff em si mesmo (Swords Dance, Calm Mind…): só os que sobem atributo. Golpe de dano que BAIXA o próprio atributo
     // (Overheat, Leaf Storm, Psycho Boost: −2 At. Esp. por 10 s; Superpower: −1 Ataque) aplica o efeito depois de bater.
+    // Golpe de dano com CHANCE de subir atributo (Metal Claw 10%, Meteor Mash 20%, Charge Beam 70%) não é buff: sorteia a cada acerto.
     const sobe = e => e.kind === 'stage' && e.on === 'self' && Object.values(e.stages).every(n => n > 0);
-    const buffs = todos.filter(x => (x.g.fx || []).some(sobe));
+    const buffs = todos.filter(x => x.g.category === 'status' && (x.g.fx || []).some(sobe));
     if (!gs.length) return { abatesH: 0, xpBaseH: 0, dinheiroH: 0 };
     const est = { atk: 0, spa: 0, spe: 0 }, fim = { atk: 0, spa: 0, spe: 0 }, prontoBuff = buffs.map(() => 0);
     const atual = t => { const o = {}; for (const k in est) o[k] = fim[k] > t ? est[k] : 0; return o; };
@@ -237,9 +249,11 @@
         continue;
       }
       // escolhe o golpe pronto que mais mata agora (valor esperado; desempate: mais dano)
+      // Golpe que não gasta a vez (Bullet Punch, Aqua Jet, Quick Attack…): sai assim que recarrega, junto com os outros.
+      const livre = gs.some((x, i) => x.g.semVez && pronto[i] <= t);
       let melhor = -1, nota = -1;
       for (let i = 0; i < gs.length; i++) {
-        if (pronto[i] > t) continue;
+        if (pronto[i] > t || (livre && !gs[i].g.semVez)) continue;
         const g = gs[i].g, area = AREA[g.shape] && vivos.length > 1, ok = precisao(g) * (g.dodge ? 1 - esquiva : 1), h = acertosMedios(g), pc = chanceCritico(g);
         const alvos = area ? vivos : [vivos.reduce((m, v) => v.hp < m.hp ? v : m)];
         let mortes = 0, dmg = 0;
@@ -254,7 +268,7 @@
       if (melhor < 0) { t = Math.min(...pronto.filter(p => p > t)); continue; }
       const g = gs[melhor].g, area = AREA[g.shape] && vivos.length > 1;
       pronto[melhor] = t + Math.max(g.cd || 0, gcd);
-      let dur = Math.max(gcd, g.cast || 0);
+      let dur = g.semVez ? 0 : Math.max(gcd, g.cast || 0), acertou = false;
       if (!(confusoAte > t && r() < C.confusaoFalha)) {
         if (g.shape === 'rampage') {
           // Thrash/Outrage/Petal Dance: cada acerto vai num inimigo colado, ao acaso; no fim, o Pokémon fica confuso
@@ -271,12 +285,15 @@
           const varios = area && alvos.length >= 2, n = acertos(g, r);
           for (const v of alvos) {
             if (r() > precisao(g) || (g.dodge && r() < esquiva)) continue;
+            acertou = true;
             for (let k = 0; k < n && v.hp > 0; k++) v.hp -= dano(g, eu, v.a, e0, r() < chanceCritico(g), varios, v.hp, r);
             if (v.hp <= 0) matar(v);
           }
           vivos = vivos.filter(v => v.hp > 0);
           if (g.effect === 'EFFECT_RECHARGE') dur += C.rechargeMs / 1000;
         }
+        if (acertou) for (const e of g.fx || []) if (sobe(e) && r() * 100 < (e.chance ?? 100))
+          for (const [k, n] of Object.entries(e.stages)) if (k in est) { est[k] = Math.min(C.estagio.maxCima, (fim[k] > t ? Math.max(0, est[k]) : 0) + n); fim[k] = t + (e.ms || C.stageMs) / 1000; }
         for (const e of g.fx || []) if (e.kind === 'stage' && e.on === 'self' && !sobe(e) && r() * 100 < (e.chance ?? 100))
           for (const [k, n] of Object.entries(e.stages)) if (k in est && n < 0) { est[k] = Math.max(-C.estagio.maxBaixo, (fim[k] > t ? est[k] : 0) + n); fim[k] = t + (e.ms || C.stageMs) / 1000; }
       }
@@ -291,7 +308,7 @@
   function caca(c, op) {
     const s = simular(c, op.dex, op.lv, op.golpes, op.deslocamento || 0, 7 + c.name.length, { shiny: op.shiny, ivs: op.ivs, natureza: op.natureza, lab: op.lab });
     const fator = op.fator ?? 1, vet = veterano(op.treinador, op.lv, op.semente), bonus = 1 + (op.bonus || 0);
-    // Semente de Arceus: só 10% da EXP em Kanto, Johto, Hoenn e castelos (inteira na Outland, Fronteira, Orre e Nightmare)
+    // Semente de Arceus: só 10% da EXP em Kanto, Johto, Hoenn e castelos (inteira em Sinnoh, na Outland, na Fronteira, em Orre e no Nightmare)
     const corteSemente = op.semente && ['kanto', 'johto', 'hoenn', 'castelo'].includes(c.region) ? (R.sementeArceus.keep) : 1;
     const xpCheio = s.xpBaseH * fator * (1 + vet) * bonus * corteSemente;
     // Exp. Share: quem segura divide metade da EXP de quem lutou; quem lutou fica com o resto
@@ -337,7 +354,8 @@
     for (const [d, w] of caca.slots) {
       const e = D.especies[d], lr = nivelReal(caca.region, lv);
       const sel = { lv: lr, types: e.types, st: atributos(e.base, lr) };
-      const gs = golpesSelvagem(d, lv).map(id => D.golpes[id]);
+      // Em Sinnoh o jogo dá golpes fixos ao selvagem de várias caças.
+      const fixos = R.ajustesSinnoh?.[caca.id]?.golpes, gs = (fixos && d === R.ajustesSinnoh[caca.id].dex ? fixos : golpesSelvagem(d, lv)).map(id => D.golpes[id]);
       // golpes que atrasam a caça: os que a espécie já aprendeu até esse nível (pode ter, não é certeza que usa)
       for (const [l, id] of e.learnset) if (l <= lv && ESPECIAL[D.golpes[id]?.effect]) especiais.set(D.golpes[id].name, ESPECIAL[D.golpes[id].effect]);
       // um golpe por intervalo; cada golpe no máximo uma vez por recarga; os mais fortes primeiro
