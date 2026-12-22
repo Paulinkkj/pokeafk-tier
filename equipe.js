@@ -9,7 +9,7 @@
   const TIPOS_JOGO = Object.keys(TIPOS).filter(t => t !== 'crystal' && D.tipos[t]);
   // Golpes que o modelo da calculadora também ignora (dano que depende de algo que a página não sabe).
   const IGNORAR = new Set(['EFFECT_EXPLOSION', 'EFFECT_COUNTER', 'EFFECT_MIRROR_COAT', 'EFFECT_BIDE', 'EFFECT_ENDEAVOR', 'EFFECT_PAIN_SPLIT', 'EFFECT_PERISH_SONG', 'EFFECT_DREAM_EATER', 'EFFECT_SNORE', 'EFFECT_SPIT_UP']);
-  const NOME_FONTE = { loja: 'HM da Loja de Celadon', box: 'TM Box (sorteio)', mini: 'Mini TM Box (sorteio)', dojo: 'Dojo de Saffron', tm: 'TM' };
+  const NOME_FONTE = { loja: 'HM da Loja de Celadon', box: 'TM Box (sorteio)', sinnoh: 'Sinnoh TM Box (sorteio)', mini: 'Mini TM Box (sorteio)', dojo: 'Dojo de Saffron', tm: 'TM' };
 
   const ef = (atk, defs) => defs.reduce((m, d) => m * (D.tipos[atk]?.[d] ?? 1), 1);
   const nomeTipo = t => TIPOS[t]?.[0] || t;
@@ -22,7 +22,7 @@
     const nivel = new Map();
     for (const [l, m] of sp(id).learnset) if (D.golpes[m] && (!nivel.has(m) || l < nivel.get(m))) nivel.set(m, l);
     const tm = new Map();
-    for (const t of Object.values(D.tms || {})) if (t.dex.includes(+id) && D.golpes[t.move] && !nivel.has(t.move)) tm.set(t.move, t.fonte);
+    for (const t of Object.values(D.tms || {})) if (t.fonte !== 'sem' && t.dex.includes(+id) && D.golpes[t.move] && !nivel.has(t.move)) tm.set(t.move, t.fonte);
     const r = { nivel, tm };
     cacheGolpes.set(id, r);
     return r;
@@ -194,7 +194,7 @@
   function render() { carregar(); renderCartoes(); renderResumo(); }
 
   // ---------- Eventos ----------
-  const lista_nomes = Object.keys(D.especies).map(Number).filter(id => id <= 386).sort((a, b) => sp(a).name.localeCompare(sp(b).name));
+  const lista_nomes = Object.keys(D.especies).map(Number).filter(id => id <= 493).sort((a, b) => sp(a).name.localeCompare(sp(b).name));
   $('eq-nomes').innerHTML = lista_nomes.map(id => `<option value="${esc(sp(id).name)}">`).join('');
   const normal = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
   function acharId(txt) {
