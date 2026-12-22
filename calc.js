@@ -10,6 +10,10 @@ const Calc = (() => {
   // marcado pouco depois (moveshapes do jogo: impactDelayMs; patch de 08/11/2026) e dá para desviar, como os outros esquiváveis.
   const IGNORAR = new Set(['EFFECT_EXPLOSION', 'EFFECT_COUNTER', 'EFFECT_MIRROR_COAT', 'EFFECT_BIDE', 'EFFECT_ENDEAVOR', 'EFFECT_PAIN_SPLIT', 'EFFECT_PERISH_SONG', 'EFFECT_DREAM_EATER', 'EFFECT_SNORE', 'EFFECT_SPIT_UP']);
 
+  // Golpes de Sinnoh com poder que varia (código do jogo): valor médio num 1x1.
+  const PODER_1X1 = { WRING_OUT: 75, CRUSH_GRIP: 75, TRUMP_CARD: 86, FLING: 60, PAYBACK: 100, ASSURANCE: 100, METAL_BURST: 90 };
+  const poder1x1 = g => PODER_1X1[g.key] ?? g.power;
+
   let D = null;
 
   // Atributos no nível, com IV 15 em tudo (a média de um selvagem, que sorteia de 0 a 31) e natureza neutra.
@@ -52,11 +56,11 @@ const Calc = (() => {
     const fisico = g.category === 'physical';
     const a = fisico ? atacante.st.atk : atacante.st.spa;
     const def = fisico ? alvo.st.def : alvo.st.spd;
-    d = ((2 * L / 5 + 2) * g.power * a / def / 50 + 2);
+    d = ((2 * L / 5 + 2) * poder1x1(g) * a / def / 50 + 2);
     if (atacante.types.includes(g.type)) d *= 1.5;
     // Focus Punch falha se o usuário apanhar durante a concentração: chance de o alvo não atacar nesse tempo.
     if (g.effect === 'EFFECT_FOCUS_PUNCH') d *= Math.exp(-(g.cast || 1) / (alvo.gcd || 1));
-    return d * ef * prec * critico(g) * (MULTI[g.effect] ?? 1) * (atacante.fator ? atacante.fator(id) : 1);
+    return d * ef * prec * critico(g) * (g.rajada ? g.rajada + 1 : MULTI[g.effect] ?? 1) * (atacante.fator ? atacante.fator(id) : 1);
   }
 
   // Faixas das caças (código do jogo): faixa = 1 a 6 pelo nível recomendado; 1–3 soltam um selvagem por vez,
@@ -87,8 +91,11 @@ const Calc = (() => {
     let sobra = 1 / gcd, total = 0, acoes = 0, confuso = 0;
     const taxas = [];
     for (const i of ordem) {
-      if (sobra <= 0 || danos[i] <= 0) break;
       const g = D.golpes[golpes[i]];
+      if (danos[i] <= 0) break;
+      // Não gasta a vez (Bullet Punch, Aqua Jet, Quick Attack…): soma por cima, só limitado pela própria recarga.
+      if (g.semVez) { const tx = 1 / Math.max(g.cd || 1, gcd); total += tx * danos[i]; acoes += tx; taxas[i] = tx; continue; }
+      if (sobra <= 0) continue;
       const ocupa = g.effect === 'EFFECT_RECHARGE' ? gcd + D.regras.combate.rechargeMs / 1000 : g.shape === 'rampage' && g.span ? Math.max(gcd, g.span) : gcd;
       const custo = ocupa / gcd;
       const taxa = Math.min(1 / Math.max(g.cd || 1, gcd, ocupa), sobra / custo);
@@ -133,8 +140,8 @@ const Calc = (() => {
   }
 
   // Golpes disponíveis em cada modo: só por nível; + HMs da Loja de Celadon (compra garantida com ₽);
-  // + todos os TMs (TM Box, Mini TM Box e Dojo de Saffron, que dependem de sorteio ou missão).
-  const MODOS = { natural: [], loja: ['loja'], tm: ['loja', 'box', 'mini', 'dojo', 'tm'] };
+  // + todos os TMs que dá para conseguir (TM Box, Sinnoh TM Box, Mini TM Box e Dojo de Saffron, que dependem de sorteio ou missão).
+  const MODOS = { natural: [], loja: ['loja'], tm: ['loja', 'box', 'sinnoh', 'mini', 'dojo', 'tm'] };
   let modo = 'natural';
   function golpesDisponiveis(id) {
     const fontes = MODOS[modo];
@@ -349,7 +356,7 @@ const Calc = (() => {
     if (cacheLoot.has(dados)) return cacheLoot.get(dados);
     const L = dados.regras.loot, I = dados.itens;
     const semValor = new Set(L.semValor), foraDoTeto = new Set(L.foraDoTeto);
-    const evolucoes = new Set(Object.values(dados.especies).flatMap(e => e.evo || []).map(Number));
+    const evolucoes = new Set(Object.values(dados.especies).flatMap(e => e.evo || []).map(Number).filter(n => n <= 386)); // o jogo não conta aqui as evoluções de Sinnoh
     // Caça de referência de cada espécie (a primeira em que ela é a principal; na mesma região, a de nível mais baixo).
     const ref = new Map();
     for (const c of dados.cacas) {
@@ -509,9 +516,11 @@ const Calc = (() => {
   // o resto 70–80% do nível do selvagem (aqui o meio, 75%), de 5 até o teto.
   function nivelCapturado(dados, dex, regiao, nivelSelvagem) {
     const c = dados.captura, E = dados.especies;
-    const pre = {}; for (const id in E) for (const n of E[id].evo || []) pre[n] ??= +id;
+    // Regra do jogo: numa espécie até o nº 386, as evoluções novas de Sinnoh não contam no tamanho da linha.
+    const vale = n => +dex > 386 || n <= 386;
+    const pre = {}; for (const id in E) for (const n of (E[id].evo || []).filter(vale)) pre[n] ??= +id;
     let base = +dex, estagio = 1; while (pre[base] && estagio < 10) { base = pre[base]; estagio++; }
-    const comp = (id, n) => n > 0 ? 1 + Math.max(0, ...(E[id]?.evo || []).map(x => comp(x, n - 1))) : 1;
+    const comp = (id, n) => n > 0 ? 1 + Math.max(0, ...(E[id]?.evo || []).filter(vale).map(x => comp(x, n - 1))) : 1;
     const nv = c.caughtStageLevel[regiao]?.[comp(base, 5)]?.[estagio - 1];
     if (nv) return Math.min(c.maxLevel, nv);
     if (c.caughtRegionLevel[regiao]) return Math.min(c.maxLevel, c.caughtRegionLevel[regiao]);
@@ -520,7 +529,7 @@ const Calc = (() => {
   }
 
   // Mude VERSAO sempre que o cálculo mudar: invalida o resultado guardado no navegador.
-  return { VERSAO: 12, MODOS, analisar, farmPorCaca, tiers, lucroPorAbate, lucroNaCaca, lucroPorCaca, faixaDaCaca, vendaBalconista, nivelCapturado, efetividade: (d, t, ts) => { D = d; return efetividade(t, ts); }, _interno: { confronto, lutador, golpesNaturais, golpesDisponiveis, escolher4, usarModo: m => { modo = m; } } };
+  return { VERSAO: 13, MODOS, analisar, farmPorCaca, tiers, lucroPorAbate, lucroNaCaca, lucroPorCaca, faixaDaCaca, vendaBalconista, nivelCapturado, efetividade: (d, t, ts) => { D = d; return efetividade(t, ts); }, _interno: { confronto, lutador, golpesNaturais, golpesDisponiveis, escolher4, usarModo: m => { modo = m; } } };
 })();
 
 if (typeof module !== 'undefined') module.exports = Calc;
