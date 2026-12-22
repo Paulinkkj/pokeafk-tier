@@ -69,6 +69,8 @@ const RECONHECER = {
   cacas:        v => Array.isArray(v) && v.length > 100 && v.every(c => c?.slots && c.region && c.levels),
   treinadores:  v => obj(v) && Object.keys(v).length > 500 && Object.keys(v).every(k => k.startsWith('TRAINER_')),
   ligas:        v => obj(v) && Array.isArray(v.regions) && v.regions.some(r => Array.isArray(r.gyms)),
+  tmsSinnoh:    v => Array.isArray(v) && v.length > 40 && v.every(t => t?.item?.startsWith('tm-') && t.move && t.name) && v.some(t => t.box === true),
+  lideresSinnoh:v => Array.isArray(v) && v.length === 8 && v.every(g => g?.key && g.badge && g.ace && Array.isArray(g.coaches)),
   config:       v => obj(v) && 'koExpMult' in v && 'combat' in v,
   curvasXp:     v => obj(v) && Array.isArray(v.medium_fast) && Array.isArray(v.fast),
   regioes:      v => Array.isArray(v) && v.length >= 5 && v.every(r => r?.id && r.name && 'ready' in r && r.size),
@@ -113,6 +115,8 @@ const DESCR = {
   treinadorRampa: 'Treinador: rampa de XP entre 340 e 400.',
   precoHMs: 'Preço das HMs na loja.',
   tmBox: 'TMs que saem da TM Box.',
+  tmsSinnoh: 'TMs dos golpes de Sinnoh; box = sai da Sinnoh TM Box.',
+  lideresSinnoh: 'Líderes de Sinnoh (nome, insígnia, tipo, nível do mais forte). O time sai de constantes.sinnoh.times.',
   missoes: 'Missões: nível, requisitos e prêmios (inclui os TMs grátis do Dojo).',
   naturezas: 'As 25 naturezas, na ordem do jogo (índice n: sobe ordemNatureza[n÷5], desce ordemNatureza[n%5]).',
   laboratorio: 'Boost do Laboratório: +1 IV por etapa até baseLevel, +0,5 até maxLevel.',
@@ -163,7 +167,7 @@ if ((m = ancora(shell, /Crítico: 1 em (\d+) \(1 em (\d+) nos golpes de crítico
 if ((m = ancora(dadosJs, /"EFFECT_MULTI_HIT"&&t\.push\("Acerta de (\d) a (\d) vezes/))) constantes.multiHit = [Number(m[1]), Number(m[2])];
 if ((m = ancora(dadosJs, /conf:\{ms:[\w$.]+,selfHitChance:([\d.]+)\}/))) constantes.confusaoFalha = Number(m[1]);
 // Classe de IV: força extra pelo IV total (o jogo: total>=186 → ×1,05; >=163 → 1 + 0,025×(total−163)/22)
-if ((m = ancora(dadosJs, /return a>=(\d+)\?([\d.]+):a>=(\d+)\?1\+([\d.]+)\*\(a-\d+\)\/(\d+):1\}function [\w$]+\(e,a,o,t,r=!1/))) constantes.classeIv = { perfeito: Number(m[1]), multPerfeito: Number(m[2]), de: Number(m[3]), ganho: Number(m[4]), passo: Number(m[5]) };
+if ((m = ancora(dadosJs, /return a>=(\d+)\?([\d.]+):a>=(\d+)\?1\+([\d.]+)\*\(a-\d+\)\/(\d+):1\}function [\w$]+\([\w$]+,[\w$]+,[\w$]+,[\w$]+,[\w$]+=!1/))) constantes.classeIv = { perfeito: Number(m[1]), multPerfeito: Number(m[2]), de: Number(m[3]), ganho: Number(m[4]), passo: Number(m[5]) };
 // Ordem dos atributos das naturezas: a lista declarada logo depois das 25 naturezas (há outras listas com os mesmos nomes)
 if ((m = ancora(dadosJs, /"Quirky"\],[\w$]+=(\["\w+","\w+","\w+","\w+","\w+"\]);function/))) constantes.ordemNatureza = JSON.parse(m[1]);
 // Natureza: ×1,1 no atributo que sobe e ×0,9 no que desce
@@ -221,6 +225,48 @@ for (const src of Object.values(fontes)) {
     if (primeiro) constantes.itensForaDoTeto = [primeiro[1], ...JSON.parse('[' + mm[3] + ']')];
     break;
   }
+}
+// ---------- Sinnoh ("boreal" no código) ----------
+// Tabela de tipos: o jogo guarda a tabela antiga e muda por cima, em código:
+//   lista=["ghost","dark"];for(const e of lista)tabela[e].steel=1;let ligado=!0
+// Só vale se o interruptor começa ligado.
+for (const src of Object.values(fontes)) {
+  const mm = src.match(/([\w$]+)=(\["[a-z]+"(?:,"[a-z]+")*\]);for\(const ([\w$]+) of \1\)[\w$]+\[\3\]\.([a-z]+)=([\d.]+);let [\w$]+=(!0|!1)/);
+  if (mm) { constantes.tiposAjuste = mm[6] === '!0' ? JSON.parse(mm[2]).map(t => [t, mm[4], Number(mm[5])]) : []; break; }
+}
+// Golpes, times dos ginásios e da Liga: tabelas montadas por funções pequenas; aqui só se leem os números.
+for (const src of Object.values(fontes)) {
+  const fimGolpes = src.indexOf('shared/sinnohGolpes.ts'), iniLiga = src.indexOf('[{trainer:"TRAINER_BOREAL_LIGA_');
+  if (fimGolpes < 0 || iniLiga < 0) continue;
+  const bloco = src.slice(src.lastIndexOf('({m:', fimGolpes), fimGolpes), golpesDe = {};
+  for (const x of bloco.matchAll(/[{,](?:(\d+)|"(\w+:\d+)"):[\w$]+\(\[(\d+(?:,\d+)*)\],"/g)) golpesDe[x[1] || x[2]] = x[3].split(',').map(Number);
+  const mv = (quem, dex) => golpesDe[quem + ':' + dex] || golpesDe[dex];
+  const marca = nome => { const r = src.match(new RegExp('[{,]' + nome + ':\\{(?:lab:\\d+,)?star:"(\\d+)",shiny:"(\\d+)"\\}')); return r ? r[2] : ''; };
+  const sinnoh = { ginasios: {}, liga: [] };
+  // Time do ginásio: níveis dados um a um, ou o do mais forte descendo de 2 em 2 (o - 2 × (n - 1 - r)).
+  const passo = src.match(/lv:Array\.isArray\(([\w$]+)\)\?\1\[([\w$]+)\]:\1-(\d+)\*\(([\w$]+)\.length-1-\2\)/);
+  if (passo) for (const x of src.matchAll(/[{,]([A-Z][a-z]+):[\w$]+\("\1",\[([\d,]+)\],(?:(\d+)|\[([\d,]+)\])\)/g)) {
+    const dex = x[2].split(',').map(Number), lv = x[4] ? x[4].split(',').map(Number) : dex.map((_, i) => +x[3] - passo[3] * (dex.length - 1 - i)), sh = marca(x[1]);
+    sinnoh.ginasios[x[1]] = dex.map((d, i) => ({ dex: d, lv: lv[i], moves: mv(x[1], d), shiny: sh[i] === '1' }));
+  }
+  for (const x of src.slice(iniLiga, iniLiga + 4000).matchAll(/trainer:"(TRAINER_BOREAL_LIGA_\w+)",name:"([^"]+)",[^[]*?team:[\w$]+\("\2",(\[\[[\d,\[\]]+\]\])\)/g)) {
+    const sh = marca(x[2]);
+    sinnoh.liga.push({ trainer: x[1], name: x[2], party: JSON.parse(x[3]).map(([d, lv], i) => ({ dex: d, lv, moves: mv(x[2], d), shiny: sh[i] === '1' })) });
+  }
+  constantes.sinnoh = sinnoh;
+}
+// Caças de Sinnoh: XP de treinador por abate no alvo teto × 1e6 ÷ abatesH, com o teto pela faixa de nível
+// (e um teto próprio depois da 8ª insígnia); vida/Defesas (bulk) e golpes do selvagem por caça.
+for (const src of Object.values(fontes)) {
+  const mm = src.match(/([\w$]+)=(\[\[0,[\d.]+\](?:,\[\d+,[\d.]+\])+\]),([\w$]+)=([\d.]+),([\w$]+)=(\d+),([\w$]+)=[\w$]+\.hunts\.filter\([\w$]+=>[\w$]+\.region==="boreal"\);function [\w$]+\(([\w$]+),([\w$]+)=0\)\{if\(\9>=(\d+)\)return \3;/);
+  if (!mm) continue;
+  const bulk = src.slice(mm.index, mm.index + 3000).match(/=(\{"boreal-[\w-]+":[\d.]+(?:,"boreal-[\w-]+":[\d.]+)*\})/);
+  const conta = src.slice(mm.index, mm.index + 4000).includes('.teto*1e6/' + mm[5]);
+  if (bulk && conta) constantes.cacasSinnoh = { faixas: JSON.parse(mm[2]), tetoFinal: Number(mm[4]), insigniaFinal: Number(mm[10]), abatesH: Number(mm[6]), bulk: JSON.parse(bulk[1].replace(/:\./g, ':0.')) };
+}
+for (const src of Object.values(fontes)) {
+  const mm = src.match(/=(\{"boreal-[\w-]+":\[\d+(?:,\d+)*\](?:,"boreal-[\w-]+":\[\d+(?:,\d+)*\])+\})/);
+  if (mm) { constantes.golpesCacasSinnoh = JSON.parse(mm[1]); break; }
 }
 // Campos de dados que a leitura não conseguiu montar, em qualquer nível da configuração (a auditoria reprova os usados).
 function camposFaltando(v, caminho, out) {
