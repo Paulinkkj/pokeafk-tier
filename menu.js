@@ -14,6 +14,7 @@
     conta: '<rect x="4" y="3" width="16" height="18" rx="1.5"/><circle cx="12" cy="10" r="3"/><path d="M7.5 18c.9-2.5 2.6-3.7 4.5-3.7s3.6 1.2 4.5 3.7"/>',
     patch: '<path d="M8 3h9.5A1.5 1.5 0 0 1 19 4.5V18a3 3 0 0 1-3 3H7"/><path d="M8 3a2.5 2.5 0 0 0-2.5 2.5V7h5V5.5A2.5 2.5 0 0 0 8 3z"/><path d="M7 21a2.5 2.5 0 0 1-2.5-2.5V17h9.5v1.5A2.5 2.5 0 0 0 16 21"/><path d="M11 8h5M11 11.5h5M11 15h3"/>',
     equipe: '<circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><circle cx="12" cy="16.5" r="3"/><path d="M9.6 9.6l1.3 4.4M14.4 9.6l-1.3 4.4M10 8h4"/>',
+    naturezas: '<path d="M20 4C10 4 5 9 5 15c0 2 .8 3.6 2 4.6C8.6 20.6 10 21 11.5 21 17 21 20 14 20 4z"/><path d="M4 21c2-5 6-9 11-12"/>',
     mais: '<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>',
   };
   const ITENS = [
@@ -23,6 +24,7 @@
     { k: 'dex', rot: 'Pokédex', h: '#dex' },
     { k: 'tm', rot: 'TMs', h: '#tm' },
     { k: 'equipe', rot: 'Monte sua equipe', h: '#equipe' },
+    { k: 'naturezas', rot: 'Natures', h: '#naturezas' },
     { k: 'xpfarm', rot: 'Caças', h: '#cacas' },
     { k: 'captura', rot: 'Captura', h: '#captura' },
     { k: 'conta', rot: 'Minha conta', h: '#conta' },
