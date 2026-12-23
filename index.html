@@ -225,7 +225,7 @@ nav{gap:2px}nav a{padding:10px 7px;font-size:15px}
   </div>
   <nav id="menu" aria-label="Seções"></nav>
 </header>
-<script src="menu.js?v=20"></script>
+<script src="menu.js?v=21"></script>
 <main>
   <div class="ctl golpes" id="golpes"><div class="grupo"><span id="r-modo">Golpes</span><div class="regs" id="modo" role="group" aria-labelledby="r-modo">
     <button data-v="natural">Naturais</button><button data-v="loja">+ HMs</button><button data-v="tm">+ HMs e TMs</button>
@@ -488,14 +488,14 @@ nav{gap:2px}nav a{padding:10px 7px;font-size:15px}
   </details>
 </main>
 <!-- Mude o ?v= (aqui e no worker.js abaixo) a cada atualização de dados.js ou calc.js: o GitHub Pages deixa cada arquivo 10 min no cache do navegador e, sem isso, a página nova pode rodar com o arquivo antigo. -->
-<script src="dados.js?v=20"></script>
-<script src="patches.js?v=20"></script>
-<script src="aplicar-patches.js?v=20"></script>
-<script src="calc.js?v=20"></script>
-<script src="xpcalc.js?v=20"></script>
-<script src="captura.js?v=20"></script>
-<script src="sprites.js?v=20"></script>
-<script src="treinadores.js?v=20"></script>
+<script src="dados.js?v=21"></script>
+<script src="patches.js?v=21"></script>
+<script src="aplicar-patches.js?v=21"></script>
+<script src="calc.js?v=21"></script>
+<script src="xpcalc.js?v=21"></script>
+<script src="captura.js?v=21"></script>
+<script src="sprites.js?v=21"></script>
+<script src="treinadores.js?v=21"></script>
 <script>
 {
 const D = self.DADOS;
@@ -1703,7 +1703,7 @@ function calcular(m) {
   // Aberto como arquivo local, o navegador pode bloquear o worker; aí calcula aqui mesmo.
   try {
     if (!worker) {
-      worker = new Worker('worker.js?v=20');
+      worker = new Worker('worker.js?v=21');
       worker.onmessage = e => { if (e.data.res) recebido(e.data.modo, e.data.res); else if (e.data.modo === modo) mostrarProgresso(e.data.progresso); };
       worker.onerror = e => { e.preventDefault(); worker = { postMessage: d => calcularAqui(d.modo) }; for (const p of pedidos) calcularAqui(p); };
     }
@@ -1729,8 +1729,8 @@ const m0 = ler('pkafk-modo'); carregar(Calc.MODOS[m0] ? m0 : 'natural');
 self.SITE = { D, $, esc, sp, dex, TIPOS, tyTag, SPR, ler, guardar, meus: () => meus };
 }
 </script>
-<script src="equipe.js?v=20"></script>
-<script src="naturezas.js?v=20"></script>
+<script src="equipe.js?v=21"></script>
+<script src="naturezas.js?v=21"></script>
 <script>if (!document.getElementById('v-equipe').hidden) self.EQUIPE?.render();
 if (!document.getElementById('v-naturezas').hidden) self.NATUREZAS?.render();</script>
 </body>
