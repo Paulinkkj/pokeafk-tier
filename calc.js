@@ -348,7 +348,7 @@ const Calc = (() => {
   //     Outland têm taxa própria);
   //  2. a tabela escala com o nível do selvagem em relação à caça de referência da espécie (economia por nível);
   //  3. pedras só caem em Kanto de evoluções e de Pokémon fortes avulsos;
-  //  4. teto de ₽ por abate da espécie e da caça (Johto, Hoenn, Outland, Fronteira) e corte por caça (huntCut);
+  //  4. teto de ₽ por abate da espécie e da caça (Johto, Hoenn, Sinnoh, Outland, Fronteira) e corte por caça (huntCut);
   //  5. bônus de venda por região (+25% em Hoenn, Fronteira e Outland) na CHANCE dos itens de venda, até 100%.
   // O resultado é a chance de cada item num abate; ₽ por abate = soma de chance × preço de venda ao balconista.
   const cacheLoot = new WeakMap();
@@ -364,7 +364,7 @@ const Calc = (() => {
       const r = ref.get(c.main);
       if (!r || (r.region === c.region && c.levels[0] < r.levels[0])) ref.set(c.main, c);
     }
-    const P = { L, I, semValor, foraDoTeto, evolucoes, ref, porId: new Map(dados.cacas.map(c => [c.id, c])), cacheTeto: new Map() };
+    const P = { L, I, semValor, foraDoTeto, evolucoes, ref, porId: new Map(dados.cacas.map(c => [c.id, c])), cacheTeto: new Map(), ouroSinnoh: dados.regras.ajustesSinnoh };
     cacheLoot.set(dados, P);
     return P;
   }
@@ -378,6 +378,8 @@ const Calc = (() => {
     const tetoPorNivel = n => { const t = L.outland.teto; return Math.round(t.base + t.perLevel * Math.max(0, n - t.from)); };
     function teto(tabela, c) {
       if (c?.region === 'frontier' && c.id) return tetoFronteira(c);
+      // Sinnoh (23/12/2026): o jogo limita o ₽ por abate pela faixa da caça.
+      if (c?.region === 'boreal' && P.ouroSinnoh?.[c.id]?.ouro) return P.ouroSinnoh[c.id].ouro;
       const o = regiaoBase(c?.region), t = faixaOutland(c), chave = `${o}:${t}`;
       if (t && Object.hasOwn(tabela, chave)) return tetoPorNivel(c.levels[0]);
       const n = t && Object.hasOwn(tabela, chave) ? chave : o;
@@ -529,7 +531,7 @@ const Calc = (() => {
   }
 
   // Mude VERSAO sempre que o cálculo mudar: invalida o resultado guardado no navegador.
-  return { VERSAO: 13, MODOS, analisar, farmPorCaca, tiers, lucroPorAbate, lucroNaCaca, lucroPorCaca, faixaDaCaca, vendaBalconista, nivelCapturado, efetividade: (d, t, ts) => { D = d; return efetividade(t, ts); }, _interno: { confronto, lutador, golpesNaturais, golpesDisponiveis, escolher4, usarModo: m => { modo = m; } } };
+  return { VERSAO: 14, MODOS, analisar, farmPorCaca, tiers, lucroPorAbate, lucroNaCaca, lucroPorCaca, faixaDaCaca, vendaBalconista, nivelCapturado, efetividade: (d, t, ts) => { D = d; return efetividade(t, ts); }, _interno: { confronto, lutador, golpesNaturais, golpesDisponiveis, escolher4, usarModo: m => { modo = m; } } };
 })();
 
 if (typeof module !== 'undefined') module.exports = Calc;
