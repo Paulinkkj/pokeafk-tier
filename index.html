@@ -205,6 +205,15 @@ nav{gap:2px}nav a{padding:10px 7px;font-size:15px}
 .eq-tab .xm{background:#2f6b3a;color:#fff}.eq-tab .xq{background:#245a2e;color:#fff}.eq-tab .x0{background:#3d3d47;color:#fff}
 .eq-legenda{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--mut);margin:6px 0}
 .eq-legenda i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.nt-cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));padding:0;margin:12px 0;list-style:none}
+.nt-card{position:relative;border:1.5px solid var(--line);border-radius:12px;padding:14px;background:var(--panel)}
+.nt-card.nt-top{border-color:var(--ouro,#c9a24b);border-width:2.5px}
+.nt-card h3{margin:0;font-size:26px}.nt-pos{position:absolute;top:12px;right:14px;font:700 20px var(--fb);color:var(--mut)}.nt-top .nt-pos{color:var(--ouro,#c9a24b)}
+.nt-ef{margin:4px 0}.nt-ef span{display:inline-block;margin-right:10px;font-weight:600}.nt-sobe{color:light-dark(#1f6b2c,#7fd08c)}.nt-desce{color:light-dark(#a3261d,#f0877f)}
+.nt-num{margin:4px 0 10px;font-size:17px}
+.nt-golpes{list-style:none;padding:0;margin:0;display:grid;gap:6px}.nt-golpes li{display:grid;grid-template-columns:auto 1fr;gap:0 8px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}.nt-golpes small{grid-column:1/-1;color:var(--mut)}
+.nt-ver{padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);font-size:17px}
+.nt-trilho{height:12px;max-width:420px;border-radius:6px;background:var(--line);overflow:hidden}.nt-trilho i{display:block;height:100%;width:0;background:var(--ouro,#c9a24b);transition:width .2s}
 </style>
 <link rel="stylesheet" href="tema.css?v=17">
 </head>
@@ -216,7 +225,7 @@ nav{gap:2px}nav a{padding:10px 7px;font-size:15px}
   </div>
   <nav id="menu" aria-label="Seções"></nav>
 </header>
-<script src="menu.js?v=19"></script>
+<script src="menu.js?v=20"></script>
 <main>
   <div class="ctl golpes" id="golpes"><div class="grupo"><span id="r-modo">Golpes</span><div class="regs" id="modo" role="group" aria-labelledby="r-modo">
     <button data-v="natural">Naturais</button><button data-v="loja">+ HMs</button><button data-v="tm">+ HMs e TMs</button>
@@ -334,6 +343,23 @@ nav{gap:2px}nav a{padding:10px 7px;font-size:15px}
       </details>
       <p class="note">As contas usam a tabela de tipos do próprio pokeAFK. Nível, IV e natureza não entram: aqui é só tipo e golpe.</p>
     </div>
+  </section>
+
+  <section id="v-naturezas" aria-labelledby="n-naturezas" hidden>
+    <h2>Qual nature usar</h2>
+    <p class="note">Escolha o Pokémon e veja as 3 melhores natures, com os 4 golpes para cada uma.</p>
+    <div class="eq-add">
+      <label for="nt-busca">Pokémon<input id="nt-busca" type="search" list="nt-nomes" placeholder="Ex.: Umbreon ou 197" autocomplete="off"></label>
+      <datalist id="nt-nomes"></datalist>
+    </div>
+    <p id="nt-aviso" class="note" role="status" aria-live="polite"></p>
+    <div class="ctl">
+      <div class="grupo"><span id="r-ntuso">Para quê</span><div class="regs" id="nt-uso" role="group" aria-labelledby="r-ntuso"><button type="button" data-v="farm">Farmar</button><button type="button" data-v="luta">Lutar</button></div></div>
+      <div class="grupo"><span id="r-ntlv">Nível</span><div class="regs" id="nt-niveis" role="group" aria-labelledby="r-ntlv"></div></div>
+      <label for="nt-lv">Outro nível<input id="nt-lv" type="number" min="1" max="1000" inputmode="numeric" style="width:110px"></label>
+      <label class="chk" for="nt-tm"><input id="nt-tm" type="checkbox"> Contar golpes de TM e HM</label>
+    </div>
+    <div id="nt-res"></div>
   </section>
 
   <section id="v-xpfarm" aria-labelledby="n-xpfarm" hidden>
@@ -462,14 +488,14 @@ nav{gap:2px}nav a{padding:10px 7px;font-size:15px}
   </details>
 </main>
 <!-- Mude o ?v= (aqui e no worker.js abaixo) a cada atualização de dados.js ou calc.js: o GitHub Pages deixa cada arquivo 10 min no cache do navegador e, sem isso, a página nova pode rodar com o arquivo antigo. -->
-<script src="dados.js?v=19"></script>
-<script src="patches.js?v=19"></script>
-<script src="aplicar-patches.js?v=19"></script>
-<script src="calc.js?v=19"></script>
-<script src="xpcalc.js?v=19"></script>
-<script src="captura.js?v=19"></script>
-<script src="sprites.js?v=19"></script>
-<script src="treinadores.js?v=19"></script>
+<script src="dados.js?v=20"></script>
+<script src="patches.js?v=20"></script>
+<script src="aplicar-patches.js?v=20"></script>
+<script src="calc.js?v=20"></script>
+<script src="xpcalc.js?v=20"></script>
+<script src="captura.js?v=20"></script>
+<script src="sprites.js?v=20"></script>
+<script src="treinadores.js?v=20"></script>
 <script>
 {
 const D = self.DADOS;
@@ -1037,19 +1063,20 @@ function renderDetXp() {
 let abaAberta = null;
 function rota() {
   // Farm, XP e XP + Farm viraram a aba Caças: os endereços antigos continuam abrindo nela.
-  const h = location.hash.slice(1).split('?')[0], v = ['farm', 'xp', 'cacas'].includes(h) ? 'xpfarm' : ['inicio', 'tier', 'ginasios', 'dex', 'tm', 'equipe', 'xpfarm', 'captura', 'conta'].includes(h) ? h : 'inicio';
+  const h = location.hash.slice(1).split('?')[0], v = ['farm', 'xp', 'cacas'].includes(h) ? 'xpfarm' : ['inicio', 'tier', 'ginasios', 'dex', 'tm', 'equipe', 'naturezas', 'xpfarm', 'captura', 'conta'].includes(h) ? h : 'inicio';
   // Trocou de aba: a nova abre no topo (antes abria na altura em que a anterior estava rolada).
   if (abaAberta && abaAberta !== v) scrollTo(0, 0);
   abaAberta = v;
-  $('golpes').hidden = ['inicio', 'dex', 'tm', 'equipe', 'xpfarm', 'captura', 'conta'].includes(v); // no Farm e no XP vale o modo escolhido na Tier list
+  $('golpes').hidden = ['inicio', 'dex', 'tm', 'equipe', 'naturezas', 'xpfarm', 'captura', 'conta'].includes(v); // no Farm e no XP vale o modo escolhido na Tier list
   self.MENU?.marcar(v);
-  for (const k of ['inicio', 'tier', 'ginasios', 'dex', 'tm', 'equipe', 'xpfarm', 'captura', 'conta']) { $('v-' + k).hidden = k !== v; $('n-' + k).toggleAttribute('aria-current', k === v); if (k === v) $('n-' + k).setAttribute('aria-current', 'page'); }
+  for (const k of ['inicio', 'tier', 'ginasios', 'dex', 'tm', 'equipe', 'naturezas', 'xpfarm', 'captura', 'conta']) { $('v-' + k).hidden = k !== v; $('n-' + k).toggleAttribute('aria-current', k === v); if (k === v) $('n-' + k).setAttribute('aria-current', 'page'); }
   // Depois de mostrar a aba: o painel de Meus Pokémon só calcula a aba que está aberta.
   if (v === 'conta') { renderConta(); renderMeusLista(); }
   if (v === 'xpfarm') { renderXF(); renderOQue(); }
   if (v === 'captura') renderCaptura();
   if (v === 'inicio') renderInicio();
   if (v === 'equipe') self.EQUIPE?.render();
+  if (v === 'naturezas') self.NATUREZAS?.render();
 }
 
 // ---------- Minha conta: números lidos da tela do jogo pela extensão "pokeAFK · Minha conta" ----------
@@ -1676,7 +1703,7 @@ function calcular(m) {
   // Aberto como arquivo local, o navegador pode bloquear o worker; aí calcula aqui mesmo.
   try {
     if (!worker) {
-      worker = new Worker('worker.js?v=19');
+      worker = new Worker('worker.js?v=20');
       worker.onmessage = e => { if (e.data.res) recebido(e.data.modo, e.data.res); else if (e.data.modo === modo) mostrarProgresso(e.data.progresso); };
       worker.onerror = e => { e.preventDefault(); worker = { postMessage: d => calcularAqui(d.modo) }; for (const p of pedidos) calcularAqui(p); };
     }
@@ -1702,7 +1729,9 @@ const m0 = ler('pkafk-modo'); carregar(Calc.MODOS[m0] ? m0 : 'natural');
 self.SITE = { D, $, esc, sp, dex, TIPOS, tyTag, SPR, ler, guardar, meus: () => meus };
 }
 </script>
-<script src="equipe.js?v=19"></script>
-<script>if (!document.getElementById('v-equipe').hidden) self.EQUIPE?.render();</script>
+<script src="equipe.js?v=20"></script>
+<script src="naturezas.js?v=20"></script>
+<script>if (!document.getElementById('v-equipe').hidden) self.EQUIPE?.render();
+if (!document.getElementById('v-naturezas').hidden) self.NATUREZAS?.render();</script>
 </body>
 </html>
