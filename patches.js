@@ -2,6 +2,501 @@
 // 'dados' muda o cálculo (ver aplicar-patches.js); 'itens' alimenta a tela patches.html; 'impacto' é calculado por ferramentas/impacto.js.
 self.PATCHES = [
  {
+  "id": "2026-12-23-1",
+  "data": "2026-12-23",
+  "titulo": "Boss com menos XP por dia, Outland mais forte e 129 Pokémon com golpes novos",
+  "fonte": "Discord oficial do pokeAFK, 23/12 (notas da atualização)",
+  "resumo": "A XP de boss agora cai a cada vitória do dia e é dividida entre os Pokémon que lutaram. As três caças grandes da Outland dão de 50% a 72% mais XP. As caças de Sinnoh perderam XP e dinheiro, e 129 Pokémon receberam os golpes que faltavam.",
+  "nota": "Números conferidos na Poképédia e nos dados do jogo em 23/12.",
+  "dados": [],
+  "itens": [
+   {
+    "cat": "nerf",
+    "titulo": "XP de boss: cai a cada vitória do dia e é dividida",
+    "texto": "Cada vitória do dia dá menos XP que a anterior, somando todos os bosses, e a parte dos Pokémon é dividida entre os que lutaram. Derrota não conta. Os itens caem normalmente em toda vitória, e o AFK segue a mesma regra. A contagem zera à meia-noite de Brasília.",
+    "mudancas": [
+     {
+      "o": "1ª vitória",
+      "depois": "100% da XP"
+     },
+     {
+      "o": "2ª vitória",
+      "antes": "100%",
+      "depois": "80%"
+     },
+     {
+      "o": "3ª vitória",
+      "antes": "100%",
+      "depois": "60%"
+     },
+     {
+      "o": "4ª vitória",
+      "antes": "100%",
+      "depois": "40%"
+     },
+     {
+      "o": "5ª vitória",
+      "antes": "100%",
+      "depois": "20%"
+     },
+     {
+      "o": "6ª em diante",
+      "antes": "100%",
+      "depois": "só itens"
+     }
+    ]
+   },
+   {
+    "cat": "buff",
+    "titulo": "Outland North, East e South: mais XP e o dobro de Boss Token",
+    "texto": "As três caças grandes, com aura roxa e selo 2x no mapa, dão mais XP por Pokémon derrotado, para o treinador e para o Pokémon. Em troca, o dinheiro por hora nelas ficou menor.",
+    "mudancas": [
+     {
+      "o": "XP na Outland North",
+      "depois": "+50%"
+     },
+     {
+      "o": "XP na Outland East",
+      "depois": "+62%"
+     },
+     {
+      "o": "XP na Outland South",
+      "depois": "+72%"
+     },
+     {
+      "o": "Boss Token nas três",
+      "depois": "1 em 100.000"
+     },
+     {
+      "o": "Fragmento de Chave nas três",
+      "depois": "1 em 125.000"
+     }
+    ]
+   },
+   {
+    "cat": "nerf",
+    "titulo": "Boss Token e Fragmento de Chave nas outras caças",
+    "texto": "Fora das três caças grandes, o Boss Token ficou mais raro na Outland, e a Batalha da Fronteira não dá mais. Nas outras caças da Outland, a melhor chance de Fragmento de Chave passa a ser 1 em 150.000.",
+    "mudancas": [
+     {
+      "o": "Boss Token nas outras caças da Outland",
+      "antes": "1 em 100.000",
+      "depois": "1 em 200.000"
+     },
+     {
+      "o": "Boss Token na Batalha da Fronteira",
+      "antes": "1 em 1.000.000",
+      "depois": "não cai mais"
+     }
+    ]
+   },
+   {
+    "cat": "nerf",
+    "titulo": "Caças de Sinnoh: XP e dinheiro menores",
+    "tierList": true,
+    "texto": "O alvo de XP de treinador das caças de Sinnoh caiu em quase todas, e o ₽ por Pokémon derrotado ganhou um limite. É o ajuste que o ADM prometeu ontem.",
+    "mudancas": [
+     {
+      "o": "XP/h alvo, 1ª insígnia",
+      "antes": "6,5 a 7 mi",
+      "depois": "6,6 mi"
+     },
+     {
+      "o": "XP/h alvo, 2ª insígnia",
+      "antes": "8 a 9 mi",
+      "depois": "6,8 mi"
+     },
+     {
+      "o": "XP/h alvo, 3ª a 5ª insígnia",
+      "antes": "9 a 10 mi",
+      "depois": "7 mi"
+     },
+     {
+      "o": "XP/h alvo, 6ª insígnia",
+      "antes": "10 a 11 mi",
+      "depois": "7,5 mi"
+     },
+     {
+      "o": "XP/h alvo, 7ª insígnia",
+      "antes": "11 mi",
+      "depois": "8 mi"
+     },
+     {
+      "o": "XP/h alvo, 8ª insígnia",
+      "antes": "12,5 mi",
+      "depois": "10 a 11 mi"
+     },
+     {
+      "o": "₽ por derrotado (loot vendido)",
+      "antes": "sem limite",
+      "depois": "no máximo 396 a 449"
+     }
+    ],
+    "regioes": [
+     "sinnoh"
+    ],
+    "obs": "Não está nas notas do Discord: lido nos dados do jogo em 23/12. O alvo vale para 2.450 derrotados por hora, sem VIP nem boost."
+   },
+   {
+    "cat": "buff",
+    "titulo": "129 Pokémon receberam os golpes que faltavam",
+    "tierList": true,
+    "texto": "Golpes por nível que tinham ficado de fora. Entre eles: Charizard com Heat Wave (Nv. 59), Venusaur com Double-Edge (31), Snorlax com Crunch (44), Hitmonlee com Blaze Kick (41), Aerodactyl com Crunch (33), Victreebel com Leaf Blade (47), Typhlosion com Eruption (57), Feraligatr com Superpower (63), Nidoqueen com Superpower (58), Heracross com Aerial Ace (13), Gardevoir com Magical Leaf (22), Donphan com Knock Off (26) e Exploud com Crunch (40).",
+    "pokemon": [
+     6,
+     3,
+     143,
+     106,
+     142,
+     71,
+     157,
+     160,
+     31,
+     214,
+     282,
+     232,
+     295
+    ],
+    "obs": "Não está nas notas do Discord: conferido na Poképédia em 23/12. A lista completa de golpes de cada um está na aba Pokédex do site."
+   },
+   {
+    "cat": "novo",
+    "titulo": "Socos do Dojo, Mini TMs e Dive para os Pokémon de Sinnoh",
+    "tierList": true,
+    "texto": "Os três socos do Dojo de Saffron, os Mini TMs e o HM Dive agora servem para os Pokémon de Sinnoh que podem aprendê-los. O Electivire, por exemplo, aprende ThunderPunch. O Togekiss usa o Life Dew a partir do Nv. 50, como o Togetic, sem precisar ensinar de novo.",
+    "pokemon": [
+     466,
+     468
+    ],
+    "regioes": [
+     "sinnoh"
+    ]
+   },
+   {
+    "cat": "novo",
+    "titulo": "RELEMBRAR com os golpes do bebê",
+    "texto": "Snorlax, Chansey, Mantine e outros Pokémon que têm um bebê em Sinnoh agora também podem relembrar os golpes desse bebê.",
+    "pokemon": [
+     143,
+     113,
+     226
+    ]
+   },
+   {
+    "cat": "novo",
+    "titulo": "Sinnoh em todo o jogo",
+    "texto": "Os Pokémon do nº 387 ao 493 entraram na captura automática, no filtro do Mercado e na Pokédex, que agora vai até 493. Ficha, Jornada e a página da Liga também mostram Sinnoh. No Guarda-roupa, há conquistas novas: Insígnias de Sinnoh, Campeão de Sinnoh, Campeão das 4 Regiões, Pokédex de Sinnoh completa e Mestre Shiny de Sinnoh. Quem já tinha o Campeão das 3 Regiões continua com ele.",
+    "regioes": [
+     "sinnoh"
+    ]
+   },
+   {
+    "cat": "novo",
+    "titulo": "Copas e Sobrevivência com Sinnoh",
+    "texto": "Na Copa Aleatória, na Copa Roleta e na Copa Draft, os Pokémon de Sinnoh entram no sorteio, sem lendários e míticos. Na Sobrevivência, chegou o baú de Sinnoh, com as mesmas regras dos outros."
+   },
+   {
+    "cat": "ajuste",
+    "titulo": "Rota em lista (VIP): começa de onde você está",
+    "texto": "A caça continua normalmente enquanto a lista luta. Contra líder e Liga, com Pokémon repetidos na equipe, luta só o primeiro de cada espécie: os repetidos ficam de fora e não recebem a XP dessa luta."
+   },
+   {
+    "cat": "ajuste",
+    "titulo": "Arenas dos bosses",
+    "texto": "Só o pé das estátuas bloqueia o caminho: dá para passar por trás delas."
+   }
+  ],
+  "original": "🛠️ Notas da atualização — 23/12/2026\n✨ Novidades\n• Os Pokémon de Sinnoh, do nº 387 ao 493, entraram na lista da captura automática. É só marcar os que você quer, pelo nome ou pelo número, como nas outras regiões.\n• No Mercado, dá para filtrar os anúncios por Sinnoh. Na Pokédex, Sinnoh ganhou uma aba própria, e a contagem agora vai até 493.\n• A Ficha e a Jornada mostram também os Pokémon e as insígnias de Sinnoh.\n• Em Mecânicas, a página da Liga agora traz a de Sinnoh, com a Elite dos Quatro, a Campeã Cynthia e os prêmios.\n• Os três socos do Dojo de Saffron, os Mini TMs e o HM Dive agora também servem para os Pokémon de Sinnoh que podem aprendê-los.\n• O Electivire, por exemplo, aprende o ThunderPunch, como o Electabuzz.\n• O Togekiss usa o Life Dew a partir do Nv. 50, como o Togetic. Quem já ensinou o golpe não precisa ensinar de novo.\n• Em RELEMBRAR, o Snorlax, a Chansey, o Mantine e outros Pokémon que têm um bebê em Sinnoh agora também aprendem os golpes desse bebê.\n• Na Poképédia, a página de cada golpe mostra os Pokémon que o aprendem por TM.\n🔧 Ajustes\n• A XP de cada vitória de boss agora é dividida entre os Pokémon que lutaram, e cada vitória do dia dá um pouco menos de XP que a anterior. O ⓘ no topo da janela BOSSES mostra quanto vale a sua próxima vitória.\n• XP por vitória do dia: a 1ª dá 100%, a 2ª 80%, a 3ª 60%, a 4ª 40% e a 5ª 20%. Da 6ª vitória em diante, só os itens, sem XP.\n• Só vitórias contam: derrotas não mudam a contagem. Vale para todos os bosses juntos e para a XP do treinador e a dos Pokémon.\n• A contagem zera à meia-noite (horário de Brasília).\n• Os itens continuam caindo normalmente em toda vitória, e o AFK segue a mesma regra.\n• As três caças grandes da Outland agora dão mais XP por Pokémon derrotado e têm o dobro de chance de Boss Token. No mapa, elas aparecem com uma aura roxa e o selo 2x.\n• XP por Pokémon derrotado (treinador e Pokémon): +50% na Outland North, +62% na Outland East e +72% na Outland South. Assim, um time que derrota menos Pokémon por hora também sobe bem.\n• Boss Token: 1 em 100.000 Pokémon derrotados nessas três caças. Nas outras caças que dão Boss Token, passa a 1 em 200.000. A Batalha da Fronteira não dá mais Boss Token.\n• Fragmento de Chave: 1 em 125.000 nessas três caças. Nas outras caças da Outland, a melhor chance passa a ser 1 em 150.000.\n• Essas três caças são de XP: o dinheiro por hora nelas ficou menor.\n• Sinnoh agora conta em todo o jogo. No Guarda-roupa, a aba Conquistas ganhou Insígnias de Sinnoh, Campeão de Sinnoh e Campeão das 4 Regiões.\n• Conquistas: as 8 insígnias de Sinnoh, o Campeão de Sinnoh, o Campeão das 4 Regiões (todas as insígnias de Kanto, Johto, Hoenn e Sinnoh), a Pokédex de Sinnoh completa e o Mestre Shiny de Sinnoh. Quem já tinha o Campeão das 3 Regiões continua com ele.\n• Copa Aleatória, Copa Roleta e Copa Draft: os Pokémon de Sinnoh entram no sorteio, sem os lendários e míticos.\n• Sobrevivência: chegou o baú de Sinnoh, com as mesmas regras dos outros.\n• A Pokédex ganhou a aba Sinnoh, e Mercado e Poképédia já mostram os Pokémon de Sinnoh.\n✅ Correções\n• A Rota em lista (VIP) agora começa de onde você está, sem tirar você da caça. E nas arenas dos bosses dá para passar por trás das estátuas.\n• Rota em lista (VIP): começa no ponto em que o treinador está e a caça continua normalmente.\n• Contra líder e Liga, com Pokémon repetidos na equipe, a lista luta com o primeiro de cada espécie. Os repetidos ficam de fora dessa luta e não recebem a XP dela.\n• Arenas dos bosses: só o pé das estátuas bloqueia. A parte de cima não trava mais o caminho, e você passa por trás delas.\n",
+  "impactoMetodo": "Comparação dos dados da Poképédia de antes do anúncio com os de depois. Se outra mudança do jogo saiu junto, o efeito aparece somado.",
+  "impacto": {
+   "estimado": false,
+   "modo": "natural",
+   "mudancas": [
+    {
+     "dex": 243,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "S",
+     "sobe": true
+    },
+    {
+     "dex": 249,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "S",
+     "sobe": true
+    },
+    {
+     "dex": 249,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "S",
+     "sobe": true
+    },
+    {
+     "dex": 3,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "A",
+     "sobe": true
+    },
+    {
+     "dex": 230,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "A",
+     "sobe": true
+    },
+    {
+     "dex": 103,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "A",
+     "sobe": true
+    },
+    {
+     "dex": 230,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "A",
+     "sobe": true
+    },
+    {
+     "dex": 342,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "A",
+     "sobe": true
+    },
+    {
+     "dex": 466,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "A",
+     "sobe": true
+    },
+    {
+     "dex": 117,
+     "crit": "geral",
+     "antes": "C",
+     "depois": "B",
+     "sobe": true
+    },
+    {
+     "dex": 358,
+     "crit": "geral",
+     "antes": "C",
+     "depois": "B",
+     "sobe": true
+    },
+    {
+     "dex": 117,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "B",
+     "sobe": true
+    },
+    {
+     "dex": 156,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "B",
+     "sobe": true
+    },
+    {
+     "dex": 164,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "B",
+     "sobe": true
+    },
+    {
+     "dex": 186,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "B",
+     "sobe": true
+    },
+    {
+     "dex": 358,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "B",
+     "sobe": true
+    },
+    {
+     "dex": 19,
+     "crit": "geral",
+     "antes": "D",
+     "depois": "C",
+     "sobe": true
+    },
+    {
+     "dex": 116,
+     "crit": "geral",
+     "antes": "D",
+     "depois": "C",
+     "sobe": true
+    },
+    {
+     "dex": 166,
+     "crit": "farm",
+     "antes": "D",
+     "depois": "C",
+     "sobe": true
+    },
+    {
+     "dex": 339,
+     "crit": "farm",
+     "antes": "D",
+     "depois": "C",
+     "sobe": true
+    },
+    {
+     "dex": 398,
+     "crit": "geral",
+     "antes": "S",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 488,
+     "crit": "geral",
+     "antes": "S",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 257,
+     "crit": "farm",
+     "antes": "S",
+     "depois": "A",
+     "sobe": false
+    },
+    {
+     "dex": 254,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 334,
+     "crit": "geral",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 3,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 154,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 392,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 454,
+     "crit": "farm",
+     "antes": "A",
+     "depois": "B",
+     "sobe": false
+    },
+    {
+     "dex": 114,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 247,
+     "crit": "geral",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 28,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 44,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 75,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 416,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 457,
+     "crit": "farm",
+     "antes": "B",
+     "depois": "C",
+     "sobe": false
+    },
+    {
+     "dex": 4,
+     "crit": "geral",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 333,
+     "crit": "geral",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 69,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    },
+    {
+     "dex": 167,
+     "crit": "farm",
+     "antes": "C",
+     "depois": "D",
+     "sobe": false
+    }
+   ],
+   "metodo": "Comparação dos dados da Poképédia de antes do anúncio com os de depois. Se outra mudança do jogo saiu junto, o efeito aparece somado."
+  }
+ },
+ {
   "id": "2026-12-22-2",
   "data": "2026-12-22",
   "titulo": "Rota VIP com caça junto e bosses com XP e vários itens",
