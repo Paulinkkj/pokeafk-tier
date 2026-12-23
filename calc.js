@@ -531,7 +531,7 @@ const Calc = (() => {
   }
 
   // Mude VERSAO sempre que o cálculo mudar: invalida o resultado guardado no navegador.
-  return { VERSAO: 14, MODOS, analisar, farmPorCaca, tiers, lucroPorAbate, lucroNaCaca, lucroPorCaca, faixaDaCaca, vendaBalconista, nivelCapturado, efetividade: (d, t, ts) => { D = d; return efetividade(t, ts); }, _interno: { confronto, lutador, golpesNaturais, golpesDisponiveis, escolher4, usarModo: m => { modo = m; } } };
+  return { VERSAO: 15, MODOS, analisar, farmPorCaca, tiers, lucroPorAbate, lucroNaCaca, lucroPorCaca, faixaDaCaca, vendaBalconista, nivelCapturado, efetividade: (d, t, ts) => { D = d; return efetividade(t, ts); }, _interno: { confronto, dano, lutador, golpesNaturais, golpesDisponiveis, escolher4, usarModo: m => { modo = m; } } };
 })();
 
 if (typeof module !== 'undefined') module.exports = Calc;
