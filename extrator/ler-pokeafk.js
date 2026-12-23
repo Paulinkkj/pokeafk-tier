@@ -171,7 +171,7 @@ if ((m = ancora(dadosJs, /return a>=(\d+)\?([\d.]+):a>=(\d+)\?1\+([\d.]+)\*\(a-\
 // Ordem dos atributos das naturezas: a lista declarada logo depois das 25 naturezas (há outras listas com os mesmos nomes)
 if ((m = ancora(dadosJs, /"Quirky"\],[\w$]+=(\["\w+","\w+","\w+","\w+","\w+"\]);function/))) constantes.ordemNatureza = JSON.parse(m[1]);
 // Natureza: ×1,1 no atributo que sobe e ×0,9 no que desce
-if ((m = ancora(dadosJs, /return [\w$]+===[\w$]+\?T:Math\.floor\(T\*\(h===[\w$]+\?([\d.]+):h===[\w$]+\?([\d.]+):1\)\)/))) constantes.natureza = { sobe: Number(m[1]), desce: Number(m[2]) };
+if ((m = ancora(dadosJs, /return [\w$]+===[\w$]+\?([\w$]+):Math\.floor\(\1\*\(([\w$]+)===[\w$]+\?([\d.]+):\2===[\w$]+\?([\d.]+):1\)\)/))) constantes.natureza = { sobe: Number(m[3]), desce: Number(m[4]) };
 // Lista de XP por caça de Kanto: ...[["kanto-kingler",99,.8],...].map(([a,e,t])=>[a,{xp:new Map([[e,t]])}])
 // Só é lida se a transformação for exatamente essa (caça, espécie, multiplicador de XP).
 for (const [nome, src] of Object.entries(fontes)) {
@@ -257,12 +257,21 @@ for (const src of Object.values(fontes)) {
 }
 // Caças de Sinnoh: XP de treinador por abate no alvo teto × 1e6 ÷ abatesH, com o teto pela faixa de nível
 // (e um teto próprio depois da 8ª insígnia); vida/Defesas (bulk) e golpes do selvagem por caça.
+const numeros = t => JSON.parse(t.replace(/([\[,:])\./g, '$10.'));
 for (const src of Object.values(fontes)) {
-  const mm = src.match(/([\w$]+)=(\[\[0,[\d.]+\](?:,\[\d+,[\d.]+\])+\]),([\w$]+)=([\d.]+),([\w$]+)=(\d+),([\w$]+)=[\w$]+\.hunts\.filter\([\w$]+=>[\w$]+\.region==="boreal"\);function [\w$]+\(([\w$]+),([\w$]+)=0\)\{if\(\9>=(\d+)\)return \3;/);
+  // Desde 23/12/2026: teto por insígnia da caça, depois por faixa de nível; e o teto de ₽ por hora pela faixa de nível, com um próprio depois da 8ª insígnia.
+  const lista = '\\[\\[0,[\\d.]+\\](?:,\\[\\d+,[\\d.]+\\])+\\]', id = '[\\w$]+';
+  const mm = src.match(new RegExp(`(${id})=(\\[[\\d.,]+\\]),(${id})=(${lista}),(${id})=(\\d+),(${id})=(${lista}),(${id})=([\\d.]+),${id}=${id}\\.hunts\\.filter\\(${id}=>${id}\\.region==="boreal"\\);`));
   if (!mm) continue;
-  const bulk = src.slice(mm.index, mm.index + 3000).match(/=(\{"boreal-[\w-]+":[\d.]+(?:,"boreal-[\w-]+":[\d.]+)*\})/);
-  const conta = src.slice(mm.index, mm.index + 4000).includes('.teto*1e6/' + mm[5]);
-  if (bulk && conta) constantes.cacasSinnoh = { faixas: JSON.parse(mm[2]), tetoFinal: Number(mm[4]), insigniaFinal: Number(mm[10]), abatesH: Number(mm[6]), bulk: JSON.parse(bulk[1].replace(/:\./g, ':0.')) };
+  const resto = src.slice(mm.index, mm.index + 4500), q = s => s.replace(/\$/g, '\\$');
+  const bulk = resto.match(/=(\{"boreal-[\w-]+":[\d.]+(?:,"boreal-[\w-]+":[\d.]+)*\})/);
+  // Confere que o código usa as listas do jeito que esta leitura supõe.
+  const teto = new RegExp(`\\(${id},(${id})=0\\)=>${q(mm[1])}\\[\\1\\]\\?\\?${id}\\(${q(mm[3])},`).test(resto);
+  const ouro = resto.match(new RegExp(`\\(${id},(${id})=0\\)=>\\1>=(\\d+)\\?${q(mm[9])}:${id}\\(${q(mm[7])},`));
+  if (bulk && teto && ouro && resto.includes('.teto*1e6/' + mm[5]) && resto.includes('*1e6/' + mm[5] + '}')) constantes.cacasSinnoh = {
+    porInsignia: numeros(mm[2]), faixas: numeros(mm[4]), abatesH: Number(mm[6]), bulk: numeros(bulk[1]),
+    ouroFaixas: numeros(mm[8]), ouroFinal: Number(mm[10]), insigniaFinal: Number(ouro[2]) };
+  else if (resto.includes('.teto*1e6/' + mm[5])) console.warn('AVISO: tabela de XP de Sinnoh achada, mas a conta mudou de forma', !!bulk, teto, !!ouro);
 }
 for (const src of Object.values(fontes)) {
   const mm = src.match(/=(\{"boreal-[\w-]+":\[\d+(?:,\d+)*\](?:,"boreal-[\w-]+":\[\d+(?:,\d+)*\])+\})/);
