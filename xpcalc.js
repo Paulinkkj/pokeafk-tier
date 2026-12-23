@@ -86,6 +86,8 @@
   // Intervalo entre golpes, fórmula do jogo: 1,2 s × √((1,75 × nível + 5) ÷ Velocidade), entre 0,7 e 2 s.
   const intervalo = (velocidade, lv) => { const g = R.combate.gcd; return Math.max(g.min, Math.min(g.max, g.base * Math.sqrt((1.75 * lv + 5) / Math.max(1, velocidade)))) / 1000; };
   const C = R.combate, AREA = { cone: 1, circle: 1, area: 1, leap: 1, beam: 0.6 }; // feixe: a linha pega parte do bando (estimado)
+  // Salto com raio 0 (Close Combat, U-turn, Shadow Sneak) cai em um alvo só: não é golpe em área.
+  const emArea = g => g.shape === 'leap' && g.radius === 0 ? 0 : AREA[g.shape] || 0;
   // Faixa da caça pelo nível recomendado, como no jogo: 1 (até 15) ... 6 (56+).
   const faixa = c => Math.max(1, Math.min(6, Math.ceil(((c.recLv ?? (c.levels[0] + c.levels[1]) / 2) - 5) / 10)));
   const CRIT_ALTO = new Set(C.critico.efeitosAlto);
@@ -254,19 +256,19 @@
       let melhor = -1, nota = -1;
       for (let i = 0; i < gs.length; i++) {
         if (pronto[i] > t || (livre && !gs[i].g.semVez)) continue;
-        const g = gs[i].g, area = AREA[g.shape] && vivos.length > 1, ok = precisao(g) * (g.dodge ? 1 - esquiva : 1), h = acertosMedios(g), pc = chanceCritico(g);
+        const g = gs[i].g, area = emArea(g) && vivos.length > 1, ok = precisao(g) * (g.dodge ? 1 - esquiva : 1), h = acertosMedios(g), pc = chanceCritico(g);
         const alvos = area ? vivos : [vivos.reduce((m, v) => v.hp < m.hp ? v : m)];
         let mortes = 0, dmg = 0;
         for (const v of alvos) {
           const dN = dano(g, eu, v.a, e0, false, area, v.hp) * h, dC = dano(g, eu, v.a, e0, true, area, v.hp) * h;
           const mata = (dN >= v.hp ? 1 - pc : 0) + (dC >= v.hp ? pc : 0);
-          mortes += mata * (area ? AREA[g.shape] : 1); dmg += Math.min(dN, v.hp);
+          mortes += mata * (area ? emArea(g) : 1); dmg += Math.min(dN, v.hp);
         }
         const s = (mortes * 1000 + dmg / 1000) * ok;
         if (s > nota) { nota = s; melhor = i; }
       }
       if (melhor < 0) { t = Math.min(...pronto.filter(p => p > t)); continue; }
-      const g = gs[melhor].g, area = AREA[g.shape] && vivos.length > 1;
+      const g = gs[melhor].g, area = emArea(g) && vivos.length > 1;
       pronto[melhor] = t + Math.max(g.cd || 0, gcd);
       let dur = g.semVez ? 0 : Math.max(gcd, g.cast || 0), acertou = false;
       if (!(confusoAte > t && r() < C.confusaoFalha)) {
@@ -281,7 +283,7 @@
           dur = Math.max(dur, g.span || 0);
           const conf = (g.fx || []).find(e => e.kind === 'conf' && e.on === 'self'); if (conf) confusoAte = t + dur + conf.ms / 1000;
         } else {
-          const alvos = area ? vivos.filter(() => r() < AREA[g.shape]) : [vivos.reduce((m, v) => v.hp < m.hp ? v : m)];
+          const alvos = area ? vivos.filter(() => r() < emArea(g)) : [vivos.reduce((m, v) => v.hp < m.hp ? v : m)];
           const varios = area && alvos.length >= 2, n = acertos(g, r);
           for (const v of alvos) {
             if (r() > precisao(g) || (g.dodge && r() < esquiva)) continue;
@@ -331,7 +333,7 @@
   //    Estimativa: golpes do selvagem pela escolha de golpesSelvagem (abaixo), com IVs médios.
   //    Medido no jogo (16/12): até ~4% foi tranquilo; perto de 8% gastou poção ou morreu; acima de 10% apanhou muito.
   //  - especiais: golpes do selvagem que atrasam a caça (cura, sono, esquiva).
-  const ehArea = g => !!g && g.category !== 'status' && (AREA[g.shape] || 0) > 0; // as mesmas formas que a simulação trata como área
+  const ehArea = g => !!g && g.category !== 'status' && emArea(g) > 0; // as mesmas formas que a simulação trata como área
   const ESPECIAL = { EFFECT_RESTORE_HP: 'cura', EFFECT_SOFTBOILED: 'cura', EFFECT_REST: 'cura', EFFECT_MORNING_SUN: 'cura', EFFECT_SYNTHESIS: 'cura', EFFECT_MOONLIGHT: 'cura', EFFECT_WISH: 'cura', EFFECT_SLEEP: 'sono', EFFECT_YAWN: 'sono', EFFECT_EVASION_UP: 'esquiva', EFFECT_MINIMIZE: 'esquiva' };
   // Golpes do selvagem: a regra exata fica no servidor. O site usa a mesma escolha que o código do jogo usa para montar um
   // time a partir do learnset (o melhor golpe de dano de cada tipo do Pokémon, depois os mais fortes de outros tipos,
