@@ -45,39 +45,36 @@
       return e;
     }
     function lutar(id, lv, pool, prog) {
-      const R = rivais(lv), passo = Math.max(1, Math.floor(R.length / 45)), amostra = R.filter((_, i) => i % passo === 0);
+      const R = rivais(lv);
       // Cada luta vale de 0 a 1: perto de 1 quando ganha com folga, perto de 0 quando perde com folga.
       const vale = c => 1 / (1 + Math.exp(-40 * (c - 0.5)));
-      const nota = (e, g, alvos) => { e.golpes = g; let s = 0; for (const o of alvos) s += vale(I.confronto(e, o)); return s / alvos.length; };
-      const conj = new Map();
-      return lista.map((nat, k) => {
-        prog(k / lista.length);
-        const e = eu(id, lv, nat);
-        let g = pool.length <= 4 ? pool.slice() : I.escolher4(e, pool, amostra);
-        if (pool.length > 4) {
-          // Troca um golpe por vez enquanto melhorar.
-          let v = nota(e, g, amostra);
-          for (let volta = 0, mudou = true; mudou && volta < 3; volta++) {
-            mudou = false;
-            for (let i = 0; i < g.length; i++) for (const m of pool) {
-              if (g.includes(m)) continue;
-              const h = g.slice(); h[i] = m; const w = nota(e, h, amostra);
-              if (w > v + 1e-6) { v = w; g = h; mudou = true; }
-            }
+      const mede = (e, g) => { e.golpes = g; let s = 0, ganha = 0; for (const o of R) { const c = I.confronto(e, o); s += vale(c); if (c > 0.5) ganha++; } return { ganha, nota: (ganha + s / R.length) / (R.length + 1) }; };
+      const conj = new Map(), guarda = g => conj.set([...g].sort((a, b) => a - b).join('.'), g);
+      // Testa todas as combinações de 4 com uma natureza de cada tipo; as melhores de cada uma vão para a comparação final.
+      const perfis = [['atk', 'spa'], ['spa', 'atk'], ['spe', 'def'], null].map(x => x ? ORD.indexOf(x[0]) * 5 + ORD.indexOf(x[1]) : NEUTRA);
+      if (pool.length <= 4) guarda(pool.slice());
+      else {
+        let base = pool;
+        if (pool.length > 14) {
+          // Muitos golpes (com TM): ficam os 14 que mais ajudam, sozinhos ou completando o conjunto da escolha rápida.
+          const pontos = new Map(pool.map(m => [m, 0]));
+          for (const nat of perfis) {
+            const e = eu(id, lv, nat), q = I.escolher4(e, pool, R);
+            for (const m of pool) { const g = q.includes(m) ? q : [...q.slice(0, 3), m]; pontos.set(m, Math.max(pontos.get(m), mede(e, g).nota + 0.2 * mede(e, [m]).nota + (q.includes(m) ? 1 : 0))); }
           }
+          base = [...pontos].sort((a, b) => b[1] - a[1]).slice(0, 14).map(x => x[0]);
         }
-        conj.set([...g].sort((a, b) => a - b).join('.'), g);
-        return { nat, e };
-      }).map(({ nat, e }) => {
-        // Compara os conjuntos achados para todas as naturezas, agora contra todos os rivais.
+        const C = [...combos(base)];
+        perfis.forEach((nat, k) => {
+          const e = eu(id, lv, nat);
+          C.map((g, i) => { if (i % 50 === 0) prog(0.75 * (k + i / C.length) / perfis.length); return [g, mede(e, g).nota]; }).sort((a, b) => b[1] - a[1]).slice(0, 20).forEach(([g]) => guarda(g));
+        });
+      }
+      return lista.map((nat, k) => {
+        prog(0.75 + 0.25 * k / lista.length);
+        const e = eu(id, lv, nat);
         let m = null;
-        for (const g of conj.values()) {
-          e.golpes = g; let s = 0, ganha = 0;
-          for (const o of R) { const c = I.confronto(e, o); s += vale(c); if (c > 0.5) ganha++; }
-          // Conta primeiro quantas vence; a folga desempata.
-          const n = (ganha + s / R.length) / (R.length + 1);
-          if (!m || n > m.nota) m = { nat, golpes: g, nota: n, ganha, de: R.length };
-        }
+        for (const g of conj.values()) { const x = mede(e, g); if (!m || x.nota > m.nota) m = { nat, golpes: g, nota: x.nota, ganha: x.ganha, de: R.length }; }
         return m;
       });
     }
@@ -111,9 +108,11 @@
         prog(0.5 * k / perfis.length);
         const todos = [...dano, ...buff];
         if (todos.length <= 4) { finalistas.set(todos.join('.'), todos); return; }
-        const top = dano.map(m => [m, roda([m], nat, [1], poucas)]).sort((a, b) => b[1] - a[1]).slice(0, 7).map(x => x[0]);
+        const top = dano.map(m => [m, roda([m], nat, [1], poucas)]).sort((a, b) => b[1] - a[1]).slice(0, 9).map(x => x[0]);
         const pool = [...top, ...buff.slice(0, 2)];
-        [...combos(pool, Math.min(4, pool.length))].filter(g => g.some(m => dano.includes(m))).map(g => [g, roda(g, nat, [1], poucas)]).sort((a, b) => b[1] - a[1]).slice(0, 2).forEach(([g]) => finalistas.set([...g].sort((a, b) => a - b).join('.'), g));
+        [...combos(pool, Math.min(4, pool.length))].filter(g => g.some(m => dano.includes(m))).map(g => [g, roda(g, nat, [1], poucas)]).sort((a, b) => b[1] - a[1]).slice(0, 12)
+          // Segunda peneira, em todas as caças.
+          .map(([g]) => [g, roda(g, nat, [2])]).sort((a, b) => b[1] - a[1]).slice(0, 3).forEach(([g]) => finalistas.set([...g].sort((a, b) => a - b).join('.'), g));
       });
       G.forEach((ns, k) => {
         prog(0.5 + 0.5 * k / G.length);
