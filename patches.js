@@ -2,6 +2,24 @@
 // 'dados' muda o cálculo (ver aplicar-patches.js); 'itens' alimenta a tela patches.html; 'impacto' é calculado por ferramentas/impacto.js.
 self.PATCHES = [
  {
+  "id": "2026-12-23-2",
+  "data": "2026-12-23",
+  "titulo": "Total pago pelo RMT agora é público",
+  "fonte": "Discord oficial do pokeAFK, 23/12 (anúncio)",
+  "resumo": "O jogo passa a mostrar para todos quanto já pagou aos jogadores pelo RMT. O resto do anúncio repete as notas da manhã.",
+  "nota": "Bosses, Outland, Sinnoh, Rota VIP e arenas estão detalhados no patch anterior, de 23/12.",
+  "dados": [],
+  "itens": [
+   {
+    "cat": "novo",
+    "titulo": "Números do RMT abertos para todos",
+    "texto": "No fim das abas SACAR e DEPOSITAR, o jogo mostra o total pago, o número de saques e o número de jogadores. Segundo o anúncio, já foram quase US$ 30 mil, cerca de R$ 170 mil."
+   }
+  ],
+  "original": "Atualização do pokeAFK\nJá pagamos quase US$ 30 mil (cerca de R$ 170 mil) aos jogadores pelo RMT! A partir de agora, essa informação fica pública para todos, no fim das abas SACAR e DEPOSITAR: total pago, número de saques e de jogadores.\n\nTambém fizemos alguns ajustes:\n\nBosses\n\n* A XP do boss agora é dividida entre os Pokémon que lutaram.\n* A XP cai a cada vitória do dia: 1ª vitória 100%, 2ª 80%, 3ª 60%, 4ª 40%, 5ª 20%. Da 6ª em diante você continua ganhando os itens, mas sem XP. Só vitórias contam, vale para todos os bosses juntos e zera à meia-noite (horário de Brasília). Está tudo explicado no topo da janela de bosses, no botão (i).\n* O Boss Token ficou mais raro nas caças: 1 em 200 mil.\n\nOutland North, East e South: buff!\n\n* Muito mais XP: +50%, +62% e +72% por Pokémon derrotado.\n* Boss Token em dobro: 1 em 100 mil nessas três caças.\n* No mapa, elas têm uma aura roxa e o selo 2x.\n* São caças de XP: o dinheiro por hora ficou menor.\n\nSinnoh em todo lugar\n\n* Conquistas novas: Insígnias de Sinnoh, Campeão de Sinnoh e Campeão das 4 Regiões.\n* Sinnoh entrou na Pokédex, na captura automática, no Mercado, na Random Cup, na Sobrevivência e na Poképédia.\n\nAjustes\n\n* Rota VIP: começa de onde você está, sem tirar você da caça.\n* Arenas dos bosses: agora dá para passar por trás das estátuas.\n\nBom jogo!\n",
+  "impacto": null
+ },
+ {
   "id": "2026-12-23-1",
   "data": "2026-12-23",
   "titulo": "Boss com menos XP por dia, Outland mais forte e 129 Pokémon com golpes novos",
