@@ -102,11 +102,12 @@ const ajusteSemCaca = Object.keys(ajustesCaca).filter(id => !idsCacas.has(id));
 if (ajusteSemCaca.length) console.warn('AVISO: ajuste para caça que não existe na Poképédia:', ajusteSemCaca.join(', '));
 // Sinnoh: alvo de XP de treinador por abate (ko), vida/Defesas (bulk) e golpes do selvagem de cada caça.
 const CS = K.cacasSinnoh, ajustesSinnoh = {};
+if (!CS) throw new Error('Tabela de XP das caças de Sinnoh não encontrada na leitura (constantes.cacasSinnoh): o jogo mudou o formato, ver ler-pokeafk.js.');
+const daFaixa = (faixas, meio) => { let v = faixas[0][1]; for (const [n, t] of faixas) if (meio >= n) v = t; return v; };
 for (const c of L.cacas) if (c.region === 'boreal') {
-  const meio = (c.levels[0] + c.levels[1]) / 2;
-  let teto = CS.faixas[0][1]; for (const [n, t] of CS.faixas) if (meio >= n) teto = t;
-  if ((c.badge || 0) >= CS.insigniaFinal) teto = CS.tetoFinal;
-  const o = ajustesSinnoh[c.id] = { dex: c.main, ko: teto * 1e6 / CS.abatesH };
+  const meio = (c.levels[0] + c.levels[1]) / 2, ins = c.badge || 0;
+  const teto = CS.porInsignia[ins] ?? daFaixa(CS.faixas, meio), ouro = ins >= CS.insigniaFinal ? CS.ouroFinal : daFaixa(CS.ouroFaixas, meio);
+  const o = ajustesSinnoh[c.id] = { dex: c.main, ko: teto * 1e6 / CS.abatesH, ouro: ouro * 1e6 / CS.abatesH };
   if (CS.bulk[c.id] !== undefined) o.bulk = CS.bulk[c.id];
   if (K.golpesCacasSinnoh[c.id]) o.golpes = K.golpesCacasSinnoh[c.id];
 }
