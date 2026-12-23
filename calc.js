@@ -71,12 +71,13 @@ const Calc = (() => {
     return [f >= C.packSpawn.from ? 2.5 : 1, C.dodge[f] ?? 0, 1 / f];
   }
   const VARIOS = { cone: 1, circle: 1, area: 1, leap: 1, beam: 0.6 }; // feixe: a linha pega parte do bando (estimado)
+  const emVarios = g => g.shape === 'leap' && g.radius === 0 ? 0 : VARIOS[g.shape] || 0; // salto com raio 0 (Close Combat, U-turn) pega um alvo só
   // Quanto um golpe rende na caça em relação ao 1x1: acerta mais do bando (fator de área do jogo), mas pode ser esquivado.
   function fatorCaca(faixa) {
     const [bando, esq] = FAIXA(faixa), area = D.regras.combate.areaFactor;
     return id => {
-      const g = D.golpes[id], s = g.shape;
-      const alvos = VARIOS[s] ? 1 + (bando - 1) * VARIOS[s] : 1;
+      const g = D.golpes[id];
+      const alvos = 1 + (bando - 1) * emVarios(g);
       return (alvos > 1 ? alvos * area : 1) * (g.dodge ? 1 - esq : 1);
     };
   }
@@ -531,7 +532,7 @@ const Calc = (() => {
   }
 
   // Mude VERSAO sempre que o cálculo mudar: invalida o resultado guardado no navegador.
-  return { VERSAO: 15, MODOS, analisar, farmPorCaca, tiers, lucroPorAbate, lucroNaCaca, lucroPorCaca, faixaDaCaca, vendaBalconista, nivelCapturado, efetividade: (d, t, ts) => { D = d; return efetividade(t, ts); }, _interno: { confronto, dano, lutador, golpesNaturais, golpesDisponiveis, escolher4, usarModo: m => { modo = m; } } };
+  return { VERSAO: 16, MODOS, analisar, farmPorCaca, tiers, lucroPorAbate, lucroNaCaca, lucroPorCaca, faixaDaCaca, vendaBalconista, nivelCapturado, efetividade: (d, t, ts) => { D = d; return efetividade(t, ts); }, _interno: { confronto, dano, lutador, golpesNaturais, golpesDisponiveis, escolher4, usarModo: m => { modo = m; } } };
 })();
 
 if (typeof module !== 'undefined') module.exports = Calc;
