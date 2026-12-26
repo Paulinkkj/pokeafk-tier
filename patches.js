@@ -2,6 +2,57 @@
 // 'dados' muda o cálculo (ver aplicar-patches.js); 'itens' alimenta a tela patches.html; 'impacto' é calculado por ferramentas/impacto.js.
 self.PATCHES = [
  {
+  "id": "2026-12-25-1",
+  "data": "2026-12-25",
+  "titulo": "Golpes de ovo agora vêm por nível",
+  "fonte": "Discord oficial do pokeAFK, 25/12 (notas da atualização)",
+  "resumo": "Golpes que só vinham do ovo agora também são aprendidos subindo de nível. Wish, Roost e Heal Order passam a ter recarga de 30 s e entram no limite de 4 curas por luta. A Bolsa e a Rota em lista ficaram mais fáceis de usar.",
+  "dados": [],
+  "itens": [
+   {
+    "cat": "buff",
+    "titulo": "Golpes de ovo por nível",
+    "texto": "Os Pokémon agora aprendem subindo de nível golpes que antes só vinham do ovo. Eles continuam vindo também pelo ovo."
+   },
+   {
+    "cat": "buff",
+    "titulo": "Growlithe aprende Heat Wave no Nv. 45",
+    "texto": "O Relembrar ensina o golpe ao Growlithe e ao Arcanine.",
+    "pokemon": [
+     58,
+     59
+    ]
+   },
+   {
+    "cat": "nerf",
+    "titulo": "Wish, Roost e Heal Order: recarga de 30 s",
+    "texto": "Os três golpes de cura agora têm recarga de 30 s e contam nas 4 curas por luta."
+   },
+   {
+    "cat": "novo",
+    "titulo": "TM de Sinnoh volta no Relembrar",
+    "texto": "Golpe ensinado por TM de Sinnoh e esquecido agora aparece no Relembrar."
+   },
+   {
+    "cat": "novo",
+    "titulo": "Selo MISSÃO na aba Ovos",
+    "texto": "O ovo que uma missão sua pede tem um selo vermelho. Se você tentar incubar esse ovo, o jogo avisa antes e pede confirmação."
+   },
+   {
+    "cat": "ajuste",
+    "titulo": "Bolsa: busca, ordem e categoria de TMs",
+    "texto": "Mostra mais itens de uma vez, a busca procura em todas as categorias e os TMs têm uma categoria só deles. Dá para ordenar por Quantidade ou Valor, e a ordem fica salva. O cadeado mostra quantos itens são vinculados, e a estrela favorita um loot."
+   },
+   {
+    "cat": "ajuste",
+    "titulo": "Rota em lista (VIP): aviso menor",
+    "texto": "O aviso vira um botão pequeno, abre de novo com um clique e pode ser arrastado pela tela. A Rota automática também recebeu consertos, e a janela ficou menor no celular."
+   }
+  ],
+  "original": "🛠️ Notas da atualização — 25/12/2026\n✨ Novidades\n• Seus Pokémon agora aprendem subindo de nível golpes que antes só vinham do ovo.\n• Growlithe aprende Heat Wave no Nv. 45, e o RELEMBRAR ensina a ele e ao Arcanine.\n• Esses golpes continuam vindo também pelo ovo.\n• Golpe ensinado por TM de Sinnoh e esquecido agora volta no RELEMBRAR.\n• Wish, Roost e Heal Order agora têm recarga de 30 s e contam nas 4 curas por luta.\n• O ovo que uma missão sua pede agora tem o selo vermelho MISSÃO na aba OVOS.\n• Se você tentar incubar esse ovo, o jogo avisa antes e pede confirmação.\n🔧 Ajustes\n• A BOLSA mostra mais itens de uma vez, e a busca agora procura em todas as categorias. Os TMs ganharam uma categoria só deles.\n• Ao lado da busca, agora dá para ordenar também por Quantidade ou Valor.\n• A ordem e a última categoria aberta ficam salvas para a próxima vez.\n• O cadeado ao lado do item mostra quantos são vinculados.\n• Para favoritar um loot, clique na estrela do item.\n• O aviso da Rota em lista (VIP) agora vira um botão pequeno e abre de novo com um clique.\n• Dá para arrastar o aviso para qualquer lugar da tela.\n• A Rota automática também recebeu consertos, e a janela ficou menor no celular.",
+  "impacto": null
+ },
+ {
   "id": "2026-12-23-2",
   "data": "2026-12-23",
   "titulo": "Total pago pelo RMT agora é público",
