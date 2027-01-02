@@ -2,6 +2,81 @@
 // 'dados' muda o cálculo (ver aplicar-patches.js); 'itens' alimenta a tela patches.html; 'impacto' é calculado por ferramentas/impacto.js.
 self.PATCHES = [
  {
+  "id": "2027-01-01-2",
+  "data": "2027-01-01",
+  "titulo": "Prêmios da Ranqueada, ELO zerado e ovos do álbum de Kanto",
+  "fonte": "Discord oficial do pokeAFK, anúncios de 01/01",
+  "resumo": "Saíram os prêmios de cada liga da 1ª temporada. Na próxima, todos começam com 1.000 de ELO e só os 200 primeiros ganham. O álbum de Kanto pede 146 espécies e dá ovo shiny Tier 1 garantido.",
+  "dados": [],
+  "itens": [
+   {
+    "cat": "novo",
+    "titulo": "Prêmios da 1ª temporada da Ranqueada",
+    "texto": "Pegue em PVP, Ranqueada, Pegar recompensa. Precisa de 10 lutas ou mais buscadas em dezembro. Entre contas vinculadas, só a mais alta recebe.",
+    "mudancas": [
+     {
+      "o": "Mestre",
+      "depois": "100 diamantes, Diamond Box e 100 AFK Balls"
+     },
+     {
+      "o": "Diamante",
+      "depois": "50 diamantes, Platinum Box e 50 AFK Balls"
+     },
+     {
+      "o": "Ouro",
+      "depois": "20 diamantes e Gold Box"
+     },
+     {
+      "o": "Prata",
+      "depois": "10 diamantes, ₽1.000.000 e Silver Box"
+     }
+    ]
+   },
+   {
+    "cat": "ajuste",
+    "titulo": "Nova temporada: ELO zerado",
+    "texto": "Abre em 2 de janeiro, às 21h. Todas as contas começam com 1.000 de ELO, e as lutas da pré-temporada não contam.",
+    "mudancas": [
+     {
+      "o": "Quem ganha prêmio",
+      "antes": "todos de Prata para cima",
+      "depois": "os 200 primeiros"
+     },
+     {
+      "o": "Prêmio mensal",
+      "depois": "em gemas"
+     },
+     {
+      "o": "Prêmio semanal",
+      "depois": "em diamantes"
+     }
+    ]
+   },
+   {
+    "cat": "novo",
+    "titulo": "Álbum de Kanto: 146 espécies e o que nasce dos ovos",
+    "texto": "Entregue um Pokémon de cada espécie. Shiny e lendário não entram, e os prêmios são vinculados.",
+    "mudancas": [
+     {
+      "o": "Special Shiny Egg Kanto",
+      "depois": "Pokémon de Kanto shiny, Tier 1 ou melhor"
+     },
+     {
+      "o": "Special Rare Egg Kanto",
+      "depois": "Pokémon de Kanto Tier 1 ou melhor, sem ser shiny"
+     }
+    ]
+   },
+   {
+    "cat": "ajuste",
+    "titulo": "Negociações por Pix entre jogadores",
+    "texto": "Hoje não são proibidas, mas a equipe não cobre golpe nem prejuízo. Quando o Pix entrar no RMT do jogo, negociar por Pix fora dele passa a ser proibido."
+   }
+  ],
+  "original": "Fim da 1ª temporada da Ranqueada: mais de R$ 41 mil em diamantes!\n\nA 1ª temporada acabou e a recompensa já está liberada. São 68.590 diamantes para 4.280 jogadores únicos, além de caixas, AFK Balls e dinheiro do jogo:\n- Mestre (30 jogadores únicos): 100 diamantes + Diamond Box + 100 AFK Balls\n- Diamante (263 jogadores únicos): 50 diamantes + Platinum Box + 50 AFK Balls\n- Ouro (1.257 jogadores únicos): 20 diamantes + Gold Box\n- Prata (2.730 jogadores únicos): 10 diamantes + ₽1.000.000 + Silver Box\nPara pegar, abra PVP › Ranqueada e clique em Pegar recompensa. Foi preciso buscar 10 lutas ou mais em dezembro. Contas vinculadas contam como uma pessoa: o prêmio fica na que terminou mais alto.\n\nA próxima temporada vai ser diferente\nEla abre em 2 de janeiro, às 21h (horário de Brasília), com muitas novidades além do que já anunciamos. O prêmio deixa de ser para todos de Prata para cima e passa a ser dos 200 primeiros:\n- Prêmio mensal em gemas\n- Prêmio semanal em diamantes\nA ideia é ser mais justo e dar chance também para quem está começando. Até lá, a Ranqueada fica parada.\nO ELO de todas as contas será resetado e todas começarão com 1.000 de ELO! As lutas que aconteceram na pré-season não contam para nada.\nEstamos fazendo mudanças e balanceamentos praticamente todo dia e precisamos desse tempo até o dia 2 de janeiro para lapidar algumas coisas antes de começarmos a nova season!\n\nÁlbum do Professor Oak: complete Kanto e ganhe shiny Tier 1 garantido\nEntregue um Pokémon de cada espécie de Kanto (146 no total) no laboratório de Pallet e complete três coleções.\nSpecial Shiny Egg Kanto: sempre nasce um Pokémon de Kanto shiny e Tier 1 ou melhor.\nSpecial Rare Egg Kanto: sempre nasce um Pokémon de Kanto Tier 1 ou melhor, sem ser shiny.\nShiny e lendário não entram, o Pokémon entregue não volta, e os prêmios são vinculados.\n\nSobre as negociações via Pix\nNo momento, as negociações via Pix não são proibidas. No entanto, são de inteira responsabilidade dos jogadores envolvidos. A administração não se responsabiliza por eventuais golpes ou prejuízos nessas negociações.\nVale lembrar que, assim que o Pix estiver disponível no RMT do jogo, as negociações externas via Pix passarão a ser proibidas.",
+  "impacto": null
+ },
+ {
   "id": "2027-01-01-1",
   "data": "2027-01-01",
   "titulo": "Giro de IVs do shiny, álbum de Kanto e fim da 1ª temporada",
